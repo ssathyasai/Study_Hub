@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 235" width="480" height="235" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="233" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<path d="M95,195 L120,125 L145,195 M105,165 L135,165" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108,42 C142,42 142,126 108,126 Z" fill="#0f172a" stroke="#eff6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M335,195 L360,125 L385,195 M345,165 L375,165" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M372,42 C338,42 338,126 372,126 Z" fill="#0f172a" stroke="#eff6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="84" x2="326" y2="84" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#a-blue)" marker-start="url(#as-blue)"/>
+  <text x="240" y="222.0" text-anchor="middle" fill="#1d4ed8" font-size="13.5" font-weight="700">Line-of-Sight Microwave Link</text>
+</svg>

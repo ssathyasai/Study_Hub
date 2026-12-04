@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><text x="340.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">RNN Architecture (Unrolled Through Time)</text>
+<text x="48" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Initial</text>
+<text x="48" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">hidden</text>
+<text x="48" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">state</text>
+<line x1="76" y1="142" x2="104" y2="142" stroke="#111827" stroke-width="1.8"/>
+<polygon points="108,142 100,138 100,146" fill="#111827"/>
+<rect x="110" y="122" width="48" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="134" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">h₀</text>
+<line x1="158" y1="142" x2="218" y2="142" stroke="#111827" stroke-width="1.6"/>
+<polygon points="221,142 214,138 214,146" fill="#111827"/>
+<rect x="222" y="122" width="48" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="246" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">h₁</text>
+<circle cx="246" cy="222" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="246" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">x₁</text>
+<line x1="246" y1="204" x2="246" y2="166" stroke="#111827" stroke-width="1.6"/>
+<polygon points="246,163 242,170 250,170" fill="#111827"/>
+<circle cx="246" cy="66" r="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="246" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">y₁</text>
+<line x1="246" y1="122" x2="246" y2="88" stroke="#111827" stroke-width="1.6"/>
+<polygon points="246,85 242,92 250,92" fill="#111827"/>
+<rect x="202" y="260" width="88" height="28" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3,2"/>
+<text x="246" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">Time step 1</text>
+<line x1="270" y1="142" x2="338" y2="142" stroke="#111827" stroke-width="1.6"/>
+<polygon points="341,142 334,138 334,146" fill="#111827"/>
+<rect x="342" y="122" width="48" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="366" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">h₂</text>
+<circle cx="366" cy="222" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="366" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">x₂</text>
+<line x1="366" y1="204" x2="366" y2="166" stroke="#111827" stroke-width="1.6"/>
+<polygon points="366,163 362,170 370,170" fill="#111827"/>
+<circle cx="366" cy="66" r="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="366" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">y₂</text>
+<line x1="366" y1="122" x2="366" y2="88" stroke="#111827" stroke-width="1.6"/>
+<polygon points="366,85 362,92 370,92" fill="#111827"/>
+<rect x="322" y="260" width="88" height="28" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3,2"/>
+<text x="366" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">Time step 2</text>
+<line x1="390" y1="142" x2="458" y2="142" stroke="#111827" stroke-width="1.6"/>
+<polygon points="461,142 454,138 454,146" fill="#111827"/>
+<rect x="462" y="122" width="48" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="486" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">h₃</text>
+<circle cx="486" cy="222" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="486" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">x₃</text>
+<line x1="486" y1="204" x2="486" y2="166" stroke="#111827" stroke-width="1.6"/>
+<polygon points="486,163 482,170 490,170" fill="#111827"/>
+<circle cx="486" cy="66" r="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="486" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">y₃</text>
+<line x1="486" y1="122" x2="486" y2="88" stroke="#111827" stroke-width="1.6"/>
+<polygon points="486,85 482,92 490,92" fill="#111827"/>
+<rect x="442" y="260" width="88" height="28" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3,2"/>
+<text x="486" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">Time step 3</text>
+<line x1="510" y1="142" x2="532" y2="142" stroke="#111827" stroke-width="1.6"/>
+<text x="548.0" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">⋯</text>
+<line x1="562" y1="142" x2="582" y2="142" stroke="#111827" stroke-width="1.6"/>
+<polygon points="585,142 578,138 578,146" fill="#111827"/>
+<rect x="586" y="122" width="48" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="610" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">hₜ</text>
+<circle cx="610" cy="222" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="610" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">xₜ</text>
+<line x1="610" y1="204" x2="610" y2="166" stroke="#111827" stroke-width="1.6"/>
+<polygon points="610,163 606,170 614,170" fill="#111827"/>
+<circle cx="610" cy="66" r="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="610" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">yₜ</text>
+<line x1="610" y1="122" x2="610" y2="88" stroke="#111827" stroke-width="1.6"/>
+<polygon points="610,85 606,92 614,92" fill="#111827"/>
+<rect x="566" y="260" width="88" height="28" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3,2"/>
+<text x="610" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">Time step t</text></svg>

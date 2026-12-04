@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 175" width="580" height="175" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="578" height="173" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<line x1="80" y1="130" x2="515" y2="130" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <line x1="80" y1="130" x2="80" y2="32" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="62" y="54.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">1</text>
+  <text x="62" y="134.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">0</text>
+  <text x="540" y="134.0" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Time</text>
+  <path d="M80,130 L170,130 L170,50 L310,50 L310,130 L420,130 L420,50 L495,50" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

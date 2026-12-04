@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="538" height="208" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="270.0" y="24.0" text-anchor="middle" fill="#dc2626" font-size="14.5" font-weight="700">Easy Trick: Trivial vs Non-Trivial FD</text>
+  <rect x="205" y="42" width="130" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="270.0" y="56.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">X → Y</text>
+  <line x1="270" y1="74" x2="270" y2="92" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <polygon points="270,94 342,126 270,158 198,126" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="270" y="122.7" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Is Y a subset</text>
+  <text x="270" y="137.7" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">of X?</text>
+  <path d="M198,126 L105,126 L105,148" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+  <text x="148" y="118.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">YES</text>
+  <rect x="25" y="152" width="160" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="105.0" y="164.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">TRIVIAL FD</text>
+  <text x="105.0" y="180.3" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(No new info)</text>
+  <path d="M342,126 L435,126 L435,148" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+  <text x="392" y="118.0" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">NO</text>
+  <rect x="355" y="152" width="160" height="44" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="435.0" y="164.3" text-anchor="middle" fill="#312e81" font-size="12" font-weight="700">NON-TRIVIAL FD</text>
+  <text x="435.0" y="180.3" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(Provides new info)</text>
+</svg>

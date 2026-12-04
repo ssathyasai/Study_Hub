@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 245" width="520" height="245" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="518" height="243" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="65" y="34.0" text-anchor="middle" fill="#dc2626" font-size="14.5" font-weight="700">Graph:</text>
+  <rect x="140" y="56" width="86" height="44" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="183.0" y="75.9" text-anchor="middle" fill="#78350f" font-size="15" font-weight="700">R1</text>
+  <circle cx="360" cy="78" r="28" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="360" y="83.2" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">P1</text>
+  <circle cx="183" cy="190" r="28" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="183" y="195.2" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">P2</text>
+  <rect x="317" y="168" width="86" height="44" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="360.0" y="187.9" text-anchor="middle" fill="#78350f" font-size="15" font-weight="700">R2</text>
+  <line x1="226" y1="78" x2="329" y2="78" stroke="#059669" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="278" y="64.0" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">holds</text>
+  <line x1="360" y1="106" x2="360" y2="164" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="405" y="138.0" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">requests</text>
+  <line x1="317" y1="190" x2="214" y2="190" stroke="#059669" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="266" y="212.0" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">holds</text>
+  <line x1="183" y1="162" x2="183" y2="104" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="132" y="138.0" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">requests</text>
+</svg>

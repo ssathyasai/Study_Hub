@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <pattern id="mplHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f1f5f9"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+<text x="200" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Line</text>
+<text x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Point</text>
+<line x1="160" y1="60" x2="160" y2="230" stroke="#111827" stroke-width="2.2"/>
+<polygon points="160,52 155,64 165,64" fill="#111827"/>
+<line x1="160" y1="230" x2="430" y2="230" stroke="#111827" stroke-width="2.2"/>
+<polygon points="438,230 426,225 426,235" fill="#111827"/>
+<line x1="160" y1="230" x2="90" y2="285" stroke="#111827" stroke-width="2"/>
+<polygon points="84,290 91,279 97,287" fill="#111827"/>
+<polyline points="175,132 225,102 270,138 320,104 375,156 418,144" fill="none" stroke="#111827" stroke-width="2.2"/>
+<circle cx="175" cy="132" r="4.2" fill="#111827"/>
+<text x="175" y="122" text-anchor="middle" font-size="11.5" fill="#334155">150</text>
+<circle cx="225" cy="102" r="4.2" fill="#111827"/>
+<text x="225" y="92" text-anchor="middle" font-size="11.5" fill="#334155">150</text>
+<circle cx="270" cy="138" r="4.2" fill="#111827"/>
+<text x="270" y="128" text-anchor="middle" font-size="11.5" fill="#334155">125</text>
+<circle cx="320" cy="104" r="4.2" fill="#111827"/>
+<text x="320" y="94" text-anchor="middle" font-size="11.5" fill="#334155">125</text>
+<circle cx="375" cy="156" r="4.2" fill="#111827"/>
+<text x="375" y="146" text-anchor="middle" font-size="11.5" fill="#334155">100</text>
+<circle cx="418" cy="144" r="4.2" fill="#111827"/>
+<text x="418" y="134" text-anchor="middle" font-size="11.5" fill="#334155">100</text>
+<line x1="205" y1="42" x2="220" y2="96" stroke="#475569" stroke-width="1.3"/>
+<line x1="355" y1="42" x2="324" y2="98" stroke="#475569" stroke-width="1.3"/>
+<text x="72" y="138" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Parameter 2</text>
+<text x="295" y="264" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Parameter 1</text>
+<text x="86" y="252" text-anchor="end" font-size="14" font-weight="600" fill="#111827">Labels</text>
+<text x="458" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Axis</text></svg>

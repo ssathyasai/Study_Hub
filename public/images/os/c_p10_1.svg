@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 225" width="560" height="225" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="223" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="60" y="26" width="170" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="145.0" y="42.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">P1</text>
+  <line x1="145" y1="64" x2="145" y2="88" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="145" y="106.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">Instruction 500</text>
+  <line x1="145" y1="114" x2="145" y2="140" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="145" y="158.0" text-anchor="middle" fill="#1d4ed8" font-size="13.5" font-weight="600">Registers contain</text>
+  <text x="145" y="175.5" text-anchor="middle" fill="#1d4ed8" font-size="13.5" font-weight="600">current values</text>
+  <path d="M250,34 C260,34 256,102.0 264,108.0 C256,114.0 260,182 250,182" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="95.2" text-anchor="start" fill="#dc2626" font-size="13.5" font-weight="600">This information</text>
+  <text x="272" y="112.7" text-anchor="start" fill="#dc2626" font-size="13.5" font-weight="600">represents P1&#x27;s</text>
+  <text x="272" y="130.2" text-anchor="start" fill="#dc2626" font-size="13.5" font-weight="600">current context.</text>
+</svg>

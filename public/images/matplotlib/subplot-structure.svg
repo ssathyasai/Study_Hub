@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <pattern id="mplHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f1f5f9"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+<text x="320" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Figure</text>
+<rect x="30" y="40" width="580" height="256" fill="none" stroke="#16a34a" stroke-width="2"/>
+<rect x="46" y="56" width="262" height="104" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="177" y="100" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">Subplot 1</text>
+<text x="177" y="122" text-anchor="middle" font-size="12.5" fill="#1d4ed8">(2 rows, 2 cols, 1st subplot)</text>
+<rect x="332" y="56" width="262" height="104" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="463" y="100" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">Subplot 2</text>
+<text x="463" y="122" text-anchor="middle" font-size="12.5" fill="#1d4ed8">(2 rows, 2 cols, 2nd subplot)</text>
+<rect x="46" y="176" width="262" height="104" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="177" y="220" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">Subplot 3</text>
+<text x="177" y="242" text-anchor="middle" font-size="12.5" fill="#1d4ed8">(2 rows, 2 cols, 3rd subplot)</text>
+<rect x="332" y="176" width="262" height="104" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="463" y="220" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e3a8a">Subplot 4</text>
+<text x="463" y="242" text-anchor="middle" font-size="12.5" fill="#1d4ed8">(2 rows, 2 cols, 4th subplot)</text></svg>

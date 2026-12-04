@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" width="500" height="240" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="498" height="238" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="72" y="34.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">Example:</text>
+  <rect x="175" y="28" width="150" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="250.0" y="48.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Smartphone</text>
+  <line x1="225" y1="72" x2="130" y2="156" stroke="#2563eb" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="145" y="116.0" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="700">Bluetooth</text>
+  <line x1="275" y1="72" x2="370" y2="156" stroke="#2563eb" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="355" y="116.0" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="700">Bluetooth</text>
+  <rect x="60" y="160" width="135" height="44" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="127.5" y="180.1" text-anchor="middle" fill="#312e81" font-size="13.5" font-weight="700">Earbuds</text>
+  <rect x="305" y="160" width="135" height="44" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="372.5" y="180.1" text-anchor="middle" fill="#312e81" font-size="13.5" font-weight="700">Smartwatch</text>
+</svg>

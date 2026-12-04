@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" width="720" height="345" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="343" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Attributes in ER Model &amp; Attribute Symbols</text>
+  <rect x="245" y="40" width="180" height="34" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="335.0" y="55.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">ATTRIBUTES</text>
+  <line x1="335" y1="74" x2="335" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <line x1="65" y1="90" x2="655" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <line x1="65" y1="90" x2="65" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="13" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="65.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Simple</text>
+  <line x1="175" y1="90" x2="175" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="123" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="175.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Composite</text>
+  <line x1="295" y1="90" x2="295" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="243" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="295.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Single-Valued</text>
+  <line x1="420" y1="90" x2="420" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="368" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="420.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Multi-Valued</text>
+  <line x1="540" y1="90" x2="540" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="488" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="540.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Derived</text>
+  <line x1="655" y1="90" x2="655" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="603" y="112" width="104" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="655.0" y="124.5" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Key Attribute</text>
+  <rect x="95" y="160" width="100" height="26" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="145.0" y="171.3" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Name</text>
+  <line x1="145" y1="186" x2="145" y2="198" stroke="#334155" stroke-width="1.5"/>
+  <line x1="50" y1="198" x2="240" y2="198" stroke="#334155" stroke-width="1.5"/>
+  <line x1="50" y1="198" x2="50" y2="210" stroke="#334155" stroke-width="1.5" marker-end="url(#a-slate)"/>
+  <rect x="10" y="212" width="80" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="50.0" y="222.5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">First</text>
+  <line x1="145" y1="198" x2="145" y2="210" stroke="#334155" stroke-width="1.5" marker-end="url(#a-slate)"/>
+  <rect x="105" y="212" width="80" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="145.0" y="222.5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Middle</text>
+  <line x1="240" y1="198" x2="240" y2="210" stroke="#334155" stroke-width="1.5" marker-end="url(#a-slate)"/>
+  <rect x="200" y="212" width="80" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="240.0" y="222.5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Last</text>
+  <rect x="315" y="160" width="120" height="26" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="375.0" y="171.4" text-anchor="middle" fill="#164e63" font-size="11.5" font-weight="700">Phone Numbers</text>
+  <line x1="375" y1="186" x2="375" y2="198" stroke="#334155" stroke-width="1.5"/>
+  <line x1="330" y1="198" x2="420" y2="198" stroke="#334155" stroke-width="1.5"/>
+  <rect x="290" y="212" width="78" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="329.0" y="222.5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">9876...</text>
+  <rect x="382" y="212" width="78" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="421.0" y="222.5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">9123...</text>
+  <rect x="60" y="266" width="120" height="26" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="120.0" y="277.4" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">Date of Birth</text>
+  <line x1="180" y1="279" x2="224" y2="279" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="228" y="266" width="90" height="26" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="273.0" y="277.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Age</text>
+  <ellipse cx="520" cy="184" rx="52" ry="18" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="520" y="188.0" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">Attribute</text>
+  <text x="645" y="188.0" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">Normal</text>
+  <ellipse cx="520" cy="230" rx="52" ry="18" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="520" y="234.0" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">Key Attr</text>
+  <line x1="492" y1="238" x2="548" y2="238" stroke="#1e3a8a" stroke-width="1.3"/>
+  <text x="645" y="234.0" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">Key (Underlined)</text>
+  <ellipse cx="520" cy="276" rx="52" ry="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <ellipse cx="520" cy="276" rx="45" ry="13" fill="none" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="520" y="280.0" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Multi</text>
+  <text x="645" y="280.0" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">Multi-Valued</text>
+  <ellipse cx="520" cy="318" rx="52" ry="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="520" y="322.0" text-anchor="middle" fill="#78350f" font-size="11" font-weight="700">Derived</text>
+  <text x="645" y="322.0" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">Derived (Dashed)</text>
+</svg>

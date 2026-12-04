@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 235" width="520" height="235" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="518" height="233" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="260.0" y="28.0" text-anchor="middle" fill="#1d4ed8" font-size="15.5" font-weight="700">Resource Allocation Graph (RAG) Nodes</text>
+  <text x="140" y="72.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Process  →  Circle</text>
+  <circle cx="310" cy="70" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="310" y="74.9" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">P1</text>
+  <circle cx="395" cy="70" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="395" y="74.9" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">P2</text>
+  <text x="140" y="160.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Resource  →  Rectangle</text>
+  <rect x="282" y="138" width="66" height="40" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="315.0" y="156.1" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="700">R1</text>
+  <rect x="367" y="138" width="66" height="40" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="400.0" y="156.1" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="700">R2</text>
+</svg>

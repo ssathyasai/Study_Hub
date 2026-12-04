@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 215" width="480" height="215" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="213" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="70" y="32.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">Example:</text>
+  <circle cx="125" cy="82" r="26" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="125" y="86.9" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">P1</text>
+  <line x1="151" y1="82" x2="196" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="200" y="62" width="80" height="40" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="240.0" y="80.1" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="700">R1</text>
+  <line x1="280" y1="82" x2="325" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <circle cx="355" cy="82" r="26" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0"/>
+  <text x="355" y="86.9" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">P2</text>
+  <text x="240" y="140.0" text-anchor="middle" fill="#dc2626" font-size="13.5" font-weight="700">OS takes R1 from P1</text>
+  <line x1="240" y1="148" x2="240" y2="170" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="240" y="192.0" text-anchor="middle" fill="#059669" font-size="14" font-weight="700">R1 given to P2</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 325" width="740" height="325" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="323" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="370.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">Deadlock &amp; Four Handling Approaches (Prevention, Avoidance, Detection, Recovery)</text>
+  <rect x="20" y="42" width="225" height="130" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="132.5" y="72.2" text-anchor="middle" fill="#881337" font-size="12.5" font-weight="700">Deadlock Example</text>
+  <text x="132.5" y="88.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">T1 locks A → wants B</text>
+  <text x="132.5" y="105.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">T2 locks B → wants A</text>
+  <text x="132.5" y="121.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500"></text>
+  <text x="132.5" y="138.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">T1 ⇄ T2 (waits for cycle)</text>
+  <rect x="262" y="42" width="220" height="130" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="372.0" y="72.2" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">a. Prevention</text>
+  <text x="372.0" y="88.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Request all required</text>
+  <text x="372.0" y="105.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">locks at once</text>
+  <text x="372.0" y="121.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">↓</text>
+  <text x="372.0" y="138.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Then start execution</text>
+  <rect x="500" y="42" width="220" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="610.0" y="72.2" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700">b. Avoidance</text>
+  <text x="610.0" y="88.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Request resource → Check</text>
+  <text x="610.0" y="105.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Safe? YES → Grant</text>
+  <text x="610.0" y="121.8" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Safe? NO → Wait</text>
+  <text x="610.0" y="138.2" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(e.g., Banker&#x27;s Algo)</text>
+  <rect x="20" y="186" width="338" height="120" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="189.0" y="244.1" text-anchor="middle" fill="#312e81" font-size="13.5" font-weight="700"></text>
+  <text x="189" y="208.0" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">c. Detection (Wait-For Graph)</text>
+  <circle cx="125" cy="250" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="125" y="254.9" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">T1</text>
+  <circle cx="255" cy="250" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="255" y="254.9" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">T2</text>
+  <path d="M145,236 Q190,214 235,236" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+  <path d="M235,264 Q190,286 145,264" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+  <text x="189" y="294.0" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Cycle T1 → T2 → T1  ⇒  DEADLOCK</text>
+  <rect x="378" y="186" width="342" height="120" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="549.0" y="218.7" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">d. Recovery (Break the Cycle)</text>
+  <text x="549.0" y="235.7" text-anchor="middle" fill="#334155" font-size="12" font-weight="500">T1 → T2 → T1  ⇒  Abort T1 (or Rollback)</text>
+  <text x="549.0" y="252.7" text-anchor="middle" fill="#334155" font-size="12" font-weight="500">↓</text>
+  <text x="549.0" y="269.7" text-anchor="middle" fill="#334155" font-size="12" font-weight="500">Locks released  →  T2 continues ✓</text>
+</svg>

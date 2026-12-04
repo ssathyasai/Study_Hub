@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="638" height="208" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="95" y="32.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">How SNMP works:</text>
+  <rect x="40" y="54" width="185" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="132.5" y="88.4" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">SNMP Manager</text>
+  <text x="132.5" y="105.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(Management System)</text>
+  <line x1="230" y1="82" x2="410" y2="82" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+  <text x="320" y="66.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">SNMP Request</text>
+  <text x="320" y="82.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">(Get info / Set)</text>
+  <line x1="410" y1="118" x2="230" y2="118" stroke="#059669" stroke-width="2.2" marker-end="url(#a-green)"/>
+  <text x="320" y="140.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">SNMP Response</text>
+  <text x="320" y="156.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">(Returns data / Trap)</text>
+  <rect x="415" y="54" width="185" height="90" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="507.5" y="88.4" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Network Device</text>
+  <text x="507.5" y="105.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(with SNMP Agent)</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 135" width="560" height="135" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="133" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="65" y="30.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">Example:</text>
+  <rect x="45" y="46" width="130" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="110.0" y="61.4" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Mail</text>
+  <text x="110.0" y="78.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Server</text>
+  <line x1="175" y1="72" x2="215" y2="72" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)" marker-start="url(#as-slate)"/>
+  <rect x="219" y="48" width="115" height="48" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="276.5" y="70.0" text-anchor="middle" fill="#312e81" font-size="14.5" font-weight="700">IMAP</text>
+  <line x1="334" y1="72" x2="374" y2="72" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)" marker-start="url(#as-slate)"/>
+  <rect x="378" y="46" width="145" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="450.5" y="61.7" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Multiple</text>
+  <text x="450.5" y="78.7" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Devices (Synced)</text>
+</svg>

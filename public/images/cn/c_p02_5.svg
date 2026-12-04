@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="198" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="55" y="30" width="90" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="100.0" y="50.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">PC1</text>
+  <line x1="100" y1="74" x2="100" y2="130" stroke="#334155" stroke-width="2.2"/>
+  <rect x="175" y="30" width="90" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="220.0" y="50.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">PC2</text>
+  <line x1="220" y1="74" x2="220" y2="130" stroke="#334155" stroke-width="2.2"/>
+  <rect x="295" y="30" width="90" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="340.0" y="50.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">PC3</text>
+  <line x1="340" y1="74" x2="340" y2="130" stroke="#334155" stroke-width="2.2"/>
+  <rect x="415" y="30" width="90" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="460.0" y="50.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">PC4</text>
+  <line x1="460" y1="74" x2="460" y2="130" stroke="#334155" stroke-width="2.2"/>
+  <line x1="40" y1="130" x2="520" y2="130" stroke="#0f172a" stroke-width="5"/>
+  <rect x="32" y="118" width="12" height="24" rx="2" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="38.0" y="128.1" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700"></text>
+  <rect x="516" y="118" width="12" height="24" rx="2" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="522.0" y="128.1" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700"></text>
+  <text x="280" y="165.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">Backbone Cable (with Terminators)</text>
+</svg>

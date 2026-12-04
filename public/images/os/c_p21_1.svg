@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 265" width="620" height="265" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="618" height="263" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="45" y="28" width="165" height="42" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="127.5" y="47.0" text-anchor="middle" fill="#1e3a8a" font-size="14.5" font-weight="700">Process</text>
+  <line x1="127" y1="70" x2="127" y2="92" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="45" y="96" width="165" height="38" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="127.5" y="113.2" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Thread 1</text>
+  <line x1="210" y1="115" x2="310" y2="115" stroke="#334155" stroke-width="2"/>
+  <rect x="45" y="148" width="165" height="38" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="127.5" y="165.2" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Thread 2</text>
+  <line x1="210" y1="167" x2="310" y2="167" stroke="#334155" stroke-width="2"/>
+  <rect x="45" y="200" width="165" height="38" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="127.5" y="217.2" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Thread 3</text>
+  <line x1="210" y1="219" x2="310" y2="219" stroke="#334155" stroke-width="2"/>
+  <line x1="310" y1="115" x2="310" y2="219" stroke="#334155" stroke-width="2"/>
+  <line x1="310" y1="167" x2="386" y2="167" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="475" y="108.0" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">Kernel manages</text>
+  <text x="475" y="125.0" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">them directly</text>
+  <line x1="475" y1="128" x2="475" y2="142" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <rect x="390" y="146" width="170" height="56" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="475.0" y="171.9" text-anchor="middle" fill="#881337" font-size="15" font-weight="700">Kernel</text>
+</svg>

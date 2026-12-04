@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 175" width="580" height="175" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="578" height="173" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<line x1="80" y1="125" x2="515" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <line x1="80" y1="125" x2="80" y2="30" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="46" y="44.0" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Amplitude</text>
+  <text x="540" y="129.0" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Time</text>
+  <path d="M82.0,95.0 L85.2,90.4 L88.5,85.9 L91.8,81.4 L95.0,77.1 L98.2,73.0 L101.5,69.1 L104.8,65.6 L108.0,62.3 L111.2,59.4 L114.5,56.9 L117.8,54.8 L121.0,53.2 L124.2,52.0 L127.5,51.2 L130.8,51.0 L134.0,51.2 L137.2,52.0 L140.5,53.2 L143.8,54.8 L147.0,56.9 L150.2,59.4 L153.5,62.3 L156.8,65.6 L160.0,69.1 L163.2,73.0 L166.5,77.1 L169.8,81.4 L173.0,85.9 L176.2,90.4 L179.5,95.0 L182.8,99.6 L186.0,104.1 L189.2,108.6 L192.5,112.9 L195.8,117.0 L199.0,120.9 L202.2,124.4 L205.5,127.7 L208.8,130.6 L212.0,133.1 L215.2,135.2 L218.5,136.8 L221.8,138.0 L225.0,138.8 L228.2,139.0 L231.5,138.8 L234.8,138.0 L238.0,136.8 L241.2,135.2 L244.5,133.1 L247.8,130.6 L251.0,127.7 L254.2,124.4 L257.5,120.9 L260.8,117.0 L264.0,112.9 L267.2,108.6 L270.5,104.1 L273.8,99.6 L277.0,95.0 L280.2,90.4 L283.5,85.9 L286.8,81.4 L290.0,77.1 L293.2,73.0 L296.5,69.1 L299.8,65.6 L303.0,62.3 L306.2,59.4 L309.5,56.9 L312.8,54.8 L316.0,53.2 L319.2,52.0 L322.5,51.2 L325.8,51.0 L329.0,51.2 L332.2,52.0 L335.5,53.2 L338.8,54.8 L342.0,56.9 L345.2,59.4 L348.5,62.3 L351.8,65.6 L355.0,69.1 L358.2,73.0 L361.5,77.1 L364.8,81.4 L368.0,85.9 L371.2,90.4 L374.5,95.0 L377.8,99.6 L381.0,104.1 L384.2,108.6 L387.5,112.9 L390.8,117.0 L394.0,120.9 L397.2,124.4 L400.5,127.7 L403.8,130.6 L407.0,133.1 L410.2,135.2 L413.5,136.8 L416.8,138.0 L420.0,138.8 L423.2,139.0 L426.5,138.8 L429.8,138.0 L433.0,136.8 L436.2,135.2 L439.5,133.1 L442.8,130.6 L446.0,127.7 L449.2,124.4 L452.5,120.9 L455.8,117.0 L459.0,112.9 L462.2,108.6 L465.5,104.1 L468.8,99.6 L472.0,95.0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

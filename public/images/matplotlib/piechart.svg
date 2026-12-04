@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <pattern id="mplHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f1f5f9"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+<text x="280.0" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#111827">Mobile Market Share</text>
+<path d="M 280.00 232.00 L 280.00 77.00 A 155 155 0 0 0 188.89 357.40 Z" fill="#87ceeb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="194.5" y="208.2" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">40.0%</text>
+<text x="113.4" y="181.9" text-anchor="end" font-size="13.5" fill="#111827">Apple</text>
+<path d="M 284.79 246.74 L 193.68 372.14 A 155 155 0 0 0 432.20 294.64 Z" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+<text x="312.6" y="336.2" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">30.0%</text>
+<text x="338.9" y="417.3" text-anchor="start" font-size="13.5" fill="#111827">Samsung</text>
+<path d="M 280.00 232.00 L 427.41 279.90 A 155 155 0 0 0 371.11 106.60 Z" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="365.5" y="208.2" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">20.0%</text>
+<text x="446.6" y="181.9" text-anchor="start" font-size="13.5" fill="#111827">Xiaomi</text>
+<path d="M 280.00 232.00 L 371.11 106.60 A 155 155 0 0 0 280.00 77.00 Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="307.8" y="150.5" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">10.0%</text>
+<text x="334.1" y="69.4" text-anchor="start" font-size="13.5" fill="#111827">Others</text></svg>

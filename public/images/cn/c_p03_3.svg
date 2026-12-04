@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="458" height="248" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<line x1="105" y1="48" x2="355" y2="48" stroke="#475569" stroke-width="2"/>
+  <line x1="105" y1="48" x2="105" y2="198" stroke="#475569" stroke-width="2"/>
+  <line x1="105" y1="48" x2="355" y2="198" stroke="#475569" stroke-width="2"/>
+  <line x1="355" y1="48" x2="105" y2="198" stroke="#475569" stroke-width="2"/>
+  <line x1="355" y1="48" x2="355" y2="198" stroke="#475569" stroke-width="2"/>
+  <line x1="105" y1="198" x2="355" y2="198" stroke="#475569" stroke-width="2"/>
+  <rect x="67" y="26" width="76" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="105.0" y="45.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">A</text>
+  <rect x="317" y="26" width="76" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="355.0" y="45.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">B</text>
+  <rect x="67" y="176" width="76" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="105.0" y="195.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">C</text>
+  <rect x="317" y="176" width="76" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="355.0" y="195.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">D</text>
+</svg>

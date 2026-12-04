@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 255" width="560" height="255" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="253" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="72" y="32.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">Example:</text>
+  <rect x="140" y="42" width="240" height="74" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="260.0" y="77.1" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700"></text>
+  <rect x="160" y="50" width="200" height="28" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="260.0" y="62.2" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Critical Section</text>
+  <text x="260" y="98.0" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">Empty</text>
+  <circle cx="140" cy="164" r="7" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="140" y1="171" x2="140" y2="188" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="130" y1="178" x2="150" y2="178" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="140" y1="188" x2="132" y2="200" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="140" y1="188" x2="148" y2="200" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="140" y="214.0" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">T1 (Waiting)</text>
+  <circle cx="270" cy="164" r="7" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="270" y1="171" x2="270" y2="188" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="260" y1="178" x2="280" y2="178" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="270" y1="188" x2="262" y2="200" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="270" y1="188" x2="278" y2="200" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="270" y="214.0" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">T2 (Waiting)</text>
+  <line x1="315" y1="185" x2="360" y2="185" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="448" y="178.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">One of them should</text>
+  <text x="448" y="195.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">be selected to enter.</text>
+</svg>

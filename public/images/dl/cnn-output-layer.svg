@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><rect x="70" y="22" width="260" height="52" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+<text x="200" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Last Dense Layer</text>
+<text x="200" y="62" text-anchor="middle" font-size="13" fill="#1e3a8a">(logits)</text>
+<line x1="200" y1="74" x2="200" y2="94" stroke="#111827" stroke-width="1.6"/>
+<polygon points="200,97 196,90 204,90" fill="#111827"/>
+<rect x="70" y="98" width="260" height="52" rx="8" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.8"/>
+<text x="200" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">Output Layer</text>
+<text x="200" y="138" text-anchor="middle" font-size="13" fill="#5b21b6">(Activation Function)</text>
+<line x1="200" y1="150" x2="200" y2="174" stroke="#111827" stroke-width="1.6"/>
+<polygon points="200,177 196,170 204,170" fill="#111827"/>
+<rect x="70" y="178" width="260" height="42" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+<text x="200" y="204" text-anchor="middle" font-size="14.5" font-weight="700" fill="#047857">Probabilities</text></svg>

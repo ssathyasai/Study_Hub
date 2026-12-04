@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" width="520" height="440" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><text x="260.0" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Reinforcement Learning Loop</text>
+<rect x="86" y="46" width="260" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="104" y="71" font-size="14.5" font-weight="700" fill="#0f172a">Agent</text>
+<text x="104" y="90" font-size="11.5" fill="#475569">Decision maker / Learner</text>
+<line x1="216.0" y1="104" x2="216.0" y2="118" stroke="#334155" stroke-width="2"/>
+<polygon points="216.0,121 211.0,114 221.0,114" fill="#334155"/>
+<rect x="86" y="122" width="260" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="104" y="147" font-size="14.5" font-weight="700" fill="#0f172a">Choose Action</text>
+<text x="104" y="166" font-size="11.5" fill="#475569">Selects action in state</text>
+<line x1="216.0" y1="180" x2="216.0" y2="194" stroke="#334155" stroke-width="2"/>
+<polygon points="216.0,197 211.0,190 221.0,190" fill="#334155"/>
+<rect x="86" y="198" width="260" height="58" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="104" y="223" font-size="14.5" font-weight="700" fill="#0f172a">Environment</text>
+<text x="104" y="242" font-size="11.5" fill="#475569">Responds to action</text>
+<line x1="216.0" y1="256" x2="216.0" y2="270" stroke="#334155" stroke-width="2"/>
+<polygon points="216.0,273 211.0,266 221.0,266" fill="#334155"/>
+<rect x="86" y="274" width="260" height="58" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+<text x="104" y="299" font-size="14.5" font-weight="700" fill="#0f172a">Reward / Penalty</text>
+<text x="104" y="318" font-size="11.5" fill="#475569">Positive (+) or Negative (−) feedback</text>
+<line x1="216.0" y1="332" x2="216.0" y2="346" stroke="#334155" stroke-width="2"/>
+<polygon points="216.0,349 211.0,342 221.0,342" fill="#334155"/>
+<rect x="86" y="350" width="260" height="58" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8"/>
+<text x="104" y="375" font-size="14.5" font-weight="700" fill="#0f172a">Learn</text>
+<text x="104" y="394" font-size="11.5" fill="#475569">Improves policy to maximize reward</text>
+<path d="M 346 379 L 430 379 L 430 75 L 352 75" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+<polygon points="348,75 357,70 357,80" fill="#1e293b"/>
+<text x="444" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 444 230)">Feedback Loop</text></svg>

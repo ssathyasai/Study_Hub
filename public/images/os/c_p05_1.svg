@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="458" height="258" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="80" y="26" width="300" height="66" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="230.0" y="48.4" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700">User Space</text>
+  <text x="230.0" y="65.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Applications</text>
+  <rect x="80" y="92" width="300" height="82" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="230.0" y="122.4" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Kernel Space</text>
+  <text x="230.0" y="139.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">All OS Services (FS, IPC, Drivers, Sched)</text>
+  <rect x="80" y="174" width="300" height="56" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="230.0" y="200.1" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Hardware</text>
+</svg>

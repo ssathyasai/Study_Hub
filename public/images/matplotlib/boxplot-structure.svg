@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <pattern id="mplHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f1f5f9"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+<text x="320" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Box Plot Structure</text>
+<line x1="60" y1="140" x2="170" y2="140" stroke="#111827" stroke-width="2.2"/>
+<line x1="60" y1="115" x2="60" y2="165" stroke="#16a34a" stroke-width="3"/>
+<line x1="450" y1="140" x2="580" y2="140" stroke="#111827" stroke-width="2.2"/>
+<line x1="580" y1="115" x2="580" y2="165" stroke="#16a34a" stroke-width="3"/>
+<rect x="170" y="102" width="110" height="76" fill="#bfdbfe" stroke="#111827" stroke-width="2"/>
+<rect x="280" y="102" width="170" height="76" fill="#fed7aa" stroke="#111827" stroke-width="2"/>
+<line x1="280" y1="102" x2="280" y2="178" stroke="#dc2626" stroke-width="3.2"/>
+<text x="60" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">min</text>
+<text x="115" y="160" text-anchor="middle" font-size="12" fill="#475569">whisker</text>
+<text x="170" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">lower</text>
+<text x="170" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">quartile Q1</text>
+<text x="280" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">median</text>
+<text x="450" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">upper</text>
+<text x="450" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">quartile Q3</text>
+<text x="515" y="160" text-anchor="middle" font-size="12" fill="#475569">whisker</text>
+<text x="580" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">max</text>
+<path d="M 170 192 L 170 206 L 450 206 L 450 192" fill="none" stroke="#111827" stroke-width="1.6"/>
+<text x="310" y="230" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">interquartile range (IQR)</text></svg>

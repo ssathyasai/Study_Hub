@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" width="460" height="290" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="458" height="288" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="130" y="22" width="200" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="230.0" y="39.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Device wants to send</text>
+  <line x1="230" y1="60" x2="230" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="130" y="86" width="200" height="38" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="230.0" y="103.1" text-anchor="middle" fill="#312e81" font-size="13.5" font-weight="700">Sense the medium</text>
+  <line x1="230" y1="124" x2="230" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <polygon points="230,146 295,174 230,202 165,174" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="230" y="178.2" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Is it busy?</text>
+  <path d="M165,174 L105,174 L105,220" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+  <text x="132" y="165.0" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">YES</text>
+  <rect x="50" y="224" width="110" height="42" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="105.0" y="243.1" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700">Wait</text>
+  <path d="M295,174 L355,174 L355,220" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+  <text x="328" y="165.0" text-anchor="middle" fill="#059669" font-size="12.5" font-weight="700">NO</text>
+  <rect x="300" y="224" width="110" height="42" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="355.0" y="243.1" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Transmit</text>
+</svg>

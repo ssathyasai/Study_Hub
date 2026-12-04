@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 185" width="520" height="185" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="518" height="183" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="150" y="36.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Shared Resource</text>
+  <rect x="65" y="54" width="170" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="150.0" y="91.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">Bathroom</text>
+  <text x="150.0" y="109.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(Critical Section)</text>
+  <line x1="310" y1="102" x2="244" y2="102" stroke="#dc2626" stroke-width="2.2" marker-end="url(#a-red)"/>
+  <circle cx="355" cy="95" r="16" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="355" y="99.9" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700"></text>
+  <line x1="371" y1="95" x2="425" y2="95" stroke="#d97706" stroke-width="4"/>
+  <line x1="405" y1="95" x2="405" y2="110" stroke="#d97706" stroke-width="3.5"/>
+  <line x1="420" y1="95" x2="420" y2="110" stroke="#d97706" stroke-width="3.5"/>
+  <text x="390" y="140.0" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700">One Key (Mutex)</text>
+</svg>

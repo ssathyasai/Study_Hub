@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 305" width="440" height="305" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="438" height="303" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="95" y="22" width="250" height="36" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="220.0" y="38.1" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Process</text>
+  <line x1="220" y1="58" x2="220" y2="74" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="95" y="78" width="250" height="36" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="220.0" y="94.1" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="700">Entry Section (Request lock)</text>
+  <line x1="220" y1="114" x2="220" y2="130" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="95" y="134" width="250" height="36" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="220.0" y="150.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Critical Section</text>
+  <line x1="220" y1="170" x2="220" y2="186" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="95" y="190" width="250" height="36" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="220.0" y="206.1" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Exit Section (Release lock)</text>
+  <line x1="220" y1="226" x2="220" y2="242" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="95" y="246" width="250" height="36" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="220.0" y="262.1" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Remainder Section</text>
+</svg>

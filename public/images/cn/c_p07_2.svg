@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" width="460" height="420" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="458" height="418" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="230.0" y="28.0" text-anchor="middle" fill="#1d4ed8" font-size="16" font-weight="700">OSI MODEL (7 Layers)</text>
+  <rect x="75" y="48" width="310" height="46" rx="4" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="230.0" y="69.0" text-anchor="middle" fill="#881337" font-size="14" font-weight="700">Layer 7 · Application</text>
+  <rect x="75" y="96" width="310" height="46" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="230.0" y="117.0" text-anchor="middle" fill="#78350f" font-size="14" font-weight="700">Layer 6 · Presentation</text>
+  <rect x="75" y="144" width="310" height="46" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="230.0" y="165.0" text-anchor="middle" fill="#312e81" font-size="14" font-weight="700">Layer 5 · Session</text>
+  <rect x="75" y="192" width="310" height="46" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="230.0" y="213.0" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">Layer 4 · Transport</text>
+  <rect x="75" y="240" width="310" height="46" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="230.0" y="261.0" text-anchor="middle" fill="#164e63" font-size="14" font-weight="700">Layer 3 · Network</text>
+  <rect x="75" y="288" width="310" height="46" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="230.0" y="309.0" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">Layer 2 · Data Link</text>
+  <rect x="75" y="336" width="310" height="46" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="230.0" y="357.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Layer 1 · Physical</text>
+</svg>

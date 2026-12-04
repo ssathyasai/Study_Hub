@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="188" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="65" y="96.0" text-anchor="middle" fill="#dc2626" font-size="14.5" font-weight="700">Example:</text>
+  <rect x="210" y="34" width="100" height="40" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="260.0" y="51.9" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700">P1</text>
+  <line x1="240" y1="74" x2="190" y2="116" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <line x1="280" y1="74" x2="330" y2="116" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="135" y="120" width="95" height="40" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="182.5" y="137.9" text-anchor="middle" fill="#312e81" font-size="15" font-weight="700">P2</text>
+  <rect x="290" y="120" width="95" height="40" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="337.5" y="137.9" text-anchor="middle" fill="#312e81" font-size="15" font-weight="700">P3</text>
+  <text x="495" y="90.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="600">P1 is the parent</text>
+  <text x="495" y="108.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="600">of P2 and P3.</text>
+</svg>

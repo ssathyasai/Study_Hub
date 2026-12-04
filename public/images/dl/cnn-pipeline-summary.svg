@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 490" width="620" height="490" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><text x="310.0" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Convolutional Neural Network (CNN)</text>
+<rect x="40" y="46" width="540" height="36" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="46" width="540" height="36" rx="6" fill="#dbeafe"/>
+<text x="310" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1. Image Representation</text>
+<line x1="310" y1="82" x2="310" y2="95" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,98 306,91 314,91" fill="#475569"/>
+<rect x="40" y="98" width="540" height="56" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="98" width="540" height="30" rx="6" fill="#dbeafe"/>
+<text x="310" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">02. Convolution Layer</text>
+<text x="310" y="144" text-anchor="middle" font-size="12" fill="#1e293b">Filter / Kernel  •  Convolution Operation  •  Feature Map  •  Stride  •  Padding</text>
+<line x1="310" y1="154" x2="310" y2="167" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,170 306,163 314,163" fill="#475569"/>
+<rect x="40" y="170" width="540" height="36" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="170" width="540" height="36" rx="6" fill="#dbeafe"/>
+<text x="310" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">03. ReLU Activation Layer</text>
+<line x1="310" y1="206" x2="310" y2="219" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,222 306,215 314,215" fill="#475569"/>
+<rect x="40" y="222" width="540" height="56" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="222" width="540" height="30" rx="6" fill="#dbeafe"/>
+<text x="310" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">04. Pooling Layer</text>
+<text x="310" y="268" text-anchor="middle" font-size="12" fill="#1e293b">Max Pooling  •  Average Pooling</text>
+<line x1="310" y1="278" x2="310" y2="291" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,294 306,287 314,287" fill="#475569"/>
+<rect x="40" y="294" width="540" height="36" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="294" width="540" height="36" rx="6" fill="#dbeafe"/>
+<text x="310" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">05. Flatten Layer</text>
+<line x1="310" y1="330" x2="310" y2="343" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,346 306,339 314,339" fill="#475569"/>
+<rect x="40" y="346" width="540" height="36" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="346" width="540" height="36" rx="6" fill="#dbeafe"/>
+<text x="310" y="369" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">06. Fully Connected Layer (Dense Layer)</text>
+<line x1="310" y1="382" x2="310" y2="395" stroke="#475569" stroke-width="1.5"/>
+<polygon points="310,398 306,391 314,391" fill="#475569"/>
+<rect x="40" y="398" width="540" height="56" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="40" y="398" width="540" height="30" rx="6" fill="#dbeafe"/>
+<text x="310" y="419" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">07. Output Layer</text>
+<text x="310" y="444" text-anchor="middle" font-size="12" fill="#1e293b">Logits  •  Sigmoid Activation  •  Softmax Activation</text></svg>

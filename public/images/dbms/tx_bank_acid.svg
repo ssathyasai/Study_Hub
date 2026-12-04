@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="298" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Bank Transfer Transaction &amp; ACID Properties</text>
+  <rect x="22" y="42" width="195" height="240" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="119.5" y="119.0" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">Bank Transfer (Atomicity)</text>
+  <text x="119.5" y="135.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">A&#x27;s Account: − ₹500</text>
+  <text x="119.5" y="152.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">B&#x27;s Account: + ₹500</text>
+  <text x="119.5" y="168.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500"></text>
+  <text x="119.5" y="185.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">All Succeed → COMMIT ✓</text>
+  <text x="119.5" y="201.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Any Failure → ROLLBACK ✗</text>
+  <rect x="232" y="42" width="235" height="115" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="349.5" y="81.8" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Consistency (Valid State)</text>
+  <text x="349.5" y="97.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">Before: A=₹1000, B=₹1000 (Sum ₹2000)</text>
+  <text x="349.5" y="113.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">After: A=₹500, B=₹1500 (Sum ₹2000)</text>
+  <rect x="232" y="168" width="235" height="114" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="349.5" y="207.3" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Isolation (T1 vs T2)</text>
+  <text x="349.5" y="223.3" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2 waits or sees only committed</text>
+  <text x="349.5" y="239.3" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">data — prevents intermediate reads.</text>
+  <rect x="482" y="42" width="215" height="240" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="589.5" y="102.5" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="700">Durability (Permanent)</text>
+  <text x="589.5" y="119.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Transaction</text>
+  <text x="589.5" y="135.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">↓</text>
+  <text x="589.5" y="152.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">COMMIT</text>
+  <text x="589.5" y="168.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">↓</text>
+  <text x="589.5" y="185.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">System Crashes</text>
+  <text x="589.5" y="201.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">↓</text>
+  <text x="589.5" y="218.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">Data still exists ✓</text>
+</svg>

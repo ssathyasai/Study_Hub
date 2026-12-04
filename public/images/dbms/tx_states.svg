@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="288" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#0f172a" font-size="15.5" font-weight="700">Transaction States in DBMS</text>
+  <circle cx="95" cy="145" r="48" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0"/>
+  <text x="95" y="141.6" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Active</text>
+  <text x="95" y="157.6" text-anchor="middle" fill="#065f46" font-size="11" font-weight="500">State</text>
+  <line x1="143" y1="128" x2="236" y2="98" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="182" y="92.0" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Read/Write</text>
+  <text x="182" y="107.0" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">operations</text>
+  <circle cx="285" cy="90" r="50" fill="#ecfeff" stroke="#0891b2" stroke-width="2.0"/>
+  <text x="285" y="86.6" text-anchor="middle" fill="#164e63" font-size="12.5" font-weight="700">Partially</text>
+  <text x="285" y="102.1" text-anchor="middle" fill="#164e63" font-size="10.5" font-weight="500">Committed</text>
+  <line x1="335" y1="90" x2="444" y2="90" stroke="#059669" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="390" y="72.0" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">Permanent</text>
+  <text x="390" y="87.0" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">Store</text>
+  <circle cx="494" cy="90" r="48" fill="#ecfdf5" stroke="#10b981" stroke-width="2.0"/>
+  <text x="494" y="86.6" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">Committed</text>
+  <text x="494" y="102.1" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="500">State</text>
+  <circle cx="285" cy="224" r="46" fill="#fff1f2" stroke="#e11d48" stroke-width="2.0"/>
+  <text x="285" y="220.6" text-anchor="middle" fill="#881337" font-size="13" font-weight="700">Failed</text>
+  <text x="285" y="236.6" text-anchor="middle" fill="#881337" font-size="11" font-weight="500">State</text>
+  <line x1="135" y1="174" x2="244" y2="212" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="172" y="212.0" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Failure</text>
+  <line x1="285" y1="140" x2="285" y2="176" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="312" y="160.0" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Failure</text>
+  <line x1="331" y1="224" x2="442" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="386" y="214.0" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Rollback</text>
+  <circle cx="494" cy="224" r="46" fill="#fffbeb" stroke="#d97706" stroke-width="2.0"/>
+  <text x="494" y="220.6" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700">Aborted</text>
+  <text x="494" y="236.1" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="500">State</text>
+  <circle cx="635" cy="156" r="48" fill="#f8fafc" stroke="#475569" stroke-width="2.0"/>
+  <text x="635" y="152.6" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terminated</text>
+  <text x="635" y="168.1" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="500">State</text>
+  <line x1="540" y1="108" x2="594" y2="134" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <line x1="538" y1="206" x2="594" y2="178" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+</svg>

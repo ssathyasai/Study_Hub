@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 185" width="580" height="185" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="578" height="183" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="85" y="32.0" text-anchor="start" fill="#1d4ed8" font-size="14.5" font-weight="700">Allocation (Process = 180 MB):</text>
+  <rect x="60" y="54" width="75" height="46" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="97.5" y="75.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">100</text>
+  <rect x="135" y="54" width="95" height="46" rx="0" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="182.5" y="75.0" text-anchor="middle" fill="#881337" font-size="14" font-weight="700">180</text>
+  <rect x="230" y="54" width="110" height="46" rx="0" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="285.0" y="75.0" text-anchor="middle" fill="#164e63" font-size="14" font-weight="700">320</text>
+  <rect x="340" y="54" width="85" height="46" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="382.5" y="75.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">200</text>
+  <rect x="425" y="54" width="95" height="46" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="472.5" y="75.0" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">300</text>
+  <path d="M182,102 L182,130 L212,130" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="220" y="134.0" text-anchor="start" fill="#0f172a" font-size="13" font-weight="600">Allocated to first fit (500 MB block)</text>
+  <text x="220" y="151.0" text-anchor="start" fill="#0f172a" font-size="13" font-weight="600">remaining 320 MB free</text>
+</svg>

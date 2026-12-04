@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="698" height="268" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="350.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Shared Lock (S) vs Exclusive Lock (X)</text>
+  <rect x="22" y="44" width="320" height="205" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="182.0" y="144.6" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700"></text>
+  <text x="182" y="66.0" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Shared Lock (S Lock) — Allowed ✓</text>
+  <rect x="42" y="82" width="125" height="32" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="104.5" y="96.3" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">T1 → S(A)</text>
+  <rect x="197" y="82" width="125" height="32" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="259.5" y="96.3" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">T2 → S(A)</text>
+  <circle cx="182" cy="144" r="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+  <text x="182" y="148.6" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">A</text>
+  <rect x="92" y="186" width="70" height="32" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="127.0" y="200.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">T1 Read</text>
+  <rect x="202" y="186" width="70" height="32" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="237.0" y="200.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">T2 Read</text>
+  <line x1="168" y1="158" x2="134" y2="184" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)"/>
+  <line x1="196" y1="158" x2="230" y2="184" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)"/>
+  <rect x="358" y="44" width="320" height="205" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="518.0" y="144.6" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700"></text>
+  <text x="518" y="66.0" text-anchor="middle" fill="#881337" font-size="13" font-weight="700">Exclusive Lock (X Lock) — Blocked ✗</text>
+  <rect x="378" y="114" width="115" height="36" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="435.5" y="130.2" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">T1 → X(A)</text>
+  <text x="585" y="86.0" text-anchor="middle" fill="#881337" font-size="12" font-weight="700">While T1 holds X(A):</text>
+  <rect x="515" y="102" width="145" height="34" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="587.5" y="117.3" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">T2 → S(A)  ✗</text>
+  <rect x="515" y="148" width="145" height="34" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="587.5" y="163.3" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">T2 → X(A)  ✗</text>
+  <text x="585" y="212.0" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">T2 must wait!</text>
+</svg>

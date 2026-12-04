@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><rect x="24" y="20" width="632" height="128" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>
+<text x="340" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Training</text>
+<rect x="42" y="62" width="92" height="42" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="88.0" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Sentences</text>
+<line x1="134" y1="83" x2="160" y2="83" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="163,83 156,79 156,87" fill="#1e293b"/>
+<rect x="164" y="62" width="108" height="42" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="218.0" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Forward Pass</text>
+<line x1="272" y1="83" x2="298" y2="83" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="301,83 294,79 294,87" fill="#1e293b"/>
+<rect x="302" y="62" width="74" height="42" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="339.0" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Loss</text>
+<line x1="376" y1="83" x2="402" y2="83" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="405,83 398,79 398,87" fill="#1e293b"/>
+<rect x="406" y="62" width="78" height="42" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="445.0" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">BPTT</text>
+<line x1="484" y1="83" x2="510" y2="83" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="513,83 506,79 506,87" fill="#1e293b"/>
+<rect x="514" y="62" width="122" height="42" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="575.0" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Update Weights</text>
+<text x="340" y="132" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534">(Repeat many times)</text>
+<ellipse cx="340" cy="184" rx="46" ry="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+<path d="M 294 184 L 294 232 A 46 12 0 0 0 386 232 L 386 184" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="340" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Save</text>
+<text x="340" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Weights</text>
+<path d="M 575 104 L 575 210 L 392 210" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+<polygon points="388,210 396,206 396,214" fill="#1e293b"/>
+<path d="M 294 210 L 96 210 L 96 306" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+<polygon points="96,310 92,302 100,302" fill="#1e293b"/>
+<rect x="24" y="262" width="632" height="128" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="340" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">Prediction (Inference)</text>
+<rect x="42" y="312" width="108" height="52" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="96.0" y="343" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Input Words</text>
+<line x1="150" y1="338" x2="166" y2="338" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="169,338 162,334 162,342" fill="#1e293b"/>
+<rect x="170" y="312" width="106" height="52" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="223.0" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Forward Pass</text>
+<text x="223.0" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Only</text>
+<line x1="276" y1="338" x2="292" y2="338" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="295,338 288,334 288,342" fill="#1e293b"/>
+<rect x="296" y="312" width="118" height="52" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="355.0" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Next Word</text>
+<text x="355.0" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Probabilities</text>
+<line x1="414" y1="338" x2="430" y2="338" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="433,338 426,334 426,342" fill="#1e293b"/>
+<rect x="434" y="312" width="96" height="52" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="482.0" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Choose</text>
+<text x="482.0" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Highest</text>
+<line x1="530" y1="338" x2="546" y2="338" stroke="#1e293b" stroke-width="1.6"/>
+<polygon points="549,338 542,334 542,342" fill="#1e293b"/>
+<rect x="550" y="312" width="92" height="52" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="596.0" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Predicted</text>
+<text x="596.0" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Word</text></svg>

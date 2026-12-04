@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 255" width="720" height="255" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="253" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">Binary Set Operations: Union (∪), Intersection (∩) &amp; Difference (−)</text>
+  <text x="115" y="50.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Union (A ∪ B)</text>
+  <rect x="25" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="47.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">A</text>
+  <rect x="25" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="47.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">1</text>
+  <rect x="25" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="47.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="25" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="47.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="80" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="102.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">B</text>
+  <rect x="80" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="102.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="80" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="102.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">4</text>
+  <rect x="80" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="102.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">5</text>
+  <rect x="145" y="62" width="65" height="24" rx="0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="177.5" y="72.4" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">A ∪ B</text>
+  <rect x="145" y="86" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="177.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">1</text>
+  <rect x="145" y="110" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="177.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="145" y="134" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="177.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="145" y="158" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="177.5" y="168.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">4</text>
+  <rect x="145" y="182" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="177.5" y="192.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">5</text>
+  <line x1="232" y1="42" x2="232" y2="235" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="345" y="50.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Intersection (A ∩ B)</text>
+  <rect x="252" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="274.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">A</text>
+  <rect x="252" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="274.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">1</text>
+  <rect x="252" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="274.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="252" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="274.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="307" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="329.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">B</text>
+  <rect x="307" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="329.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="307" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="329.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="307" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="329.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">4</text>
+  <rect x="372" y="62" width="65" height="24" rx="0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="404.5" y="72.4" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">A ∩ B</text>
+  <rect x="372" y="86" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="404.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="372" y="110" width="65" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="404.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <line x1="458" y1="42" x2="458" y2="235" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="585" y="50.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Set Difference (−)</text>
+  <rect x="478" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="500.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">A</text>
+  <rect x="478" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="500.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">1</text>
+  <rect x="478" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="500.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="478" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="500.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="533" y="62" width="45" height="24" rx="0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="555.5" y="72.4" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">B</text>
+  <rect x="533" y="86" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="555.5" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">2</text>
+  <rect x="533" y="110" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="555.5" y="120.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">3</text>
+  <rect x="533" y="134" width="45" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="555.5" y="144.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">4</text>
+  <rect x="595" y="62" width="50" height="24" rx="0" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="620.0" y="72.4" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">A−B</text>
+  <rect x="595" y="86" width="50" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="620.0" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">1</text>
+  <rect x="653" y="62" width="50" height="24" rx="0" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="678.0" y="72.4" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">B−A</text>
+  <rect x="653" y="86" width="50" height="24" rx="0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="678.0" y="96.4" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500">4</text>
+</svg>

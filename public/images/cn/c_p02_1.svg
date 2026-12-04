@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 200" width="580" height="200" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="578" height="198" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="45" y="28" width="100" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="95.0" y="45.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">PC 1</text>
+  <line x1="145" y1="47" x2="200" y2="47" stroke="#334155" stroke-width="2"/>
+  <rect x="45" y="82" width="100" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="95.0" y="99.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">PC 2</text>
+  <line x1="145" y1="101" x2="200" y2="101" stroke="#334155" stroke-width="2"/>
+  <rect x="45" y="136" width="100" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="95.0" y="153.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">PC 3</text>
+  <line x1="145" y1="155" x2="200" y2="155" stroke="#334155" stroke-width="2"/>
+  <line x1="200" y1="47" x2="200" y2="155" stroke="#334155" stroke-width="2"/>
+  <line x1="200" y1="101" x2="250" y2="101" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="254" y="78" width="120" height="46" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="314.0" y="99.1" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="700">Switch</text>
+  <line x1="374" y1="101" x2="424" y2="101" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="428" y="78" width="115" height="46" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="485.5" y="99.1" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Router</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="308" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="26.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">ER Relationship Degrees (Unary, Binary &amp; Ternary)</text>
+  <text x="120" y="56.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Unary (Degree = 1)</text>
+  <rect x="55" y="72" width="130" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="120.0" y="88.2" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">EMPLOYEE</text>
+  <polygon points="120,126 182,152 120,178 58,152" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="120" y="156.2" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">MANAGES</text>
+  <line x1="120" y1="108" x2="120" y2="126" stroke="#334155" stroke-width="1.8"/>
+  <path d="M120,178 L120,210 L215,210 L215,90 L185,90" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="238" y1="44" x2="238" y2="290" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="480" y="56.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Binary (Degree = 2)</text>
+  <rect x="262" y="72" width="105" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="314.5" y="88.3" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">STUDENT</text>
+  <polygon points="475,66 533,90 475,114 417,90" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="475" y="94.2" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">ENROLLS</text>
+  <rect x="585" y="72" width="105" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="637.5" y="88.3" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">COURSE</text>
+  <line x1="367" y1="90" x2="417" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <line x1="533" y1="90" x2="585" y2="90" stroke="#334155" stroke-width="1.8"/>
+  <text x="480" y="146.0" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700">Ternary (Degree = 3)</text>
+  <rect x="420" y="158" width="120" height="32" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="480.0" y="172.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">SUPPLIER</text>
+  <polygon points="480,200 540,222 480,244 420,222" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="480" y="226.0" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">SUPPLIES</text>
+  <line x1="480" y1="190" x2="480" y2="200" stroke="#334155" stroke-width="1.8"/>
+  <rect x="280" y="258" width="120" height="32" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="340.0" y="272.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">PRODUCT</text>
+  <rect x="560" y="258" width="120" height="32" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="620.0" y="272.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">PROJECT</text>
+  <line x1="435" y1="232" x2="355" y2="258" stroke="#334155" stroke-width="1.8"/>
+  <line x1="525" y1="232" x2="605" y2="258" stroke="#334155" stroke-width="1.8"/>
+</svg>

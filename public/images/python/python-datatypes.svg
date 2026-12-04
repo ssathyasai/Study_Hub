@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#f87171"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" rx="16" fill="url(#bg)" stroke="#1e293b" stroke-width="2"/>
+  <text x="380" y="32" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">Python Data Types</text>
+
+  <!-- Root node -->
+  <rect x="40" y="138" width="142" height="74" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="111" y="170" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Python</text>
+  <text x="111" y="191" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="600">Data Types</text>
+
+  <!-- Connectors from Root to 5 Main Branches -->
+  <g stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M 182 152 L 240 72 L 284 72"/>
+    <path d="M 182 164 L 284 128"/>
+    <path d="M 182 175 L 284 175"/>
+    <path d="M 182 186 L 284 222"/>
+    <path d="M 182 198 L 240 292 L 284 292"/>
+  </g>
+
+  <!-- 5 Main Categories -->
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <rect x="290" y="52" width="150" height="38" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="365" y="76" fill="#fde68a">Numeric</text>
+
+    <rect x="290" y="109" width="150" height="38" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="365" y="133" fill="#fde68a">Dictionary</text>
+
+    <rect x="290" y="156" width="150" height="38" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="365" y="180" fill="#fde68a">Boolean</text>
+
+    <rect x="290" y="203" width="150" height="38" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="365" y="227" fill="#fde68a">Set</text>
+
+    <rect x="290" y="270" width="150" height="44" rx="8" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="365" y="297" fill="#fde68a">Sequence Type</text>
+  </g>
+
+  <!-- Numeric Sub-branches -->
+  <g stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M 440 66 L 496 42 L 542 42"/>
+    <path d="M 440 72 L 542 84"/>
+    <path d="M 440 78 L 496 126 L 542 126"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="700">
+    <rect x="548" y="24" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="45" fill="#6ee7b7">Integer (int)</text>
+
+    <rect x="548" y="67" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="88" fill="#6ee7b7">Complex Number</text>
+
+    <rect x="548" y="110" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="131" fill="#6ee7b7">Float (float)</text>
+  </g>
+
+  <!-- Sequence Type Sub-branches -->
+  <g stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M 440 284 L 496 244 L 542 244"/>
+    <path d="M 440 292 L 542 292"/>
+    <path d="M 440 300 L 496 336 L 542 336"/>
+  </g>
+  <g text-anchor="middle" font-size="12.5" font-weight="700">
+    <rect x="548" y="226" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="247" fill="#6ee7b7">Strings (str)</text>
+
+    <rect x="548" y="274" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="295" fill="#6ee7b7">List (list)</text>
+
+    <rect x="548" y="318" width="166" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="631" y="339" fill="#6ee7b7">Tuple (tuple)</text>
+  </g>
+</svg>

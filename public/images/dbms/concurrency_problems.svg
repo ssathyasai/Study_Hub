@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="738" height="318" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="370.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700">Concurrency Problems (Lost Update, Dirty Read, Non-Repeatable &amp; Phantom Read)</text>
+  <rect x="18" y="42" width="168" height="255" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="102.0" y="127.8" text-anchor="middle" fill="#881337" font-size="12" font-weight="700">a. Lost Update</text>
+  <text x="102.0" y="143.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(Initial A = 1000)</text>
+  <text x="102.0" y="159.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1: Read 1000 → A=900</text>
+  <text x="102.0" y="175.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2: Read 1000 → A=800</text>
+  <text x="102.0" y="191.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">Final: A = 800</text>
+  <text x="102.0" y="207.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(T1&#x27;s update lost!)</text>
+  <rect x="200" y="42" width="168" height="255" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="284.0" y="127.8" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">b. Dirty Read</text>
+  <text x="284.0" y="143.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(Initial A = 1000)</text>
+  <text x="284.0" y="159.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1 sets A=500 (uncommitted)</text>
+  <text x="284.0" y="175.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2 reads A = 500</text>
+  <text x="284.0" y="191.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1 ROLLBACK (A=1000)</text>
+  <text x="284.0" y="207.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(T2 read invalid data!)</text>
+  <rect x="382" y="42" width="168" height="255" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="466.0" y="127.8" text-anchor="middle" fill="#312e81" font-size="12" font-weight="700">c. Non-Repeatable Read</text>
+  <text x="466.0" y="143.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1: Read A = 1000</text>
+  <text x="466.0" y="159.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2: Update A=800 + COMMIT</text>
+  <text x="466.0" y="175.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1: Read A = 800</text>
+  <text x="466.0" y="191.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(Same row read twice</text>
+  <text x="466.0" y="207.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">gives different values!)</text>
+  <rect x="564" y="42" width="168" height="255" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="648.0" y="127.8" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">d. Phantom Read</text>
+  <text x="648.0" y="143.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1: Query CGPA&gt;8</text>
+  <text x="648.0" y="159.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">→ {Sathya, Ravi}</text>
+  <text x="648.0" y="175.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2: Inserts Rahul (9.0)</text>
+  <text x="648.0" y="191.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1 re-queries → sees Rahul</text>
+  <text x="648.0" y="207.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(Phantom row appears!)</text>
+</svg>

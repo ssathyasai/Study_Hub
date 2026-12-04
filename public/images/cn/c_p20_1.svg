@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480" width="580" height="480" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="578" height="478" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="290.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">CSMA/CD Flowchart (Carrier Sense + Collision Detection)</text>
+  <rect x="185" y="40" width="210" height="34" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="290.0" y="55.2" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">Device wants to send</text>
+  <line x1="290" y1="74" x2="290" y2="92" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="185" y="96" width="210" height="34" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="290.0" y="111.2" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="700">Sense the medium</text>
+  <line x1="290" y1="130" x2="290" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <polygon points="290,150 355,178 290,206 225,178" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="290" y="182.4" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700">Is it idle?</text>
+  <path d="M225,178 L115,178 L115,212" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+  <text x="165" y="168.0" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">No (Busy)</text>
+  <rect x="30" y="216" width="170" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="115.0" y="228.6" text-anchor="middle" fill="#881337" font-size="11.5" font-weight="700">Wait until channel</text>
+  <text x="115.0" y="244.1" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">becomes available</text>
+  <path d="M30,238 L16,238 L16,113 L181,113" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+  <path d="M355,178 L445,178 L445,212" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+  <text x="405" y="168.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">Yes (Idle)</text>
+  <rect x="360" y="216" width="170" height="38" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="445.0" y="233.2" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">Transmit the frame</text>
+  <line x1="445" y1="254" x2="445" y2="274" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <polygon points="445,276 517,304 445,332 373,304" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="445" y="300.8" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">Detect</text>
+  <text x="445" y="315.3" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">collision?</text>
+  <path d="M373,304 L210,304 L210,342" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+  <text x="290" y="294.0" text-anchor="middle" fill="#059669" font-size="12.5" font-weight="700">No</text>
+  <rect x="125" y="346" width="170" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="210.0" y="358.3" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Continue transmission</text>
+  <text x="210.0" y="374.3" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(Success)</text>
+  <line x1="445" y1="332" x2="445" y2="348" stroke="#dc2626" stroke-width="2" marker-end="url(#a-red)"/>
+  <text x="468" y="344.0" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">Yes</text>
+  <rect x="355" y="352" width="180" height="32" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="445.0" y="366.3" text-anchor="middle" fill="#881337" font-size="12" font-weight="700">Send jam signal</text>
+  <line x1="445" y1="384" x2="445" y2="398" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <rect x="355" y="400" width="180" height="30" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="445.0" y="413.3" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Stop + Random Backoff</text>
+  <path d="M355,415 L315,415 L315,450 L560,450 L560,113 L399,113" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-slate)"/>
+  <rect x="355" y="438" width="180" height="28" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="445.0" y="450.4" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">Retry → Sense again</text>
+</svg>

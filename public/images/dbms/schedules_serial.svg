@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="288" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Serial vs Non-Serial Schedules &amp; Serializability</text>
+  <rect x="22" y="44" width="200" height="125" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="122.0" y="72.8" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">Serial Schedule (T1 → T2)</text>
+  <text x="122.0" y="88.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">R1(A), W1(A), R1(B), W1(B)</text>
+  <text x="122.0" y="104.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">↓</text>
+  <text x="122.0" y="120.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">R2(A), W2(A)</text>
+  <text x="122.0" y="136.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">(No mixing; slower)</text>
+  <rect x="238" y="44" width="220" height="125" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="348.0" y="72.8" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Non-Serial (Interleaved)</text>
+  <text x="348.0" y="88.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">R1(A) → R2(B) → W1(A) → W2(B)</text>
+  <text x="348.0" y="104.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500"></text>
+  <text x="348.0" y="120.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T1: CPU ─ I/O ─ CPU</text>
+  <text x="348.0" y="136.8" text-anchor="middle" fill="#334155" font-size="11" font-weight="500">T2: CPU ─ I/O ─ CPU</text>
+  <rect x="474" y="44" width="224" height="125" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="586.0" y="80.0" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">Types of Serializability</text>
+  <text x="586.0" y="96.5" text-anchor="middle" fill="#334155" font-size="12" font-weight="500"></text>
+  <text x="586.0" y="113.0" text-anchor="middle" fill="#334155" font-size="12" font-weight="500">├─ Conflict Serializability</text>
+  <text x="586.0" y="129.5" text-anchor="middle" fill="#334155" font-size="12" font-weight="500">└─ View Serializability</text>
+  <rect x="22" y="188" width="676" height="82" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="360.0" y="219.0" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">When Do Two Operations Conflict? (Same data item, different transactions, &gt;= 1 WRITE)</text>
+  <text x="360.0" y="235.5" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">• R1(A), W2(A) → Conflict  ✓     • W1(A), R2(A) → Conflict  ✓     • W1(A), W2(A) → Conflict  ✓     • R1(A), R2(A) → No Conflict  ✗</text>
+</svg>

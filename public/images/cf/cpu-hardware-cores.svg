@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="430" rx="16" fill="url(#bg2)" stroke="#1e293b" stroke-width="2"/>
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">Multi-Core Processor (CPU) Die &amp; Motherboard Connections</text>
+  <text x="460" y="57" text-anchor="middle" fill="#94a3b8" font-size="12.5">One physical CPU package houses multiple independent cores connected via the Motherboard</text>
+
+  <!-- Pin / Socket outline around CPU chip -->
+  <rect x="46" y="84" width="470" height="312" rx="18" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Gold pins top/bottom accent -->
+  <g fill="#f59e0b" opacity="0.8">
+    <rect x="76" y="76" width="12" height="8" rx="2"/><rect x="106" y="76" width="12" height="8" rx="2"/>
+    <rect x="136" y="76" width="12" height="8" rx="2"/><rect x="166" y="76" width="12" height="8" rx="2"/>
+    <rect x="196" y="76" width="12" height="8" rx="2"/><rect x="226" y="76" width="12" height="8" rx="2"/>
+    <rect x="256" y="76" width="12" height="8" rx="2"/><rect x="286" y="76" width="12" height="8" rx="2"/>
+    <rect x="316" y="76" width="12" height="8" rx="2"/><rect x="346" y="76" width="12" height="8" rx="2"/>
+    <rect x="376" y="76" width="12" height="8" rx="2"/><rect x="406" y="76" width="12" height="8" rx="2"/>
+    <rect x="436" y="76" width="12" height="8" rx="2"/><rect x="466" y="76" width="12" height="8" rx="2"/>
+    <rect x="76" y="396" width="12" height="8" rx="2"/><rect x="106" y="396" width="12" height="8" rx="2"/>
+    <rect x="136" y="396" width="12" height="8" rx="2"/><rect x="166" y="396" width="12" height="8" rx="2"/>
+    <rect x="196" y="396" width="12" height="8" rx="2"/><rect x="226" y="396" width="12" height="8" rx="2"/>
+    <rect x="256" y="396" width="12" height="8" rx="2"/><rect x="286" y="396" width="12" height="8" rx="2"/>
+    <rect x="316" y="396" width="12" height="8" rx="2"/><rect x="346" y="396" width="12" height="8" rx="2"/>
+    <rect x="376" y="396" width="12" height="8" rx="2"/><rect x="406" y="396" width="12" height="8" rx="2"/>
+    <rect x="436" y="396" width="12" height="8" rx="2"/><rect x="466" y="396" width="12" height="8" rx="2"/>
+  </g>
+
+  <rect x="64" y="102" width="434" height="276" rx="12" fill="url(#chipGrad)" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="281" y="126" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700">Quad-Core CPU Silicon Package</text>
+
+  <!-- 4 Cores -->
+  <rect x="82" y="140" width="190" height="86" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="177" y="162" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">Core 1</text>
+  <text x="177" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">CU + ALU + Registers</text>
+  <text x="177" y="202" text-anchor="middle" fill="#94a3b8" font-size="11">L1 / L2 Cache</text>
+
+  <rect x="290" y="140" width="190" height="86" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="385" y="162" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">Core 2</text>
+  <text x="385" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">CU + ALU + Registers</text>
+  <text x="385" y="202" text-anchor="middle" fill="#94a3b8" font-size="11">L1 / L2 Cache</text>
+
+  <rect x="82" y="238" width="190" height="86" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="177" y="260" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">Core 3</text>
+  <text x="177" y="280" text-anchor="middle" fill="#cbd5e1" font-size="11.5">CU + ALU + Registers</text>
+  <text x="177" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">L1 / L2 Cache</text>
+
+  <rect x="290" y="238" width="190" height="86" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="385" y="260" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">Core 4</text>
+  <text x="385" y="280" text-anchor="middle" fill="#cbd5e1" font-size="11.5">CU + ALU + Registers</text>
+  <text x="385" y="300" text-anchor="middle" fill="#94a3b8" font-size="11">L1 / L2 Cache</text>
+
+  <!-- Shared L3 Cache -->
+  <rect x="82" y="334" width="398" height="32" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="281" y="355" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="600">Shared L3 Cache &amp; Memory Controller</text>
+
+  <!-- Motherboard Bus Block -->
+  <rect x="556" y="84" width="320" height="312" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+  <text x="716" y="114" text-anchor="middle" fill="#34d399" font-size="15" font-weight="700">Motherboard Interconnects</text>
+  <text x="716" y="133" text-anchor="middle" fill="#94a3b8" font-size="11.5">Main circuit board linking all hardware</text>
+
+  <rect x="580" y="152" width="272" height="50" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="716" y="174" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">RAM Slots (Primary Memory)</text>
+  <text x="716" y="192" text-anchor="middle" fill="#94a3b8" font-size="11">High-speed volatile active program memory</text>
+
+  <rect x="580" y="214" width="272" height="50" rx="9" fill="#1e293b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="716" y="236" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">GPU &amp; PCIe Expansion</text>
+  <text x="716" y="254" text-anchor="middle" fill="#94a3b8" font-size="11">Graphics &amp; parallel compute cards</text>
+
+  <rect x="580" y="276" width="272" height="50" rx="9" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="716" y="298" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Storage (NVMe SSD / SATA HDD)</text>
+  <text x="716" y="316" text-anchor="middle" fill="#94a3b8" font-size="11">Permanent non-volatile storage &amp; ROM/UEFI</text>
+
+  <rect x="580" y="338" width="272" height="44" rx="9" fill="#1e293b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="716" y="364" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="600">I/O Ports (USB, Display, Audio, NIC)</text>
+
+  <!-- Connector bus lines -->
+  <line x1="516" y1="180" x2="556" y2="180" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="516" y1="240" x2="556" y2="240" stroke="#a78bfa" stroke-width="3"/>
+  <line x1="516" y1="300" x2="556" y2="300" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="516" y1="358" x2="556" y2="358" stroke="#34d399" stroke-width="3"/>
+</svg>

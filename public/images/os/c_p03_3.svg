@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="618" height="228" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="40" y="26" width="175" height="46" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="127.5" y="47.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Computer A</text>
+  <line x1="215" y1="49" x2="285" y2="49" stroke="#334155" stroke-width="2"/>
+  <rect x="40" y="90" width="175" height="46" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="127.5" y="111.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Computer B</text>
+  <line x1="215" y1="113" x2="285" y2="113" stroke="#334155" stroke-width="2"/>
+  <rect x="40" y="154" width="175" height="46" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="127.5" y="175.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">Computer C</text>
+  <line x1="215" y1="177" x2="285" y2="177" stroke="#334155" stroke-width="2"/>
+  <line x1="285" y1="49" x2="285" y2="177" stroke="#334155" stroke-width="2"/>
+  <line x1="285" y1="113" x2="366" y2="113" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <rect x="370" y="76" width="200" height="74" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="470.0" y="102.4" text-anchor="middle" fill="#881337" font-size="13.5" font-weight="700">Distributed</text>
+  <text x="470.0" y="119.9" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">System</text>
+</svg>

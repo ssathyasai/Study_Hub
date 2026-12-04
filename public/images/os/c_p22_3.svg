@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="258" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="72" y="32.0" text-anchor="middle" fill="#1d4ed8" font-size="14.5" font-weight="700">Example:</text>
+  <rect x="140" y="42" width="280" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="280.0" y="88.1" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700"></text>
+  <rect x="160" y="50" width="240" height="28" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="280.0" y="62.2" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Critical Section</text>
+  <circle cx="200" cy="94" r="7" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="200" y1="101" x2="200" y2="118" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="190" y1="108" x2="210" y2="108" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="200" y1="118" x2="192" y2="130" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="200" y1="118" x2="208" y2="130" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="305" y="110.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700">Thread 1 → Inside</text>
+  <circle cx="120" cy="181" r="7" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="120" y1="188" x2="120" y2="205" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="110" y1="195" x2="130" y2="195" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="120" y1="205" x2="112" y2="217" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="120" y1="205" x2="128" y2="217" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="230" y="194.0" text-anchor="start" fill="#dc2626" font-size="13" font-weight="600">Thread 2 → Must wait</text>
+  <text x="230" y="211.0" text-anchor="start" fill="#dc2626" font-size="13" font-weight="600">(cannot enter until Thread 1 leaves)</text>
+</svg>

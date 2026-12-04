@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="308" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="120" y="22" width="240" height="48" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="240.0" y="35.7" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Client Application</text>
+  <text x="240.0" y="52.7" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(calls remote function)</text>
+  <line x1="240" y1="70" x2="240" y2="126" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+  <text x="345" y="96.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">RPC Request</text>
+  <text x="345" y="112.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">(function + params)</text>
+  <rect x="120" y="130" width="240" height="48" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="240.0" y="143.7" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">Server</text>
+  <text x="240.0" y="160.7" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(executes function)</text>
+  <line x1="240" y1="178" x2="240" y2="234" stroke="#059669" stroke-width="2.2" marker-end="url(#a-green)"/>
+  <text x="345" y="204.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">RPC Response</text>
+  <text x="345" y="220.0" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">(return value)</text>
+  <rect x="120" y="238" width="240" height="48" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="240.0" y="251.7" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Client Application</text>
+  <text x="240.0" y="268.7" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(receives result)</text>
+</svg>

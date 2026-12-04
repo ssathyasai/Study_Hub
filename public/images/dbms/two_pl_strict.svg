@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="a-slate" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="as-slate" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#334155"/></marker>
+    <marker id="a-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="as-blue" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#2563eb"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="as-red" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#dc2626"/></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#059669"/></marker>
+    <marker id="as-green" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#059669"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7.5,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="as-amber" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto"><path d="M7.5,0 L0,3 L7.5,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="308" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="360.0" y="24.0" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="700">Two-Phase Locking (2PL) &amp; Strict 2PL Timeline</text>
+  <line x1="55" y1="130" x2="285" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <text x="295" y="134.0" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Time</text>
+  <line x1="55" y1="130" x2="55" y2="42" stroke="#334155" stroke-width="1.8"/>
+  <line x1="60" y1="126" x2="250" y2="48" stroke="#2563eb" stroke-width="2.6" marker-end="url(#a-blue)"/>
+  <text x="135" y="64.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">Growing Phase</text>
+  <text x="135" y="80.0" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">(Acquire locks)</text>
+  <line x1="395" y1="130" x2="625" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <text x="635" y="134.0" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Time</text>
+  <line x1="395" y1="130" x2="395" y2="42" stroke="#334155" stroke-width="1.8"/>
+  <line x1="410" y1="48" x2="600" y2="126" stroke="#dc2626" stroke-width="2.6" marker-end="url(#a-red)"/>
+  <text x="540" y="64.0" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">Shrinking Phase</text>
+  <text x="540" y="80.0" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">(Release locks)</text>
+  <rect x="140" y="165" width="230" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="255.0" y="177.3" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">GROWING PHASE</text>
+  <text x="255.0" y="193.3" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(Acquire Locks)</text>
+  <rect x="370" y="165" width="230" height="44" rx="4" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="485.0" y="177.3" text-anchor="middle" fill="#881337" font-size="12" font-weight="700">SHRINKING PHASE</text>
+  <text x="485.0" y="193.3" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="500">(Release Locks)</text>
+  <line x1="600" y1="187" x2="675" y2="187" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <text x="688" y="191.0" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Time</text>
+  <text x="72" y="191.0" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Transaction T</text>
+  <text x="195" y="250.0" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">Lock-X(A)</text>
+  <text x="195" y="265.5" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">(acquire)</text>
+  <text x="310" y="250.0" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">Lock-S(B)</text>
+  <text x="310" y="265.5" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">(acquire)</text>
+  <text x="425" y="250.0" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Unlock-S(B)</text>
+  <text x="425" y="265.5" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">(release S)</text>
+  <text x="555" y="250.0" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Commit/Abort</text>
+  <text x="555" y="265.5" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">(release X lock)</text>
+  <line x1="195" y1="236" x2="195" y2="213" stroke="#334155" stroke-width="1.6" marker-end="url(#a-slate)"/>
+  <line x1="310" y1="236" x2="310" y2="213" stroke="#334155" stroke-width="1.6" marker-end="url(#a-slate)"/>
+  <line x1="425" y1="236" x2="425" y2="213" stroke="#334155" stroke-width="1.6" marker-end="url(#a-slate)"/>
+  <line x1="555" y1="236" x2="555" y2="213" stroke="#334155" stroke-width="1.6" marker-end="url(#a-slate)"/>
+</svg>

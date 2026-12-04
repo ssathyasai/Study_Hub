@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;"><text x="340.0" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Machine Learning Workflow</text>
+<rect x="40" y="50" width="180" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="130" cy="74" rx="20" ry="7" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<path d="M 110 74 L 110 100 A 20 7 0 0 0 150 100 L 150 74" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<path d="M 110 87 A 20 7 0 0 0 150 87" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<text x="130" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">1. Collect Data</text>
+<rect x="250" y="50" width="180" height="96" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="318" y="72" width="44" height="32" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<line x1="318" y1="83" x2="362" y2="83" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="318" y1="94" x2="362" y2="94" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="333" y1="72" x2="333" y2="104" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="348" y1="72" x2="348" y2="104" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="340" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">2. Preprocess Data</text>
+<rect x="460" y="50" width="180" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<circle cx="550" cy="88" r="16" fill="#ffffff" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,4"/>
+<circle cx="550" cy="88" r="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="550" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">3. Select Model</text>
+<rect x="40" y="226" width="180" height="96" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="110" y="266" width="9" height="14" fill="#d97706"/>
+<rect x="125" y="258" width="9" height="22" fill="#d97706"/>
+<rect x="140" y="250" width="9" height="30" fill="#d97706"/>
+<text x="130" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">4. Train Model</text>
+<rect x="250" y="226" width="180" height="96" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+<polyline points="318,248 318,280 362,280" fill="none" stroke="#db2777" stroke-width="2"/>
+<polyline points="324,274 336,260 347,266 358,252" fill="none" stroke="#db2777" stroke-width="2"/>
+<circle cx="324" cy="274" r="3" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<circle cx="336" cy="260" r="3" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<circle cx="347" cy="266" r="3" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<circle cx="358" cy="252" r="3" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+<text x="340" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">5. Evaluate Model</text>
+<rect x="460" y="226" width="180" height="96" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+<rect x="528" y="248" width="44" height="28" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+<line x1="540" y1="281" x2="560" y2="281" stroke="#0284c7" stroke-width="2.2"/>
+<path d="M 550 253 L 556 267 L 550 264 L 544 267 Z" fill="#0284c7"/>
+<text x="550" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">6. Deploy &amp; Predict</text>
+<line x1="224" y1="98" x2="246" y2="98" stroke="#334155" stroke-width="2"/>
+<polygon points="248,98 240,93 240,103" fill="#334155"/>
+<line x1="224" y1="274" x2="246" y2="274" stroke="#334155" stroke-width="2"/>
+<polygon points="248,274 240,269 240,279" fill="#334155"/>
+<line x1="434" y1="98" x2="456" y2="98" stroke="#334155" stroke-width="2"/>
+<polygon points="458,98 450,93 450,103" fill="#334155"/>
+<line x1="434" y1="274" x2="456" y2="274" stroke="#334155" stroke-width="2"/>
+<polygon points="458,274 450,269 450,279" fill="#334155"/>
+<path d="M 550 146 L 550 176 L 130 176 L 130 220" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="130,224 125,215 135,215" fill="#334155"/></svg>
