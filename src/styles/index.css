@@ -71,6 +71,10 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -91,6 +95,8 @@ button {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
 }
 
 /* Sidebar */
@@ -1488,6 +1494,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  min-width: 0;
+}
+
+.concept-blocks > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .block-heading {
@@ -1515,6 +1527,7 @@ button {
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .block-list-title {
@@ -1704,6 +1717,9 @@ button {
   letter-spacing: 0.015em;
   color: var(--text-primary);
   line-height: 2;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .inline-math {
@@ -1952,6 +1968,9 @@ button {
   font-size: 1.04rem;
   color: var(--text-secondary);
   line-height: 2;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .problem-step sup,
@@ -2529,6 +2548,10 @@ button {
 }
 
 @media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
   .mobile-only {
     display: inline-grid;
   }
@@ -2541,14 +2564,14 @@ button {
     position: fixed;
     left: 0;
     top: 0;
-    width: 276px;
+    width: 264px;
     border-right: 1px solid var(--border-subtle);
     transform: translateX(-100%);
     transition: transform 0.2s ease;
   }
 
   .sidebar.desktop-collapsed {
-    width: 276px;
+    width: 264px;
   }
 
   .sidebar.open {
@@ -2564,9 +2587,33 @@ button {
   }
 
   .topbar {
-    padding: 0 12px;
-    height: 56px;
-    gap: 10px;
+    padding: 0 10px;
+    height: 50px;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .breadcrumbs {
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+
+  .search-trigger,
+  .icon-btn {
+    height: 32px;
+  }
+
+  .icon-btn {
+    width: 32px;
+  }
+
+  .search-trigger {
+    padding: 0 9px;
   }
 
   .search-placeholder,
@@ -2576,13 +2623,32 @@ button {
 
   .main-content,
   .main-content:has(.topic-layout) {
-    padding: 14px 12px 48px;
+    padding: 12px 10px 40px;
+  }
+
+  .section-heading {
+    font-size: 1.25rem;
+  }
+
+  .section-subheading {
+    font-size: 0.86rem;
   }
 
   .sections-grid,
   .topics-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .section-card,
+  .topic-card {
+    padding: 14px 15px;
+    gap: 8px;
+  }
+
+  .section-card-title,
+  .topic-card-title {
+    font-size: 1rem;
   }
 
   .section-hero,
@@ -2590,60 +2656,118 @@ button {
   .revision-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
   }
 
+  .section-hero-title,
   .topic-page-title {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
 
   .concept-article {
-    padding: 18px 14px;
+    padding: 14px 12px;
     border-radius: var(--radius-md);
   }
 
+  .concept-header {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .concept-blocks {
+    gap: 13px;
+  }
+
   .concept-title {
-    font-size: 1.28rem;
+    font-size: 1.15rem;
   }
 
   .block-heading {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
   }
 
   .block-paragraph,
   .block-list {
-    font-size: 0.98rem;
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .callout {
+    padding: 12px 13px;
+  }
+
+  .callout-body {
+    font-size: 0.88rem;
+  }
+
+  .formula-card,
+  .problem-card,
+  .takeaways-card {
+    padding: 12px 13px;
+  }
+
+  .formula-expr {
+    font-size: 1.04rem;
     line-height: 1.75;
   }
 
+  .problem-question {
+    font-size: 0.92rem;
+  }
+
+  .problem-step {
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
   .code-pre {
-    padding: 12px;
-    font-size: 0.8rem;
-    line-height: 1.55;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .table-title {
+    padding: 9px 12px;
+    font-size: 0.85rem;
   }
 
   .study-table th,
   .study-table td {
-    padding: 8px 10px;
+    padding: 7px 9px;
     font-size: 0.82rem;
   }
 
+  .figure-header {
+    padding: 8px 11px;
+  }
+
+  .figure-title {
+    font-size: 0.76rem;
+  }
+
   .figure-stage {
-    padding: 10px;
+    padding: 8px;
   }
 
   .figure-img-raster {
     max-width: 100%;
-    max-height: 320px;
+    max-height: 250px;
   }
 
   .figure-img-svg {
-    max-height: 360px;
+    max-height: 260px;
+  }
+
+  .figure-caption {
+    padding: 8px 12px;
+    font-size: 0.8rem;
   }
 
   .nav-section-btn,
   .nav-topic-item,
   .back-link {
-    min-height: 40px;
+    min-height: 38px;
   }
 }
