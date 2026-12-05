@@ -5,7 +5,9 @@ export type SectionId =
   | 'aiml-data-science'
   | 'aptitude'
   | 'projects'
-  | 'web-development';
+  | 'web-development'
+  | 'group-discussion'
+  | 'hr-round';
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -135,7 +137,9 @@ export interface Section {
     | 'BrainCircuit'
     | 'Calculator'
     | 'FolderGit2'
-    | 'Globe';
+    | 'Globe'
+    | 'Users'
+    | 'Briefcase';
   suggestedTopics: string[];
   topics: Topic[];
 }

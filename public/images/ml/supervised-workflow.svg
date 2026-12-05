@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <text x="350" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">How Supervised Learning Works</text>
+
+  <!-- Step 1: Labeled Training Data -->
+  <rect x="20" y="54" width="150" height="114" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="95" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Labeled Training</text>
+  <text x="95" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Data</text>
+  <text x="95" y="110" text-anchor="middle" font-size="11" fill="#166534">(Input + Output)</text>
+  <!-- Mini table icon -->
+  <rect x="44" y="122" width="102" height="34" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="44" y="122" width="102" height="11" rx="2" fill="#dcfce7"/>
+  <line x1="78" y1="122" x2="78" y2="156" stroke="#16a34a" stroke-width="1.2"/>
+  <line x1="112" y1="122" x2="112" y2="156" stroke="#16a34a" stroke-width="1.2"/>
+  <line x1="44" y1="133" x2="146" y2="133" stroke="#16a34a" stroke-width="1.2"/>
+  <line x1="44" y1="145" x2="146" y2="145" stroke="#16a34a" stroke-width="1.2"/>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="172" y1="111" x2="196" y2="111" stroke="#334155" stroke-width="2"/>
+  <polygon points="200,111 192,106 192,116" fill="#334155"/>
+
+  <!-- Step 2: Learning Algorithm -->
+  <rect x="202" y="70" width="132" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="268" cy="54" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="268" cy="54" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="268" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Learning</text>
+  <text x="268" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Algorithm</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="336" y1="111" x2="360" y2="111" stroke="#334155" stroke-width="2"/>
+  <polygon points="364,111 356,106 356,116" fill="#334155"/>
+
+  <!-- Step 3: Model -->
+  <rect x="366" y="82" width="100" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="416" y="116" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4c1d95">Model</text>
+
+  <!-- Dashed arrow down to Learned Mapping -->
+  <line x1="416" y1="142" x2="416" y2="196" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="416,202 411,193 421,193" fill="#7c3aed"/>
+  <text x="416" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Learned Mapping</text>
+  <text x="416" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">(Input → Output)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="468" y1="111" x2="494" y2="111" stroke="#334155" stroke-width="2"/>
+  <polygon points="498,111 490,106 490,116" fill="#334155"/>
+
+  <!-- Step 4: Predictions on New Data -->
+  <rect x="500" y="58" width="180" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="590" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">Predictions on</text>
+  <text x="590" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">New Data</text>
+  <!-- Mini chart icon -->
+  <rect x="556" y="110" width="68" height="42" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="564" y="136" width="8" height="11" fill="#16a34a"/>
+  <rect x="576" y="131" width="8" height="16" fill="#2563eb"/>
+  <rect x="588" y="126" width="8" height="21" fill="#f59e0b"/>
+  <rect x="600" y="120" width="8" height="27" fill="#ea580c"/>
+  <polyline points="564,132 580,125 592,121 608,114" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+</svg>

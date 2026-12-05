@@ -3998,57 +3998,83 @@ plt.show()`,
       id: 'machine-learning',
       title: '8. Machine Learning',
       description:
-        'ML components & workflow, Supervised/Unsupervised/Reinforcement Learning, Linear Regression (Gradient Descent & Normal Equation), and Multiple Linear Regression.',
-      tags: ['ML Workflow', 'Supervised/Unsupervised/RL', 'Linear Regression', 'MLR'],
+        'ML workflow, Regression (Linear/MLR/Polynomial), Classification (Logistic, KNN, Trees, Random Forest, SVM, Naive Bayes, Boosting/XGBoost/AdaBoost), Clustering (K-Means, Hierarchical, DBSCAN), PCA/LDA, Association Rules, Optimization & Evaluation.',
+      tags: ['Regression', 'Classification', 'Boosting', 'Clustering', 'PCA/LDA', 'Optimization', 'Metrics'],
       concepts: [],
       subTopics: [
         {
           id: 'ml-intro-workflow',
           title: '1. Introduction & ML Workflow',
           description:
-            'What Machine Learning is, why ML is needed, core ML components, and the 6-step end-to-end Machine Learning workflow.',
+            'What Machine Learning is, why Machine Learning is needed, Components of Machine Learning, and the 6-step Machine Learning Workflow.',
           tags: ['Intro', 'Components', 'Workflow'],
           concepts: [
             {
               id: 'ml-what-is-and-components',
               title: 'What Is Machine Learning, Why ML & Components',
               summary:
-                'Core ML definition, why hand-written rules fail on complex tasks, and the 7 building blocks (Data, X, Y, Algorithm, Training, Model, Prediction).',
+                'Definition of Machine Learning, why hand-written rules fail on complex problems, 7 core ML components, and the 6-step ML Workflow diagram.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
-              tags: ['ML Basics', 'Features', 'Target', 'Model'],
+              tags: ['Machine Learning', 'Feature (X)', 'Target (y)', 'Workflow'],
               blocks: [
                 {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Machine Learning',
-                  text: '**Machine Learning** is a branch of AI that enables computers to learn from data and make predictions **without explicit programming**.',
+                  type: 'heading',
+                  text: 'What Is Machine Learning?',
                 },
                 {
-                  type: 'callout',
-                  variant: 'note',
-                  title: 'Why ML?',
-                  text: 'Some problems are too complex to solve with hand-written rules. **Examples:** Spam detection, face recognition, speech recognition.',
+                  type: 'paragraph',
+                  text: '**Machine Learning** is a branch of Artificial Intelligence that enables computers to learn patterns from data and make predictions or decisions without being explicitly programmed.',
                 },
                 {
-                  type: 'table',
-                  title: 'Components of Machine Learning',
-                  headers: ['Component', 'Meaning'],
-                  rows: [
-                    ['**Data**', 'Information used for learning'],
-                    ['**Features (X)**', 'Input variables'],
-                    ['**Target / Label (Y)**', 'Output to be predicted'],
-                    ['**Algorithm**', 'Learning method'],
-                    ['**Training**', 'Learning from data'],
-                    ['**Model**', 'Result obtained after training'],
-                    ['**Prediction**', 'Output for new data'],
+                  type: 'heading',
+                  text: 'Why Machine Learning?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Some problems are too complex to solve using hand-written rules.',
+                    'Machine Learning learns patterns directly from data to solve such problems.',
                   ],
                 },
                 {
+                  type: 'list',
+                  title: 'Examples',
+                  items: [
+                    'Email spam detection',
+                    'Face recognition',
+                    'Speech recognition',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Components of Machine Learning',
+                },
+                {
+                  type: 'table',
+                  title: 'Core ML Building Blocks',
+                  headers: ['Component', 'Meaning'],
+                  rows: [
+                    ['**Data**', 'Information used for learning.'],
+                    ['**Feature (`X`)**', 'Input variable used for prediction.'],
+                    ['**Target / Label (`y`)**', 'Output to be predicted.'],
+                    ['**Algorithm**', 'Learning method used to identify patterns.'],
+                    ['**Training**', 'Process of learning patterns from data.'],
+                    ['**Model**', 'Learned representation after training.'],
+                    ['**Prediction**', 'Output generated for new data.'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Machine Learning Workflow',
+                },
+                {
                   type: 'image',
-                  title: 'Machine Learning Workflow',
                   src: '/images/ml/ml-workflow.svg',
-                  alt: '6-step Machine Learning Workflow: Collect Data, Preprocess Data, Select Model, Train Model, Evaluate Model, Deploy & Predict',
+                  alt: 'Machine Learning Workflow: 1. Collect Data -> 2. Preprocess Data -> 3. Select Model -> 4. Train Model -> 5. Evaluate Model -> 6. Deploy & Predict',
+                  title: 'Machine Learning Workflow',
+                  caption:
+                    'End-to-end 6-step ML lifecycle from collecting data to deploying predictions.',
                 },
               ],
             },
@@ -4058,211 +4084,271 @@ plt.show()`,
           id: 'ml-types',
           title: '2. Types of Machine Learning',
           description:
-            'Supervised Learning (Classification & Regression), Unsupervised Learning (Clustering, Dimensionality Reduction, Association), and Reinforcement Learning.',
+            'Supervised Learning (Classification & Regression), Unsupervised Learning (Clustering, Dimensionality Reduction, Association Rule Learning), and Reinforcement Learning (Model-Free & Model-Based RL).',
           tags: ['Supervised', 'Unsupervised', 'Reinforcement Learning'],
           concepts: [
             {
               id: 'ml-supervised',
               title: 'A. Supervised Machine Learning',
               summary:
-                'Train on labeled data (X, Y) to learn input–output mappings for Classification and Regression tasks.',
+                'Learning from labeled training data (Input + Output), worked examples, characteristics, Classification vs Regression with scatter plots, and real-world applications.',
               difficulty: 'Beginner',
-              estimatedMinutes: 5,
-              tags: ['Supervised', 'Classification', 'Regression'],
+              estimatedMinutes: 7,
+              tags: ['Supervised Learning', 'Classification', 'Regression', 'Labeled Data'],
               blocks: [
                 {
-                  type: 'callout',
-                  variant: 'note',
-                  title: 'Definition',
-                  text: '**Supervised Learning** trains a model using **labeled data** (input + correct output) to learn input–output mappings and make predictions on unseen data.',
+                  type: 'heading',
+                  text: 'Supervised Machine Learning',
                 },
                 {
-                  type: 'list',
-                  ordered: true,
-                  title: 'How It Works',
-                  items: [
-                    '**Training Data**: Input + Correct Output.',
-                    '**Algorithm**: Learns from the data.',
-                    '**Model**: Learns mapping (`input → output`).',
-                    '**Prediction**: Predicts output for new data.',
-                  ],
+                  type: 'paragraph',
+                  text: '**Supervised Machine Learning** is a type of machine learning where the model is trained on **labeled data** (input with correct output) to learn the mapping between inputs and outputs. The model uses this knowledge to make predictions on new, unseen data.',
                 },
                 {
-                  type: 'table',
-                  title: 'Supervised Learning Examples',
-                  headers: ['Use Case', 'Input → Output'],
-                  rows: [
-                    ['Email Spam Detection', 'Email Text → Spam / Not Spam'],
-                    ['House Price Prediction', 'House Details → Price'],
-                    ['Disease Prediction', 'Symptoms → Disease / No Disease'],
-                    ['Credit Score Prediction', 'Financial Details → Credit Score'],
-                  ],
-                },
-                {
-                  type: 'list',
-                  title: 'Key Points',
-                  items: [
-                    '**Labeled Data**: Trained using input data with correct outputs.',
-                    '**Learning**: Learns the relationship between inputs and outputs.',
-                    '**Prediction**: Predicts outputs for new, unseen data.',
-                    '**Evaluation**: Uses metrics like Accuracy, Precision, Recall, F1-score, RMSE.',
-                    '**Goal**: Minimize errors and improve generalization.',
-                  ],
+                  type: 'image',
+                  src: '/images/ml/supervised-workflow.svg',
+                  alt: 'How Supervised Learning Works: Labeled Training Data (Input + Output) -> Learning Algorithm -> Model (Learned Mapping Input -> Output) -> Predictions on New Data',
+                  title: 'How Supervised Learning Works',
+                  caption:
+                    'A learning algorithm maps labeled inputs to outputs to build a model that predicts on new unseen data.',
                 },
                 {
                   type: 'table',
-                  title: 'Types of Supervised Learning',
-                  headers: ['Type', 'What It Predicts', 'Examples'],
+                  title: 'Examples of Supervised Learning',
+                  headers: ['Problem', 'Type', 'Input (X)', 'Output (y)'],
                   rows: [
-                    [
-                      '**1. Classification**',
-                      'Discrete (categorical) outputs',
-                      'Spam / Not Spam, Disease / No Disease, Cat / Dog, Yes / No',
-                    ],
-                    [
-                      '**2. Regression**',
-                      'Continuous (numerical) outputs',
-                      'House Price, Stock Price, Temperature, Sales',
-                    ],
+                    ['**1. Email Spam Detection**', 'Classification', 'Email text', 'Spam / Not Spam'],
+                    ['**2. House Price Prediction**', 'Regression', 'Size, Location, Rooms, etc.', 'House Price'],
+                    ['**3. Disease Prediction**', 'Classification', 'Symptoms, Age, Test Results, etc.', 'Disease / No Disease'],
+                    ['**4. Credit Score Prediction**', 'Classification', 'Income, Spending, Credit History, etc.', 'Good / Bad Credit Score'],
                   ],
+                },
+                {
+                  type: 'list',
+                  title: 'Key Characteristics of Supervised Learning',
+                  items: [
+                    '**Uses Labeled Data**: Trained on data that already contains the correct output.',
+                    '**Learns Mapping**: Model learns the relationship between input features (`X`) and output labels (`y`).',
+                    '**Prediction**: Predicts outputs for new, unseen data after training.',
+                    '**Evaluation**: Performance is measured using metrics like Accuracy, Precision, Recall, F1-score, RMSE, etc.',
+                    '**Goal**: Minimize prediction error and improve generalization to unseen data.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Types of Supervised Learning',
+                },
+                {
+                  type: 'heading',
+                  text: '1. Classification',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Predicts a **discrete (categorical)** output.',
+                },
+                {
+                  type: 'list',
+                  title: 'Classification Examples',
+                  items: [
+                    'Spam / Not Spam',
+                    'Disease / No Disease',
+                    'Cat / Dog',
+                    'Yes / No',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/supervised-classification.svg',
+                  alt: 'Classification scatter plot showing discrete classes separated by a green linear decision boundary',
+                  title: 'Classification Decision Boundary',
+                  caption:
+                    'Separates data points into distinct discrete categories using a decision boundary.',
+                },
+                {
+                  type: 'heading',
+                  text: '2. Regression',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Predicts a **continuous (numeric)** output.',
+                },
+                {
+                  type: 'list',
+                  title: 'Regression Examples',
+                  items: [
+                    'House Price Prediction',
+                    'Stock Price Prediction',
+                    'Temperature Prediction',
+                    'Sales Prediction',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/supervised-regression.svg',
+                  alt: 'Regression scatter plot showing blue training data points fitted with a red continuous regression line',
+                  title: 'Regression Best-Fit Line',
+                  caption:
+                    'Models a continuous numerical relationship between input features and output targets.',
                 },
                 {
                   type: 'list',
                   title: 'Applications of Supervised Learning',
                   items: [
                     '**Spam Detection**: Classifies emails as spam or not spam.',
-                    '**Recommendation Systems**: Predicts user preferences and suggests items.',
-                    '**Finance**: Credit scoring, loan approval, fraud detection.',
+                    '**Recommendation Systems**: Predicts user preferences and suggests relevant items.',
+                    '**Finance**: Credit scoring, loan approval and fraud detection.',
                     '**Healthcare**: Disease prediction and patient risk assessment.',
                     '**Sales & Marketing**: Sales forecasting and customer churn prediction.',
+                    '**Autonomous Vehicles**: Object detection, lane detection and traffic sign recognition.',
                   ],
                 },
               ],
             },
             {
               id: 'ml-unsupervised',
-              title: 'B. Unsupervised Machine Learning',
+              title: 'B. Unsupervised Learning',
               summary:
-                'Discover hidden patterns and structure from unlabeled data through Clustering, Dimensionality Reduction, and Association Rules.',
+                'Learning patterns from unlabeled data without predefined outputs, training data example, workflow diagram, and Clustering, Dimensionality Reduction & Association Rule Learning.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
-              tags: ['Unsupervised', 'Clustering', 'PCA', 'Association'],
+              tags: ['Unsupervised Learning', 'Clustering', 'Dimensionality Reduction', 'Association Rule Learning'],
               blocks: [
                 {
-                  type: 'callout',
-                  variant: 'note',
-                  title: 'Definition',
-                  text: '**Unsupervised Learning** learns from **unlabeled data** — no target labels or correct answers are provided. The algorithm automatically discovers patterns and groups similar data.',
+                  type: 'heading',
+                  text: 'Unsupervised Learning',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Unsupervised Learning** is a type of Machine Learning where the model learns patterns from **unlabeled data** without predefined correct outputs.',
                 },
                 {
                   type: 'table',
-                  title: 'Example Training Data (Unlabeled — No Target Column)',
-                  headers: ['Age', 'Salary (₹)'],
+                  title: 'Training Data (Unlabeled)',
+                  headers: ['Salary (₹)', 'Age'],
                   rows: [
-                    ['23', '80,000'],
-                    ['25', '85,000'],
-                    ['55', '90,000'],
-                    ['60', '95,000'],
+                    ['80,000', '23'],
+                    ['85,000', '25'],
+                    ['90,000', '55'],
+                    ['95,000', '60'],
+                    ['...', '...'],
+                  ],
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'No target labels like "Customer Type" are provided.',
+                    'The algorithm automatically discovers patterns and groups similar data points.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Key Characteristics',
+                  items: [
+                    '**Uses Unlabeled Data**: No target or output labels are provided.',
+                    '**Finds Patterns Automatically**: Discovers hidden structures or patterns in data.',
+                    '**Outputs Groups or Relationships**: Provides insights instead of predefined target predictions.',
+                    '**Exploratory in Nature**: Helps understand data and discover hidden information.',
+                    '**Common Techniques**: Clustering, Dimensionality Reduction and Association Rule Learning.',
                   ],
                 },
                 {
                   type: 'image',
-                  title: 'Working of Unsupervised Machine Learning',
                   src: '/images/ml/unsupervised-workflow.svg',
-                  alt: 'Unlabeled Data -> Algorithm finds patterns -> Groups/Structures -> Useful Insights',
+                  alt: 'How Unsupervised Learning Works: Unlabeled Data -> Algorithm automatically finds patterns -> Groups / Patterns / Structures -> Useful Insights & Understanding',
+                  title: 'How Unsupervised Learning Works',
+                  caption:
+                    'Discovers natural groupings, structures, and insights directly from unlabeled data.',
                 },
                 {
-                  type: 'list',
-                  title: 'Key Points',
-                  items: [
-                    '**Uses Unlabeled Data**: No target or output labels are provided.',
-                    '**Finds Patterns Automatically**: Discovers hidden structure or patterns.',
-                    '**Outputs Groups or Relationships**: Provides insights instead of predictions.',
-                    '**Exploratory in Nature**: Useful for understanding data better.',
-                    '**Common Techniques**: Clustering, Dimensionality Reduction, Association Rule Learning.',
-                  ],
+                  type: 'heading',
+                  text: 'Main Tasks of Unsupervised Learning',
                 },
                 {
                   type: 'table',
-                  title: 'Main Tasks of Unsupervised Learning',
-                  headers: ['Task', 'Description', 'Example'],
+                  title: 'Core Unsupervised Learning Tasks',
+                  headers: ['Task', 'Description', 'Example / Algorithms'],
                   rows: [
-                    ['**1. Clustering**', 'Groups similar data points', 'Customer Segmentation'],
-                    ['**2. Dimensionality Reduction**', 'Reduces features while preserving important info', 'PCA, t-SNE'],
-                    ['**3. Association Rule Learning**', 'Finds relationships between variables', 'Market Basket Analysis'],
+                    ['**1. Clustering**', 'Groups similar data points together based on their characteristics.', 'Customer Segmentation'],
+                    ['**2. Dimensionality Reduction**', 'Reduces the number of features while preserving important information.', '`PCA`, `t-SNE`'],
+                    ['**3. Association Rule Learning**', 'Identifies interesting relationships or patterns between items or variables.', 'Market Basket Analysis'],
                   ],
                 },
               ],
             },
             {
               id: 'ml-reinforcement-learning',
-              title: 'C. Reinforcement Learning (RL)',
+              title: 'C. Reinforcement Learning',
               summary:
-                'Agent–Environment trial-and-error learning using rewards and penalties, plus Model-Free vs Model-Based RL.',
+                'Agent-environment interaction loop with rewards and penalties, key RL characteristics, Model-Free vs Model-Based RL, and real-world applications.',
               difficulty: 'Beginner',
-              estimatedMinutes: 6,
-              tags: ['RL', 'Agent', 'Reward', 'Q-Learning'],
+              estimatedMinutes: 5,
+              tags: ['Reinforcement Learning', 'Agent', 'Reward', 'Model-Free RL', 'Model-Based RL'],
               blocks: [
                 {
-                  type: 'callout',
-                  variant: 'note',
-                  title: 'Definition',
-                  text: '**Reinforcement Learning** is a type of ML where an **agent** learns by interacting with an **environment** and receiving **rewards or penalties** for its actions.',
+                  type: 'heading',
+                  text: 'Reinforcement Learning',
                 },
                 {
-                  type: 'list',
-                  ordered: true,
-                  title: 'How It Works',
-                  items: [
-                    '**Agent**: Learner or decision maker.',
-                    '**Action**: Agent chooses an action.',
-                    '**Environment**: Responds to the action.',
-                    '**Reward / Penalty**: Receives positive (`+`) or negative (`−`) feedback.',
-                    '**Learn**: Improves actions to maximize total reward.',
-                  ],
+                  type: 'paragraph',
+                  text: '**Reinforcement Learning** is a type of machine learning where an agent learns by interacting with an environment and receives rewards or penalties for its actions.',
                 },
                 {
                   type: 'image',
-                  title: 'Reinforcement Learning Feedback Loop',
                   src: '/images/ml/rl-loop.svg',
-                  alt: 'RL feedback loop: Agent -> Choose Action -> Environment -> Reward/Penalty -> Learn -> Agent',
+                  alt: 'Reinforcement Learning Working Loop: Agent -> Choose Action -> Environment -> Reward / Penalty -> Learn -> repeats back to Agent',
+                  title: 'Working of Reinforcement Learning',
+                  caption:
+                    'Agent chooses actions, observes environment responses and reward (+)/penalty (−) signals, and learns to maximize cumulative reward.',
                 },
                 {
                   type: 'list',
-                  title: 'Key Points',
+                  title: 'Key Characteristics of Reinforcement Learning',
                   items: [
-                    '**Learns by Trial and Error**: Tries actions and learns from results.',
-                    '**Reward Signal**: Positive reward for good actions, penalty for bad actions.',
-                    '**Sequential Decision Making**: Current action affects future rewards.',
-                    '**Exploration vs Exploitation**: Balance trying new actions (explore) vs using known good actions (exploit).',
+                    '**Learns by Trial and Error**: Agent tries different actions and learns from their results.',
+                    '**Reward Signal**: Receives positive rewards for good actions and negative rewards (penalties) for bad actions.',
+                    '**Sequential Decision Making**: Current actions can affect future rewards.',
+                    '**Exploration vs Exploitation**: Balances trying new actions (exploration) and using known good actions (exploitation).',
                     '**Goal**: Maximize cumulative (total) reward over time.',
                   ],
                 },
                 {
-                  type: 'table',
-                  title: 'Types of Reinforcement Learning',
-                  headers: ['Type', 'How It Learns', 'Examples'],
-                  rows: [
-                    [
-                      '**1. Model-Free RL**',
-                      'Learns directly from experience without an environment model',
-                      'Q-Learning, SARSA, DQN, Policy Gradient',
-                    ],
-                    [
-                      '**2. Model-Based RL**',
-                      'Uses an environment model to predict outcomes and plan actions',
-                      'Dyna-Q, Model Predictive Control (MPC)',
-                    ],
+                  type: 'heading',
+                  text: 'Types of Reinforcement Learning',
+                },
+                {
+                  type: 'heading',
+                  text: '1. Model-Free RL',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Does not use a model of the environment.',
+                    'Learns directly from experience through trial and error.',
+                    'Learns which actions give better rewards.',
+                    '**Example Algorithms**: `Q-Learning`, `SARSA`, `Deep Q-Network (DQN)`, `Policy Gradient`.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '2. Model-Based RL',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Uses a model of the environment to predict possible outcomes.',
+                    'Plans ahead before taking actions.',
+                    'Learns or uses how the environment behaves to make decisions.',
+                    '**Example Algorithms / Methods**: `Dyna-Q`, `Model Predictive Control (MPC)`.',
                   ],
                 },
                 {
                   type: 'list',
-                  title: 'Applications & Examples',
+                  title: 'Examples of Reinforcement Learning',
                   items: [
-                    '**Robotics**: Learning to move objects.',
-                    '**Gaming**: Learning winning strategies.',
-                    '**Self-Driving Cars**: Learning safe driving.',
-                    '**Trading**: Bots learn trading strategies to maximize profits.',
+                    '**Robotics**: Robot learns to move and handle objects.',
+                    '**Game Playing**: Game AI learns the best moves to win.',
+                    '**Self-Driving Cars**: Learns safe driving policies.',
+                    '**Trading Bots**: Learns strategies to maximize rewards or returns.',
                   ],
                 },
               ],
@@ -4275,252 +4361,7 @@ plt.show()`,
           description:
             'Supervised algorithm for continuous targets: y = mx + c intuition, MSE cost & Gradient Descent derivation, Normal Equation, and scikit-learn code.',
           tags: ['Linear Regression', 'Gradient Descent', 'Normal Equation', 'sklearn'],
-          concepts: [
-            {
-              id: 'ml-lr-intuition-assumptions',
-              title: 'Intuition, Flow, Applications & Assumptions',
-              summary:
-                'Best-fit line y = mx + c, training process, house price prediction example, applications, and the 5 assumptions of Linear Regression.',
-              difficulty: 'Beginner',
-              estimatedMinutes: 6,
-              tags: ['y = mx + c', 'Residuals', 'Assumptions'],
-              blocks: [
-                {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'What Is Linear Regression?',
-                  text: '**Linear Regression** is a supervised learning algorithm used to predict a **continuous numerical output** by finding the **best-fit straight line** describing the relationship between input (independent) and output (dependent) variables.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Linear Regression Equation',
-                  expression: 'y = mx + c',
-                  explanation:
-                    'Where **y** = Predicted output (Dependent), **x** = Input feature (Independent), **m** = Slope (Weight), and **c** = Intercept (Bias).',
-                },
-                {
-                  type: 'image',
-                  title: 'How Linear Regression Works',
-                  src: '/images/ml/linear-regression-flow.svg',
-                  alt: 'Training Data -> Best-Fit Line -> Trained Model y = mx + c -> Prediction y_new',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Training Process',
-                  items: [
-                    '**Collect Data**: Gather training data `(X, Y)`.',
-                    '**Choose Model**: Use a linear equation.',
-                    '**Train Model**: Find best slope & intercept by minimizing error (**Residual** = difference between actual and predicted values).',
-                    '**Prediction**: Predict values for new inputs.',
-                    '**Evaluation**: Measure performance using `MSE`, `MAE`, `R²`.',
-                  ],
-                },
-                {
-                  type: 'table',
-                  title: 'Example: House Price Prediction (Learned Model: y = 0.05x + 0)',
-                  headers: ['Size (X) sq.ft', 'Price (Y) ₹ Lakhs'],
-                  rows: [
-                    ['1000', '50'],
-                    ['1500', '75'],
-                    ['2000', '100'],
-                    ['2500', '125'],
-                  ],
-                },
-                {
-                  type: 'problem',
-                  number: 'Prediction Ex',
-                  question:
-                    'Using the learned model y = 0.05x + 0, predict the price for a new house of size 1800 sq.ft.',
-                  steps: ['y = 0.05(1800) + 0 = 90'],
-                  answer: '90 (₹ Lakhs)',
-                },
-                {
-                  type: 'list',
-                  title: 'Applications',
-                  items: [
-                    '**House Price Prediction**: Predicts prices using house features.',
-                    '**Salary Prediction**: Estimates salary based on experience and skills.',
-                    '**Demand Forecasting**: Predicts future product demand.',
-                    '**Sales Forecasting**: Estimates future sales.',
-                  ],
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: '5 Assumptions of Linear Regression',
-                  items: [
-                    '**Linearity**: Relationship between `X` and `Y` is linear.',
-                    '**Independence**: Observations are independent of each other.',
-                    '**Homoscedasticity**: Constant variance of errors (residuals).',
-                    '**No Multicollinearity**: Independent variables are not highly correlated.',
-                    '**Normality**: Residuals (errors) are normally distributed.',
-                  ],
-                },
-              ],
-            },
-            {
-              id: 'ml-lr-math-gradient-descent',
-              title: 'Mathematical Working (MSE Cost & Gradient Descent)',
-              summary:
-                'Hypothesis ŷ = θ₀ + θ₁x, MSE cost function J(θ₀, θ₁), partial derivatives, and a complete worked Gradient Descent update.',
-              difficulty: 'Intermediate',
-              estimatedMinutes: 8,
-              tags: ['Cost Function', 'MSE', 'Gradient Descent'],
-              blocks: [
-                {
-                  type: 'formula',
-                  label: 'Hypothesis (Prediction Equation)',
-                  expression: 'ŷ = θ_{0} + θ_{1}x',
-                  explanation:
-                    'Where **θ₀** = Intercept (Bias) and **θ₁** = Slope (Weight). Residual error: $e_{i} = y_{i} − ŷ_{i}$.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Cost Function (MSE)',
-                  expression: 'J(θ_{0}, θ_{1}) = \\frac{1}{2m} ∑(y_{i} − ŷ_{i})^2',
-                  explanation:
-                    'Measures average squared prediction error over `m` examples. **Objective:** Find $\\theta_{0}, \\theta_{1}$ that minimize $J$.',
-                },
-                {
-                  type: 'table',
-                  title: 'Notations Used',
-                  headers: ['Symbol', 'Meaning'],
-                  rows: [
-                    ['$m$', 'Number of training examples'],
-                    ['$x_{i}$', 'Input value of the $i$-th example'],
-                    ['$y_{i}$', 'Actual output value of the $i$-th example'],
-                    ['$ŷ_{i}$', 'Predicted output value of the $i$-th example'],
-                    ['$e_{i}$', 'Error of the $i$-th example'],
-                    ['$J(θ_{0}, θ_{1})$', 'Cost function'],
-                  ],
-                },
-                {
-                  type: 'problem',
-                  number: 'Worked GD',
-                  question:
-                    'Given data (1, 3) and (2, 5) with m = 2, θ₀ = 0, θ₁ = 1, and learning rate α = 0.01, perform one Gradient Descent step.',
-                  steps: [
-                    'Step 1 (Init): θ_{0} = 0, θ_{1} = 1',
-                    'Step 2 (Predict): For x = 1: ŷ = 0 + 1(1) = 1  |  For x = 2: ŷ = 0 + 1(2) = 2',
-                    'Step 3 (Errors): e_{1} = 3 − 1 = 2  |  e_{2} = 5 − 2 = 3',
-                    'Step 4 (Cost): J = \\frac{1}{2(2)}((3 − 1)^2 + (5 − 2)^2) = \\frac{4 + 9}{4} = 3.25',
-                    'Step 5 (Gradients): \\frac{∂J}{∂θ_{0}} = \\frac{1}{m}∑(ŷ_{i} − y_{i}) = \\frac{−2 + (−3)}{2} = −2.5  |  \\frac{∂J}{∂θ_{1}} = \\frac{1}{m}∑(ŷ_{i} − y_{i})x_{i} = \\frac{−2(1) + (−3)(2)}{2} = −4',
-                    'Step 6 (Update, α = 0.01): θ_{0}^{new} = 0 − 0.01(−2.5) = 0.025  |  θ_{1}^{new} = 1 − 0.01(−4) = 1.04',
-                    'Step 7 (Updated Equation): ŷ = 0.025 + 1.04x (repeat until convergence)',
-                  ],
-                  answer: 'ŷ = 0.025 + 1.04x',
-                },
-                {
-                  type: 'callout',
-                  variant: 'tip',
-                  title: 'Note on Step 7 Fix',
-                  text: 'Corrected the updated equation from `0.25 + 1.4x` in the raw sheet to `0.025 + 1.04x` to match the exact Step 6 updates (`θ₀ = 0.025`, `θ₁ = 1.04`).',
-                },
-              ],
-            },
-            {
-              id: 'ml-lr-normal-equation-and-code',
-              title: 'Normal Equation & Scikit-Learn Code',
-              summary:
-                'Closed-form Normal Equation θ = (XᵀX)⁻¹Xᵀy with step-by-step matrix solution and LinearRegression Python code.',
-              difficulty: 'Intermediate',
-              estimatedMinutes: 8,
-              tags: ['Normal Equation', 'Matrices', 'scikit-learn'],
-              blocks: [
-                {
-                  type: 'formula',
-                  label: 'Normal Equation (Closed-Form Solution)',
-                  expression: 'θ = (X^{T}X)^{−1}X^{T}y',
-                  explanation:
-                    'Calculates optimal parameters directly in one step without Gradient Descent iterations.',
-                },
-                {
-                  type: 'table',
-                  title: 'Matrix Notations',
-                  headers: ['Symbol', 'Meaning'],
-                  rows: [
-                    ['$X$', 'Feature matrix ($m × n$), with bias column of 1s'],
-                    ['$y$', 'Target value vector ($m × 1$)'],
-                    ['$θ$', 'Parameter vector ($n × 1$)'],
-                    ['$m$', 'Number of training examples'],
-                    ['$n$', 'Number of features (including bias)'],
-                  ],
-                },
-                {
-                  type: 'table',
-                  title: 'Given Data (Normal Equation Example)',
-                  headers: ['Size (x₁)', 'Bedrooms (x₂)', 'Price (y)'],
-                  rows: [
-                    ['1000', '2', '50'],
-                    ['1200', '3', '60'],
-                    ['1500', '3', '75'],
-                  ],
-                },
-                {
-                  type: 'code',
-                  language: 'text',
-                  filename: 'normal_equation_matrices.txt',
-                  code: `1. Create X (with bias column of 1s) and y:
-   X = [[1, 1000, 2],       y = [[50],
-        [1, 1200, 3],            [60],
-        [1, 1500, 3]]            [75]]
-
-2. Compute X^T:
-   X^T = [[   1,    1,    1],
-          [1000, 1200, 1500],
-          [   2,    3,    3]]
-
-3. Compute X^T X and X^T y:
-   X^T X = [[   3,    3700,     8],      X^T y = [[   185],
-            [3700, 4690000, 10100],               [234500],
-            [   8,   10100,    22]]               [   505]]
-
-4. Solve θ = (X^T X)^(-1) X^T y:
-   θ = [[0], [0.05], [0]]   =>   y = 0 + 0.05*x1 + 0*x2
-
-   For size = 1100, bedrooms = 2:
-   y = 0.05(1100) = 55`,
-                  caption:
-                    'Corrected matrix products (`XᵀX[1,2] = 10100`, `Xᵀy = [185, 234500, 505]ᵀ`) so the exact closed-form solution matches `y = 0.05 * Size`.',
-                },
-                {
-                  type: 'code',
-                  language: 'python',
-                  filename: 'linear_regression_sklearn.py',
-                  code: `# Import libraries
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-
-# Load dataset
-df = pd.read_csv('data.csv')
-
-# Separate input and output
-X = df[['feature']]
-y = df['target']
-
-# Split data
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-
-# Train model
-model = LinearRegression()
-model.fit(X_train, y_train)
-
-# Predict & Evaluate
-y_pred = model.predict(X_test)
-print("Slope:", model.coef_)
-print("Bias:", model.intercept_)
-print("R2:", model.score(X_test, y_test))
-
-# New prediction
-print(model.predict([[value]]))`,
-                },
-              ],
-            },
-          ],
+          concepts: [],
         },
         {
           id: 'ml-multiple-linear-regression',
@@ -4528,114 +4369,126 @@ print(model.predict([[value]]))`,
           description:
             'Predict continuous targets using multiple features via hyperplane equations, matrix form y = Xθ, numerical example, and Python code.',
           tags: ['MLR', 'Hyperplane', 'Matrix Form', 'sklearn'],
-          concepts: [
-            {
-              id: 'ml-mlr-formula-and-process',
-              title: 'MLR Formula, Matrix Form & 5-Step Process',
-              summary:
-                'Model multiple independent variables with y = θ₀ + θ₁x₁ + ... + θₙxₙ, matrix notation y = Xθ, and the 5-step workflow.',
-              difficulty: 'Intermediate',
-              estimatedMinutes: 5,
-              tags: ['MLR Formula', 'y = Xθ', 'Process'],
-              blocks: [
-                {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'What Is Multiple Linear Regression?',
-                  text: '**Multiple Linear Regression** is a supervised ML algorithm used to predict a **continuous value** using **two or more input features** by fitting the best **hyperplane** that minimizes prediction errors.',
-                },
-                {
-                  type: 'formula',
-                  label: 'MLR Equation & Matrix Form',
-                  expression:
-                    'y = θ_{0} + θ_{1}x_{1} + θ_{2}x_{2} + ⋯ + θ_{n}x_{n}     |     y = Xθ',
-                  explanation:
-                    'Closed-form Normal Equation: $θ = (X^{T}X)^{−1}X^{T}y$, where $X$ is $m × (n + 1)$ (including bias column) and $θ$ is $(n + 1) × 1$.',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: '5-Step MLR Process',
-                  items: [
-                    '**Collect Data**: Gather `m` training examples `(x₁, x₂, …, y)`.',
-                    '**Create Matrices**: Add a bias column of `1`s to feature matrix `X`.',
-                    '**Compute Parameters**: Solve `θ = (XᵀX)⁻¹Xᵀy` to obtain `[θ₀, θ₁, θ₂, …]ᵀ`.',
-                    '**Predict**: For a new input `X_new = [1, x₁, x₂]`, compute `y = X_new θ`.',
-                    '**Evaluate**: Compute error using `MSE`, `RMSE`, `MAE`, and `R² Score`.',
-                  ],
-                },
-              ],
-            },
-            {
-              id: 'ml-mlr-example-and-code',
-              title: 'Numerical Example & Python Implementation',
-              summary:
-                'Worked house price prediction using Size (x₁) & Bedrooms (x₂) and full scikit-learn MLR implementation.',
-              difficulty: 'Intermediate',
-              estimatedMinutes: 6,
-              tags: ['MLR Example', 'scikit-learn', 'Code'],
-              blocks: [
-                {
-                  type: 'table',
-                  title: 'Given Data (House Price Prediction)',
-                  headers: ['Size (x₁ sq.ft)', 'Bedrooms (x₂)', 'Price (y in lakhs)'],
-                  rows: [
-                    ['1000', '1', '50'],
-                    ['1200', '2', '60'],
-                    ['1500', '3', '75'],
-                    ['1800', '4', '90'],
-                  ],
-                },
-                {
-                  type: 'problem',
-                  number: 'MLR Ex',
-                  question:
-                    'Using the Normal Equation on the above data, find θ and predict the price for Size = 1600 sq.ft and Bedrooms = 3.',
-                  steps: [
-                    'Feature matrix X (with bias 1s): [[1, 1000, 1], [1, 1200, 2], [1, 1500, 3], [1, 1800, 4]]',
-                    'Target vector y: [50, 60, 75, 90]ᵀ',
-                    'Solving Normal Equation: θ = [0, 0.05, 0]ᵀ',
-                    'Final Model: y = 0 + 0.05(Size) + 0(Bedrooms)',
-                    'Prediction for (1600, 3): y = 0 + 0.05(1600) + 0(3) = 80',
-                  ],
-                  answer: '80 lakhs',
-                },
-                {
-                  type: 'code',
-                  language: 'python',
-                  filename: 'multiple_linear_regression.py',
-                  code: `# Import libraries
-import pandas as pd
-from sklearn.linear_model import LinearRegression
-
-# Create dataset
-df = pd.DataFrame({
-    'Size': [1000, 1200, 1500, 1800],
-    'Bedrooms': [1, 2, 3, 4],
-    'Price': [50, 60, 75, 90]
-})
-
-# Separate features and target
-X = df[['Size', 'Bedrooms']]
-y = df['Price']
-
-# Train model
-model = LinearRegression()
-model.fit(X, y)
-
-# Predict & Evaluate
-y_pred = model.predict(X)
-print("Coefficients:", model.coef_)       # [0.05 0.  ]
-print("Intercept:", model.intercept_)     # 0.0
-print("R2 Score:", model.score(X, y))     # 1.0
-
-# New prediction
-new_house = pd.DataFrame({'Size': [1600], 'Bedrooms': [3]})
-print(model.predict(new_house))           # [80.]`,
-                },
-              ],
-            },
-          ],
+          concepts: [],
+        },
+        {
+          id: 'ml-polynomial-regression',
+          title: '5. Polynomial Regression',
+          description: 'Polynomial Regression.',
+          tags: ['Polynomial Regression'],
+          concepts: [],
+        },
+        {
+          id: 'ml-logistic-regression',
+          title: '6. Logistic Regression',
+          description: 'Logistic Regression.',
+          tags: ['Logistic Regression'],
+          concepts: [],
+        },
+        {
+          id: 'ml-knn',
+          title: '7. K-Nearest Neighbors (KNN)',
+          description: 'K-Nearest Neighbors (KNN).',
+          tags: ['KNN'],
+          concepts: [],
+        },
+        {
+          id: 'ml-decision-tree',
+          title: '8. Decision Tree',
+          description: 'Decision Tree.',
+          tags: ['Decision Tree'],
+          concepts: [],
+        },
+        {
+          id: 'ml-random-forest',
+          title: '9. Random Forest',
+          description: 'Random Forest.',
+          tags: ['Random Forest'],
+          concepts: [],
+        },
+        {
+          id: 'ml-svm',
+          title: '10. Support Vector Machine',
+          description: 'Support Vector Machine (SVM).',
+          tags: ['SVM'],
+          concepts: [],
+        },
+        {
+          id: 'ml-naive-bayes',
+          title: '11. Naive Bayes',
+          description: 'Naive Bayes.',
+          tags: ['Naive Bayes'],
+          concepts: [],
+        },
+        {
+          id: 'ml-gradient-boosting',
+          title: '12. Gradient Boosting',
+          description: 'Gradient Boosting.',
+          tags: ['Gradient Boosting'],
+          concepts: [],
+        },
+        {
+          id: 'ml-xgboost',
+          title: '13. XGBoost',
+          description: 'XGBoost.',
+          tags: ['XGBoost'],
+          concepts: [],
+        },
+        {
+          id: 'ml-adaboost',
+          title: '14. AdaBoost',
+          description: 'AdaBoost.',
+          tags: ['AdaBoost'],
+          concepts: [],
+        },
+        {
+          id: 'ml-kmeans',
+          title: '15. K-Means Clustering',
+          description: 'K-Means Clustering.',
+          tags: ['K-Means Clustering'],
+          concepts: [],
+        },
+        {
+          id: 'ml-hierarchical-clustering',
+          title: '16. Hierarchical Clustering',
+          description: 'Hierarchical Clustering.',
+          tags: ['Hierarchical Clustering'],
+          concepts: [],
+        },
+        {
+          id: 'ml-dbscan',
+          title: '17. DBSCAN',
+          description: 'DBSCAN.',
+          tags: ['DBSCAN'],
+          concepts: [],
+        },
+        {
+          id: 'ml-dimensionality-reduction',
+          title: '18. Dimensionality Reduction',
+          description: 'Principal Component Analysis (PCA) and Linear Discriminant Analysis (LDA).',
+          tags: ['PCA', 'LDA'],
+          concepts: [],
+        },
+        {
+          id: 'ml-association-rules',
+          title: '19. Association Rule Learning',
+          description: 'Association Rule Learning.',
+          tags: ['Association Rule Learning'],
+          concepts: [],
+        },
+        {
+          id: 'ml-model-optimization',
+          title: '20. Model Optimization',
+          description: 'Overfitting, Underfitting, Bias-Variance Tradeoff, Regularization (L1 Lasso, L2 Ridge), Cross-Validation, Hyperparameter Tuning (Grid Search, Random Search), and Ensemble Learning (Bagging, Boosting, Stacking).',
+          tags: ['Overfitting', 'Underfitting', 'Bias-Variance Tradeoff', 'L1 Lasso', 'L2 Ridge', 'Cross-Validation', 'Grid Search', 'Random Search', 'Bagging', 'Boosting', 'Stacking'],
+          concepts: [],
+        },
+        {
+          id: 'ml-model-evaluation',
+          title: '21. Model Evaluation',
+          description: 'A. Regression Metrics (MAE, MSE, RMSE, R² Score), B. Classification Metrics (Confusion Matrix, Accuracy, Precision, Recall, F1 Score, ROC Curve, AUC), and C. Clustering Evaluation (Elbow Method, Silhouette Score).',
+          tags: ['MAE', 'MSE', 'RMSE', 'R2 Score', 'Confusion Matrix', 'Precision', 'Recall', 'F1 Score', 'ROC AUC', 'Elbow Method', 'Silhouette Score'],
+          concepts: [],
         },
       ],
     },
@@ -4643,131 +4496,132 @@ print(model.predict(new_house))           # [80.]`,
       id: 'deep-learning',
       title: '9. Deep Learning',
       description:
-        'Neural networks, perceptron learning rule, ANN architectures, activation functions, backpropagation, CNNs (convolution, stride, padding, pooling, dense/output), and RNNs (BPTT & sequence modeling).',
-      tags: ['ANN', 'Perceptron', 'Backpropagation', 'CNN', 'RNN'],
+        'Introduction to Deep Learning, Neural Networks, Perceptron & OR Example, ANN & Backpropagation Derivatives, CNN Layers, RNN, LSTM, GRU, Bidirectional RNN, Transformers, Deep Learning Frameworks, VAE, and GAN.',
+      tags: ['ANN', 'CNN', 'RNN/LSTM/GRU', 'Transformers', 'Frameworks', 'VAE & GAN'],
       concepts: [],
       subTopics: [
         {
           id: 'dl-intro-nn',
           title: '1. Introduction & Neural Networks',
           description:
-            'What Deep Learning is, how it differs from classical Machine Learning, and how artificial neurons transform inputs through weights, bias, and activation functions.',
+            'Introduction to Deep Learning, why Deep Learning, applications, ML vs DL comparison, Neuron math, Neural Network Structure, Training, and Types of Neural Networks.',
           concepts: [
             {
               id: 'dl-intro-ml-vs-dl',
-              title: 'Introduction to Deep Learning & ML vs DL',
-              tags: ['Deep Learning', 'Feature Extraction', 'ML vs DL'],
+              title: 'Introduction to Deep Learning, Applications & ML vs DL',
+              tags: ['Deep Learning', 'Applications', 'ML vs DL'],
               summary:
-                'Deep Learning uses multi-layered artificial neural networks to learn hierarchical representations directly from raw data without manual feature engineering.',
+                'What Deep Learning is, why it is needed for complex data, real-world applications, and Difference between Deep Learning and Machine Learning.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'What is Deep Learning?',
+                  text: 'Introduction to Deep Learning',
                 },
                 {
                   type: 'paragraph',
-                  text: '**Deep Learning (DL)** is a subfield of Machine Learning inspired by the structure and function of the human brain. Instead of relying on hand-crafted features, deep neural networks learn hierarchical representations automatically across multiple hidden layers — from simple edges or patterns in early layers to complex high-level concepts in deeper layers.',
+                  text: '**Deep Learning** is a subset of Machine Learning that uses multi-layer neural networks to learn complex patterns from data.',
                 },
                 {
-                  type: 'table',
-                  title: 'Machine Learning vs Deep Learning',
-                  headers: ['Aspect', 'Machine Learning (ML)', 'Deep Learning (DL)'],
-                  rows: [
-                    [
-                      'Data Requirement',
-                      'Works well on small to medium datasets',
-                      'Excels on large-scale datasets (images, audio, text)',
-                    ],
-                    [
-                      'Feature Engineering',
-                      'Manual domain-driven feature extraction required',
-                      'Automatic hierarchical feature extraction across layers',
-                    ],
-                    [
-                      'Hardware',
-                      'Runs efficiently on CPUs',
-                      'Requires GPUs / TPUs for matrix-heavy training',
-                    ],
-                    [
-                      'Training Time',
-                      'Fast (seconds to minutes)',
-                      'Longer (minutes to days depending on depth)',
-                    ],
-                    [
-                      'Interpretability',
-                      'Often interpretable (trees, linear weights)',
-                      'Lower (black-box representations without attribution tools)',
-                    ],
-                    [
-                      'Typical Use Cases',
-                      'Tabular prediction, customer churn, credit scoring',
-                      'Computer vision, NLP, speech recognition, generative AI',
-                    ],
+                  type: 'heading',
+                  text: 'Why Deep Learning?',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Machine Learning works well for small and structured data, but it has limitations when handling large, complex, or unstructured data (such as images, audio, and text). Deep Learning overcomes this by learning hierarchical features automatically.',
+                },
+                {
+                  type: 'list',
+                  title: 'Applications of Deep Learning',
+                  items: [
+                    '**Mobile**: Face locks, Camera enhancement',
+                    '**Healthcare**: Disease detection',
+                    '**Banking**: Fraud detection',
+                    '**Self-driving cars**: Object detection like cars, roads',
+                    '**Voice assistants**: Speech recognition and generating responses',
                   ],
                 },
                 {
-                  type: 'keyTakeaways',
-                  points: [
-                    'DL replaces manual feature engineering with **end-to-end representation learning**.',
-                    'Performance keeps scaling with more data and compute, unlike classical ML which often plateaus.',
+                  type: 'table',
+                  title: 'Difference Between Machine Learning and Deep Learning',
+                  headers: ['Machine Learning (ML)', 'Deep Learning (DL)'],
+                  rows: [
+                    ['Manual feature extraction', 'Automatic feature learning'],
+                    ['Works well for small datasets and structured data', 'Works well on large datasets and unstructured data'],
+                    ['Uses simple models', 'Uses multi-layer neural networks'],
                   ],
                 },
               ],
             },
             {
               id: 'dl-nn-structure-math',
-              title: 'Neural Network Structure, Neuron Math & Training',
-              tags: ['Neuron', 'Weights', 'Bias', 'Forward Pass'],
+              title: 'Neural Network, Neuron Math, Structure & Training',
+              tags: ['Neuron', 'Weights', 'Bias', 'Neural Network Structure', 'Types of NN'],
               summary:
-                'How a neural network organizes Input, Hidden, and Output layers, computes weighted sums plus bias, and adjusts weights through iterative training.',
+                'Interconnected neurons, neuron math notation (z = ∑ x_i w_i + b, a = f(z)), Input/Hidden/Output layers, training phases, and Types of Neural Networks.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'Core Building Blocks of a Neural Network',
+                  text: 'Neural Network',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'A **Neural Network** is a network of interconnected neurons (nodes) that process inputs and learn relationships to produce an output. It is used for **classification, prediction, and recognition** tasks.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Neuron (Node)',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Basic processing unit of a neural network. It takes inputs, applies weights and bias, then passes the result through an activation function to produce output.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Mathematical Notation',
+                  expression: 'z = ∑ x_{i} w_{i} + b     |     a = f(z)',
+                  explanation:
+                    'Where **$X$** = inputs, **$w_{i}$** = weights, **$b$** = bias, **$Z$** = weighted sum, **$a$** = output, and **$f$** = activation function.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Neural Network Structure',
                 },
                 {
                   type: 'list',
                   items: [
-                    '**Input Layer**: Receives raw features ($x_{1}, x_{2}, ..., x_{n}$) — one node per feature (or pixel/token).',
-                    '**Hidden Layers**: One or more intermediate layers ($h_{1}, h_{2}, ...$) that apply linear combinations followed by non-linear activation functions to capture complex relationships.',
-                    '**Output Layer**: Produces the final prediction ($ŷ$) — e.g., a continuous value (regression), probability (binary classification), or class distribution (multi-class classification).',
+                    '**Input Layer**: Receives input data.',
+                    '**Hidden Layer**: Learns complex patterns and features from the data.',
+                    '**Output Layer**: Produces the final result.',
+                    'Learning happens by adjusting weights and biases to minimize error.',
                   ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/nn-structure.svg',
-                  alt: 'Neural network architecture showing Input, Hidden, and Output layers with single neuron weighted sum and activation',
-                  title: 'Neural Network Structure & Single Neuron Computation',
+                  alt: 'Neural Network Structure showing Input Layer (x_1..x_n), Hidden Layer(s), and Output Layer (y_1..y_m)',
+                  title: 'Neural Network Structure',
                   caption:
-                    'Each neuron multiplies inputs by learnable weights, adds a bias term, and passes the result z through an activation function σ(z).',
-                },
-                {
-                  type: 'formula',
-                  label: 'Single Neuron Computation',
-                  expression: 'z = ∑_{i=1}^{n} w_{i}x_{i} + b     |     ŷ = σ(z)',
-                  explanation:
-                    'Where **$x_{i}$** = inputs, **$w_{i}$** = weights, **$b$** = bias, and **$σ$** = activation function.',
-                },
-                {
-                  type: 'heading',
-                  text: 'How Training Works (High-Level Loop)',
+                    'Interconnected Input, Hidden, and Output layers transform input signals into predictions.',
                 },
                 {
                   type: 'list',
-                  ordered: true,
+                  title: 'Neural Network Training',
                   items: [
-                    '**Initialize** weights ($w$) and biases ($b$) randomly (small values).',
-                    '**Forward Propagation**: Pass inputs through layers to compute predicted output $ŷ$.',
-                    '**Compute Loss**: Measure discrepancy between $ŷ$ and true target $y$ via a loss function $L(y, ŷ)$.',
-                    '**Backpropagation**: Compute gradients $\\frac{∂L}{∂w}$ and $\\frac{∂L}{∂b}$ using the chain rule.',
-                    '**Update Parameters**: Adjust weights opposite to the gradient using an optimizer (e.g., Gradient Descent / Adam).',
+                    '**Forward Pass** – Generates prediction.',
+                    '**Loss** – Calculates error.',
+                    '**Backpropagation** – Updates weights and biases.',
+                    '**Epochs** – Repeats training to reduce error.',
                   ],
                 },
                 {
-                  type: 'callout',
-                  variant: 'tip',
-                  title: 'Why Bias Matters',
-                  text: 'Without a bias term $b$, a neuron hyperplane is forced to pass through the origin $(0, 0)$. Bias shifts the activation threshold left or right independently of the input scale.',
+                  type: 'list',
+                  title: 'Types of Neural Networks',
+                  items: [
+                    '**FNN** – Feedforward Neural Network',
+                    '**CNN** – Convolutional Neural Network',
+                    '**RNN** – Recurrent Neural Network',
+                    '**LSTM** – Long Short-Term Memory',
+                  ],
                 },
               ],
             },
@@ -4777,107 +4631,132 @@ print(model.predict(new_house))           # [80.]`,
           id: 'dl-perceptron',
           title: '2. Perceptron & Learning Rule',
           description:
-            'The single-layer binary linear classifier invented by Frank Rosenblatt, its step activation, update equations, and a complete 1-epoch OR-gate walkthrough.',
+            'Perceptron model, components, step activation, weight/bias update rules, final learned model, applications, and worked OR-function example.',
           concepts: [
             {
               id: 'dl-perceptron-model',
-              title: 'Perceptron Model, Components & Weight Updates',
-              tags: ['Perceptron', 'Step Function', 'Linear Classifier'],
+              title: 'Perceptron Model, Components & Working',
+              tags: ['Perceptron', 'Step Function', 'Binary Classification', 'Update Rule'],
               summary:
-                'Mathematical formulation of a single perceptron, its step activation rule, and the Perceptron Learning Rule for updating weights on misclassified samples.',
+                'Linear binary classifier fundamentals, components (x, w, b, z, f), step activation, error calculation, update formulas, and applications.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'What is a Perceptron?',
+                  text: 'Perceptron and Related Concepts',
                 },
                 {
-                  type: 'paragraph',
-                  text: 'A **Perceptron** is the simplest type of artificial neural network — a **single-layer binary linear classifier**. Given input features, it computes a weighted sum plus bias and applies a **step (threshold) function** to output $1$ or $0$.',
+                  type: 'list',
+                  items: [
+                    'Perceptron is the simplest form of neural network.',
+                    'It makes decisions by combining inputs with weights and applying an activation function.',
+                    'It is a **linear model** useful for linearly separable data.',
+                    'Mainly used for **binary classification** problems.',
+                  ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/perceptron-model.svg',
-                  alt: 'Perceptron diagram showing inputs x_i, weights w_i, bias b, summation z, and step activation output',
-                  title: 'Single-Layer Perceptron Model',
+                  alt: 'Perceptron Model diagram showing inputs x_i, weights w_i, bias b, summation Σ, activation ∫, and output ŷ',
+                  title: 'Perceptron Model',
                   caption:
-                    'A perceptron forms a linear decision boundary ∑ w_i x_i + b = 0 separating linearly separable classes.',
+                    'Perceptron combines weighted inputs with bias b and passes the sum through an activation function.',
                 },
                 {
-                  type: 'formula',
-                  label: 'Perceptron Decision Rule',
-                  expression: 'z = ∑_{i=1}^{n} w_{i}x_{i} + b',
-                  explanation: 'Linear combination of inputs $x_{i}$, weights $w_{i}$, and bias $b$.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Step Activation Function',
-                  expression: 'ŷ = f(z) = 1   (if z ≥ 0)     |     0   (if z < 0)',
-                  explanation:
-                    'Outputs $1$ when $z ≥ 0$ and $0$ when $z < 0$ (binary threshold).',
+                  type: 'list',
+                  title: 'Components of Perceptron',
+                  items: [
+                    '**Input ($x$)**: Input data.',
+                    '**Weight ($w$)**: Determines the importance of each input.',
+                    '**Bias ($b$)**: Adjusts/shifts the decision boundary.',
+                    '**Weighted Sum ($z$)**: Sum of (inputs × weights) + bias.',
+                    '**Activation Function**: Decides the final output.',
+                  ],
                 },
                 {
                   type: 'heading',
-                  text: 'Perceptron Learning Rule',
+                  text: 'Working of Perceptron',
                 },
                 {
-                  type: 'paragraph',
-                  text: 'Whenever the predicted class $ŷ$ differs from the true label $y$, the weights and bias are nudged proportionally to the error $e = y − ŷ$ and learning rate $η$:',
+                  type: 'list',
+                  items: [
+                    'Takes input values, multiplies inputs by weights, and adds bias to get the weighted sum.',
+                    'Applies step activation function to produce output (`1: Yes`, `0: No`).',
+                    'Compares prediction with actual output (`Error = y − ŷ`).',
+                    'Updates weights and bias using learning rate $η$ and repeats for multiple epochs until the model learns or reaches maximum epochs.',
+                  ],
                 },
                 {
                   type: 'formula',
-                  label: 'Perceptron Weight & Bias Update',
-                  expression: 'w_{i}^{new} = w_{i}^{old} + η(y − ŷ)x_{i}     |     b^{new} = b^{old} + η(y − ŷ)',
-                  explanation:
-                    'If $ŷ = y$, error is $0$ and no update occurs. If $y = 1$ and $ŷ = 0$, weights move toward $x$; if $y = 0$ and $ŷ = 1$, weights move away from $x$.',
+                  label: 'Weighted Sum & Step Activation Function',
+                  expression: 'z = ∑_{i=1}^{n} w_{i}x_{i} + b     |     f(z) = 1   (z ≥ 0)   or   0   (z < 0)',
+                  explanation: 'Outputs **$1$** (Yes) if $z ≥ 0$, and **$0$** (No) if $z < 0$.',
                 },
                 {
-                  type: 'callout',
-                  variant: 'warning',
-                  title: 'Linear Separability Limitation',
-                  text: 'A single perceptron can learn linearly separable gates like **AND**, **OR**, and **NOT**, but **cannot learn XOR** because no single straight line can separate $(0,1), (1,0)$ from $(0,0), (1,1)$. Solving XOR requires at least one hidden layer (MLP / ANN).',
+                  type: 'formula',
+                  label: 'Error & Update Weights and Bias',
+                  expression: 'Error = y − ŷ     |     w_{i} = w_{i} + η(y − ŷ)x_{i}     |     b = b + η(y − ŷ)',
+                  explanation:
+                    'Where **$y$** = Actual output, **$ŷ$** = Predicted output, and **$η$** = Learning rate.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Final Learned Model',
+                  expression: 'y = step(w^{T}x + b)',
+                  explanation: 'Uses the final learned weights and bias to predict output.',
+                },
+                {
+                  type: 'list',
+                  title: 'Applications of Perceptron',
+                  items: [
+                    'Spam / Ham detection',
+                    'Pass / Fail prediction',
+                    'Fraud detection',
+                  ],
                 },
               ],
             },
             {
               id: 'dl-perceptron-or-example',
-              title: 'Worked Example — OR Function (1 Epoch)',
-              tags: ['Perceptron', 'OR Gate', 'Worked Example'],
+              title: 'Perceptron Example — OR Function',
+              tags: ['Perceptron', 'OR Function', 'Worked Example'],
               summary:
-                'Step-by-step trace of training a perceptron on the 2-input OR truth table for 1 full epoch starting from zero weights and bias.',
+                'Complete 1-epoch OR-gate training trace starting from w1=0, w2=0, b=0, η=1 showing all 4 samples and weight/bias updates.',
               blocks: [
                 {
-                  type: 'heading',
-                  text: 'Setup',
+                  type: 'table',
+                  title: 'Training Data (OR Function)',
+                  headers: ['$X_{1}$', '$X_{2}$', 'Target ($y$)'],
+                  rows: [
+                    ['0', '0', '0'],
+                    ['0', '1', '1'],
+                    ['1', '0', '1'],
+                    ['1', '1', '1'],
+                  ],
                 },
                 {
                   type: 'paragraph',
-                  text: 'Initialize weights $w_{1} = 0$, $w_{2} = 0$, bias $b = 0$, and learning rate $η = 1$. Decision rule: $ŷ = 1$ if $z ≥ 0$, else $0$.',
-                },
-                {
-                  type: 'table',
-                  title: 'OR Gate Training Trace (Epoch 1)',
-                  headers: ['Sample', '$(x_{1}, x_{2})$', 'Target $y$', '$z = w_{1}x_{1} + w_{2}x_{2} + b$', 'Pred $ŷ$', 'Error $(y − ŷ)$', 'Updated $(w_{1}, w_{2}, b)$'],
-                  rows: [
-                    ['1', '$(0, 0)$', '$0$', '$0(0) + 0(0) + 0 = 0$', '$1$', '$0 − 1 = −1$', '$w_{1} = 0, w_{2} = 0, b = −1$'],
-                    ['2', '$(0, 1)$', '$1$', '$0(0) + 0(1) − 1 = −1$', '$0$', '$1 − 0 = +1$', '$w_{1} = 0, w_{2} = 1, b = 0$'],
-                    ['3', '$(1, 0)$', '$1$', '$0(1) + 1(0) + 0 = 0$', '$1$', '$1 − 1 = 0$', '$w_{1} = 0, w_{2} = 1, b = 0$ (no change)'],
-                    ['4', '$(1, 1)$', '$1$', '$0(1) + 1(1) + 0 = 1$', '$1$', '$1 − 1 = 0$', '$w_{1} = 0, w_{2} = 1, b = 0$ (no change)'],
-                  ],
+                  text: '**Initial Values**: $w_{1} = 0$, $w_{2} = 0$, $b = 0$, $η = 1$.',
                 },
                 {
                   type: 'problem',
                   number: 'Q1',
                   question:
-                    'Using the Perceptron Learning Rule with $w_{1} = 0$, $w_{2} = 0$, $b = 0$, and $η = 1$, show the step-by-step updates on Sample 1 $(0, 0) → y = 0$ and Sample 2 $(0, 1) → y = 1$, then check Sample 1 again after Epoch 1.',
+                    'Trace 1 epoch of Perceptron training on the OR Function starting from $w_{1} = 0, w_{2} = 0, b = 0, η = 1$.',
                   steps: [
-                    'Sample 1, x = (0, 0), y = 0:   z = 0(0) + 0(0) + 0 = 0   ⇒   ŷ = 1   ⇒   e = 0 − 1 = −1',
-                    'Update: w_{1}^{new} = 0 + 1(−1)(0) = 0,   w_{2}^{new} = 0 + 1(−1)(0) = 0,   b^{new} = 0 + 1(−1) = −1',
-                    'Sample 2, x = (0, 1), y = 1:   z = 0(0) + 0(1) − 1 = −1   ⇒   ŷ = 0   ⇒   e = 1 − 0 = +1',
-                    'Update: w_{1}^{new} = 0 + 1(1)(0) = 0,   w_{2}^{new} = 0 + 1(1)(1) = 1,   b^{new} = −1 + 1(1) = 0',
-                    'Samples 3 & 4 produce e = 0, so Epoch 1 ends at (w_{1}, w_{2}, b) = (0, 1, 0).',
-                    'Re-test Sample 1 (0, 0): z = 0(0) + 1(0) + 0 = 0 ⇒ ŷ = 1 ≠ 0, so Epoch 2 updates b → −1 and w_{1} → 1.',
+                    'Sample 1: (0, 0), Target = 0   ⇒   z = 0(0) + 0(0) + 0 = 0   ⇒   Prediction: y = 1 (Wrong)',
+                    'Update: w_{1} = 0 + 1(−1)(0) = 0,   w_{2} = 0 + 1(−1)(0) = 0,   b = 0 + 1(−1) = −1   ⇒   New values: w_{1} = 0, w_{2} = 0, b = −1',
+                    'Sample 2: (0, 1), Target = 1   ⇒   z = 0(0) + 0(1) − 1 = −1   ⇒   Prediction: y = 0 (Wrong),   Error: 1 − 0 = 1',
+                    'Update: w_{1} = 0 + 1(1)(0) = 0,   w_{2} = 0 + 1(1)(1) = 1,   b = −1 + 1(1) = 0   ⇒   New values: w_{1} = 0, w_{2} = 1, b = 0',
+                    'Sample 3: (1, 0), Target = 1   ⇒   z = 0(1) + 1(0) + 0 = 0   ⇒   Prediction: y = 1,   Error: 1 − 1 = 0   ⇒   Correct – No Update',
+                    'Sample 4: (1, 1), Target = 1   ⇒   z = 0(1) + 1(1) + 0 = 1   ⇒   Prediction: y = 1,   Error: 1 − 1 = 0   ⇒   Correct – No Update',
                   ],
-                  answer: 'After Epoch 1: w_{1} = 0, w_{2} = 1, b = 0   (converges in Epoch 2 to w_{1} = 1, w_{2} = 1, b = −1)',
+                  answer: 'Final Learned Values after 1 epoch: w_{1} = 0, w_{2} = 1, b = 0',
+                },
+                {
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Epoch Note',
+                  text: 'These are the values after **one epoch** ($w_{1} = 0, w_{2} = 1, b = 0$). The perceptron may need more epochs to learn all samples correctly.',
                 },
               ],
             },
@@ -4887,107 +4766,116 @@ print(model.predict(new_house))           # [80.]`,
           id: 'dl-ann',
           title: '3. Artificial Neural Networks (ANN)',
           description:
-            'Multi-Layer Perceptrons (MLP), forward and backward pass workflows, all 6 core activation functions, and exact loss/activation derivatives for backpropagation.',
+            'ANN components and 5-step working loop, all 6 Types of Activation Functions, Backpropagation update equations, and Loss & Activation Function Derivatives.',
           concepts: [
             {
               id: 'dl-ann-architecture-loop',
-              title: 'ANN Architecture & Working Loop',
-              tags: ['ANN', 'MLP', 'Forward Pass', 'Training Loop'],
+              title: 'ANN Components & Working Loop',
+              tags: ['ANN', 'Input Layer', 'Hidden Layer', 'Output Layer', 'Working of ANN'],
               summary:
-                'How Multi-Layer Perceptrons stack dense hidden layers and iterate over Forward Pass, Loss, Backpropagation, and Parameter Updates.',
+                'Artificial Neural Network building blocks (Input, Hidden, Output layers) and 5-step iterative working flow across epochs.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'What is an Artificial Neural Network (ANN)?',
+                  text: 'Artificial Neural Network (ANN)',
                 },
                 {
                   type: 'paragraph',
-                  text: 'An **Artificial Neural Network (ANN)** — often called a **Multi-Layer Perceptron (MLP)** when fully connected — stacks an **Input Layer**, one or more **Hidden Layers**, and an **Output Layer**. Unlike a single perceptron, stacked non-linear hidden layers act as universal function approximators capable of learning non-linear boundaries like XOR.',
+                  text: 'ANN is the **fundamental building block of deep learning systems**. An **ANN** is a network of interconnected artificial neurons arranged in layers that learns patterns and relationships from data to make predictions.',
                 },
                 {
                   type: 'image',
                   src: '/images/dl/ann-architecture.svg',
-                  alt: 'Multi-layer Artificial Neural Network diagram showing dense connections between Input, two Hidden layers, and Output layer',
-                  title: 'Multi-Layer ANN (Dense / Fully Connected) Architecture',
+                  alt: 'ANN diagram showing Input Layer (x_1..x_n), Hidden Layer(s), and Output Layer (Output 1..Output m)',
+                  title: 'Artificial Neural Network Architecture',
                   caption:
-                    'Every neuron in layer l connects to every neuron in layer l−1 via learnable weight matrices W^(l) and biases b^(l).',
+                    'Multiple interconnected hidden layers allow ANNs to learn complex non-linear relationships.',
+                },
+                {
+                  type: 'list',
+                  title: 'Components of ANN',
+                  items: [
+                    '**Input Layer**: Receives input data (features).',
+                    '**Hidden Layer**: Performs computations on inputs using neurons and learns patterns and relationships. An ANN can have multiple hidden layers/neurons, and the output of one layer becomes the input for upcoming layers.',
+                    '**Output Layer**: Produces the final prediction — gives **class/probability** for Classification, and **continuous values** for Regression.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Working of ANN',
+                  items: [
+                    '**Forward Propagation**: Passes input through layers to generate prediction.',
+                    '**Compute Loss**: Calculates prediction error.',
+                    '**Backpropagation**: Calculates gradients.',
+                    '**Update Weights & Bias**: Adjusts weights and bias to reduce error.',
+                    '**Repeat**: Continues for multiple epochs until the model learns.',
+                  ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/ann-training-loop.svg',
-                  alt: 'ANN training workflow flowchart: Initialize Weights -> Forward Propagation -> Loss Function -> Backpropagation -> Weight Update',
-                  title: 'Iterative ANN Training Workflow',
+                  alt: 'Working of ANN flowchart: Input -> Forward Propagation -> Compute Loss -> Backpropagation -> Update Weights & Bias -> Repeat for many epochs',
+                  title: 'Working of ANN Training Cycle',
                   caption:
-                    'Each epoch/batch cycles through forward prediction, loss evaluation, gradient calculation (backprop), and optimizer weight updates until convergence.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Layer-Wise Matrix Forward Equation',
-                  expression: 'Z^{(l)} = W^{(l)} A^{(l−1)} + b^{(l)}     |     A^{(l)} = g^{(l)}(Z^{(l)})',
-                  explanation:
-                    'Where **$W^{(l)}$** is the weight matrix for layer $l$, **$A^{(l−1)}$** are activations from layer $l − 1$ (with $A^{(0)} = X$), and **$g^{(l)}$** is the activation function.',
+                    'Training repeats forward pass, loss computation, backpropagation, and parameter updates across epochs.',
                 },
               ],
             },
             {
               id: 'dl-activation-functions',
               title: 'Types of Activation Functions (All 6)',
-              tags: ['Sigmoid', 'Tanh', 'ReLU', 'Leaky ReLU', 'Softmax', 'Linear'],
+              tags: ['Linear', 'Sigmoid', 'Tanh', 'ReLU', 'Leaky ReLU', 'Softmax'],
               summary:
-                'Comparison of Linear, Sigmoid, Tanh, ReLU, Leaky ReLU, and Softmax — formulas, ranges, use cases, and vanishing gradient behavior.',
+                'Linear (Identity), Sigmoid (Logistic), Tanh, ReLU, Leaky ReLU, and Softmax — definitions, formulas, ranges, and layer usage.',
               blocks: [
-                {
-                  type: 'paragraph',
-                  text: 'Activation functions introduce **non-linearity** into neural networks. Without them, any stack of linear layers collapses mathematically into a single linear transformation.',
-                },
                 {
                   type: 'image',
                   src: '/images/dl/activations-grid.svg',
-                  alt: '6-panel plot comparing Linear, Sigmoid, Tanh, ReLU, Leaky ReLU, and Softmax curves and ranges',
-                  title: 'The 6 Essential Activation Functions',
+                  alt: 'Comparison plots of Linear, Sigmoid, Tanh, ReLU, Leaky ReLU, and Softmax activation functions',
+                  title: 'Types of Activation Functions',
                   caption:
-                    'Visual shapes and output ranges of Linear, Sigmoid, Tanh, ReLU, Leaky ReLU, and Softmax.',
+                    'Shapes and output behavior across Linear, Sigmoid, Tanh, ReLU, Leaky ReLU, and Softmax.',
                 },
                 {
                   type: 'table',
                   title: 'Activation Functions Reference',
-                  headers: ['Function', 'Formula', 'Output Range', 'Where Used & Key Notes'],
+                  headers: ['Activation Function', 'Formula', 'Output Range', 'Key Notes & Usage'],
                   rows: [
                     [
                       'Linear (Identity)',
-                      '$f(z) = z$',
+                      '$f(x) = x$',
                       '$(−∞, +∞)$',
-                      'Output layer for **regression** problems',
+                      'Returns the input value as it is; mostly used in **regression problems**.',
                     ],
                     [
-                      'Sigmoid',
-                      '$σ(z) = \\frac{1}{1 + e^{−z}}$',
+                      'Sigmoid (Logistic)',
+                      '$f(x) = \\frac{1}{1 + e^{−x}}$',
                       '$(0, 1)$',
-                      'Output layer for **binary classification**; suffers from vanishing gradients when $|z|$ is large',
+                      'Squashes input into $(0, 1)$; used for **binary classification**.',
                     ],
                     [
-                      'Tanh',
-                      '$tanh(z) = \\frac{e^{z} − e^{−z}}{e^{z} + e^{−z}}$',
+                      'Tanh (Hyperbolic Tangent)',
+                      '$f(x) = \\frac{e^{x} − e^{−x}}{e^{x} + e^{−x}}$',
                       '$(−1, 1)$',
-                      'Zero-centered (often better than sigmoid in hidden layers), but still saturates at extremes',
+                      'Squashes input into $(−1, 1)$; used in **hidden layers**.',
                     ],
                     [
-                      'ReLU',
-                      '$f(z) = max(0, z)$',
+                      'ReLU (Rectified Linear Unit)',
+                      '$f(x) = max(0, x)$',
                       '$[0, +∞)$',
-                      'Default for **hidden layers** in ANN/CNN; fast and avoids saturation for $z > 0$, can suffer "dying ReLU"',
+                      'Returns $x$ if $x ≥ 0$, otherwise $0$; used in **hidden layers**.',
                     ],
                     [
                       'Leaky ReLU',
-                      '$f(z) = max(αz, z),  α ≈ 0.01$',
+                      '$f(x) = x$ ($x ≥ 0$), $ax$ ($x < 0$), $0 < a < 1$',
                       '$(−∞, +∞)$',
-                      'Fixes dying ReLU by allowing a small non-zero slope for $z < 0$',
+                      'Allows a small non-zero gradient when $x < 0$; helps prevent the **dying ReLU problem**.',
                     ],
                     [
                       'Softmax',
-                      '$softmax(z_{i}) = \\frac{e^{z_{i}}}{∑_{j} e^{z_{j}}}$',
-                      '$(0, 1)$, sums to $1$',
-                      'Output layer for **multi-class classification** (outputs valid probability distribution)',
+                      '$f_{i}(z) = \\frac{e^{z_{i}}}{∑_{j=1}^{K} e^{z_{j}}}$',
+                      '$(0, 1)$, $∑_{i=1}^{K} f_{i}(z) = 1$',
+                      'Converts a vector $z = (z_{1}, z_{2}, …, z_{K})$ of real numbers into probabilities; used in **multi-class classification (output layer)**.',
                     ],
                   ],
                 },
@@ -4995,82 +4883,59 @@ print(model.predict(new_house))           # [80.]`,
             },
             {
               id: 'dl-backprop-derivatives',
-              title: 'Backpropagation, Loss Derivatives & Activation Derivatives',
-              tags: ['Backpropagation', 'Chain Rule', 'MSE', 'BCE', 'Gradients'],
+              title: 'Backpropagation – Gradients, Loss & Activation Derivatives',
+              tags: ['Backpropagation', 'Weight Update', 'Bias Update', 'MSE', 'RMSE', 'MAE', 'BCE'],
               summary:
-                'How Backpropagation applies the chain rule from output loss backward to weights, plus exact derivatives for common loss and activation functions.',
+                'Parameter update equations for weights and bias plus exact derivative tables for MSE, RMSE, MAE, BCE, Linear, Sigmoid, Tanh, ReLU, and Leaky ReLU.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'Chain Rule in Backpropagation',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'To update a weight $w_{ij}^{(l)}$, Backpropagation applies the calculus **chain rule** backward from the scalar loss $L$:',
+                  text: 'Backpropagation – Gradients and Parameter Update Formulas',
                 },
                 {
                   type: 'formula',
-                  label: 'Weight Gradient via Chain Rule',
-                  expression: '\\frac{∂L}{∂w} = \\frac{∂L}{∂ŷ} × \\frac{∂ŷ}{∂z} × \\frac{∂z}{∂w}',
-                  explanation:
-                    'Combines loss gradient ($\\frac{∂L}{∂ŷ}$), activation derivative ($\\frac{∂ŷ}{∂z}$), and linear input factor ($\\frac{∂z}{∂w} = x$).',
+                  label: 'Weight Update',
+                  expression: 'W_{new} = W_{old} − η \\frac{∂L}{∂W}     |     \\frac{∂L}{∂W} = \\frac{∂L}{∂y} × \\frac{∂y}{∂z} × \\frac{∂z}{∂W}',
+                  explanation: 'Here **$\\frac{∂z}{∂W} = x$** every time.',
                 },
                 {
                   type: 'formula',
-                  label: 'Gradient Descent Update Step',
-                  expression: 'w^{new} = w^{old} − η \\frac{∂L}{∂w}     |     b^{new} = b^{old} − η \\frac{∂L}{∂b}',
-                  explanation: 'Where **$η$** is the learning rate controlling step size.',
-                },
-                {
-                  type: 'heading',
-                  text: 'Common Loss Functions & Their Derivatives',
-                },
-                {
-                  type: 'formula',
-                  label: 'MSE (Mean Squared Error)',
-                  expression: 'L = \\frac{1}{n} ∑_{i=1}^{n} (y_{i} − ŷ_{i})^{2}     ⇒     \\frac{∂L}{∂ŷ_{i}} = \\frac{2}{n}(ŷ_{i} − y_{i})',
-                  explanation: 'Penalizes large errors quadratically; standard for regression.',
-                },
-                {
-                  type: 'formula',
-                  label: 'RMSE (Root Mean Squared Error)',
-                  expression: 'L = \\sqrt{\\frac{1}{n} ∑_{i=1}^{n} (y_{i} − ŷ_{i})^{2}}     ⇒     \\frac{∂L}{∂ŷ_{i}} = \\frac{ŷ_{i} − y_{i}}{n · L}',
-                  explanation: 'Same units as the target variable $y$; derivative scales inversely by $L$ (RMSE).',
-                },
-                {
-                  type: 'formula',
-                  label: 'MAE (Mean Absolute Error)',
-                  expression: 'L = \\frac{1}{n} ∑_{i=1}^{n} |y_{i} − ŷ_{i}|     ⇒     \\frac{∂L}{∂ŷ_{i}} = \\frac{1}{n} sign(ŷ_{i} − y_{i})',
-                  explanation: 'Robust to outliers; constant-magnitude gradient ($+\\frac{1}{n}$ or $−\\frac{1}{n}$ except at $y_{i} = ŷ_{i}$).',
-                },
-                {
-                  type: 'formula',
-                  label: 'Binary Cross-Entropy (Log Loss)',
-                  expression: 'L = −[y log(ŷ) + (1 − y) log(1 − ŷ)]     ⇒     \\frac{∂L}{∂ŷ} = \\frac{ŷ − y}{ŷ(1 − ŷ)}',
-                  explanation:
-                    'When paired with a Sigmoid output $σ(z)$, the denominator cancels neatly so $\\frac{∂L}{∂z} = ŷ − y$.',
-                },
-                {
-                  type: 'heading',
-                  text: 'Activation Function Derivatives',
+                  label: 'Bias Update',
+                  expression: 'b_{new} = b_{old} − η \\frac{∂L}{∂b}     |     \\frac{∂L}{∂b} = \\frac{∂L}{∂y} × \\frac{∂y}{∂z} × \\frac{∂z}{∂b}',
+                  explanation: 'Here **$\\frac{∂z}{∂b} = 1$** every time.',
                 },
                 {
                   type: 'table',
-                  title: 'Activation Derivatives Used in Backpropagation',
-                  headers: ['Activation', 'Function $σ(z)$', 'Derivative $σ′(z)$'],
+                  title: 'Loss Function Derivatives',
+                  headers: ['Loss Function', 'Formula', 'Derivative'],
                   rows: [
-                    ['Linear', '$z$', '$1$'],
-                    ['Sigmoid', '$σ(z) = \\frac{1}{1 + e^{−z}}$', '$σ(z)(1 − σ(z))$'],
-                    ['Tanh', '$tanh(z)$', '$1 − tanh^{2}(z)$'],
-                    ['ReLU', '$max(0, z)$', '$1$ if $z > 0$, else $0$'],
-                    ['Leaky ReLU', '$max(αz, z)$', '$1$ if $z > 0$, else $α$'],
+                    ['MSE', '$\\frac{1}{n}∑(y − ŷ)^{2}$', '$\\frac{2}{n}(ŷ − y)$'],
+                    ['RMSE', '$\\sqrt{\\frac{1}{n}∑(y − ŷ)^{2}}$', '$\\frac{ŷ − y}{n · RMSE}$'],
+                    ['MAE', '$L = \\frac{1}{n}∑_{i=1}^{n} |y_{i} − ŷ_{i}|$', '$\\frac{∂L}{∂ŷ} = \\frac{1}{n} sign(ŷ − y) = +\\frac{1}{n} (ŷ > y), 0 (ŷ = y), −\\frac{1}{n} (ŷ < y)$'],
+                    ['BCE', '$L = −[y log(ŷ) + (1 − y) log(1 − ŷ)]$', '$\\frac{∂L}{∂ŷ} = \\frac{ŷ − y}{ŷ(1 − ŷ)}$'],
                   ],
                 },
                 {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Vanishing Gradient Intuition',
-                  text: 'Notice that the maximum value of Sigmoid derivative $σ(z)(1 − σ(z))$ is $0.25$ (at $z = 0$). Multiplying many factors $≤ 0.25$ across deep layers shrinks gradients exponentially toward zero — which is why **ReLU** (derivative $1$ for $z > 0$) revolutionized deep networks.',
+                  type: 'table',
+                  title: 'Activation Function Derivatives',
+                  headers: ['Activation Function', 'Derivative'],
+                  rows: [
+                    ['Linear', "$f'(z) = 1$"],
+                    ['Sigmoid', "$f'(z) = y(1 − y)$"],
+                    ['Tanh', "$f'(z) = 1 − y^{2}$"],
+                    ['ReLU', "$f'(z) = 1$ ($z > 0$), $0$ ($z ≤ 0$)"],
+                    ['Leaky ReLU', "$f'(z) = 1$ ($z > 0$), $a$ ($z < 0$)"],
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Notation',
+                  items: [
+                    '$z$ = input to activation function',
+                    '$y$ = activation output',
+                    '$0 < a < 1$ = Leaky ReLU constant',
+                    '$η$ = learning rate',
+                  ],
                 },
               ],
             },
@@ -5080,191 +4945,300 @@ print(model.predict(new_house))           # [80.]`,
           id: 'dl-cnn',
           title: '4. Convolutional Neural Networks (CNN)',
           description:
-            'Grid/image feature extractors using Convolution layers, kernels, Stride, Padding, ReLU, Pooling, Flatten, Dense layers, and Sigmoid/Softmax classification.',
+            'CNN overview, hierarchical feature learning, architecture, training phase, Convolution Layer (3×3 example, Feature Map, Stride, Padding), ReLU, Pooling, Flatten, Dense Layers, and Output Layer.',
           concepts: [
             {
               id: 'dl-cnn-architecture-phases',
               title: 'CNN Overview, Architecture & Training Phase',
-              tags: ['CNN', 'Feature Extraction', 'Classification', 'Training Phase'],
+              tags: ['CNN', 'Applications', 'CNN Architecture', 'Training Phase'],
               summary:
-                'End-to-end CNN pipeline separating spatial Feature Extraction (Conv + ReLU + Pool) from Classification (Flatten + Dense + Sigmoid/Softmax).',
+                'How CNN extracts edges, shapes, and objects hierarchically, real-world CNN applications, end-to-end architecture, and the 11-step CNN training loop.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'Why CNNs for Images?',
+                  text: 'CNN (Convolutional Neural Network)',
                 },
                 {
                   type: 'paragraph',
-                  text: 'A **Convolutional Neural Network (CNN)** is designed for grid-structured data such as images. Instead of connecting every pixel to every neuron (which explodes parameters and ignores spatial locality), CNNs slide small **weight-shared filters (kernels)** across the image to detect local edges, textures, shapes, and objects while preserving spatial structure.',
+                  text: '**CNN** is a deep learning neural network used to automatically extract features from images for tasks like classification, detection, and recognition.',
+                },
+                {
+                  type: 'list',
+                  title: 'How CNN Learns (Example: Cat)',
+                  items: [
+                    'Detects edges.',
+                    'Combines edges to form shapes.',
+                    'Identifies parts like eyes and ears.',
+                    'Recognizes the complete object (Cat).',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Applications of CNN',
+                  items: [
+                    'Image Classification',
+                    'Face Recognition',
+                    'OCR (Reading text from images)',
+                    'Object Detection (like road, vehicles, trees, etc.)',
+                  ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/cnn-architecture.svg',
-                  alt: 'CNN architecture diagram showing Input Image -> Convolution -> ReLU -> Pooling -> Flatten -> Dense -> Output',
-                  title: 'CNN End-to-End Architecture',
+                  alt: 'CNN Architecture: New Image -> Convolution -> ReLU -> Pooling -> Flatten -> Dense Layers -> Output Layer -> prediction',
+                  title: 'CNN Architecture',
                   caption:
-                    'Left stage extracts spatial feature maps via Convolution and Pooling; right stage flattens features into a Dense classifier.',
+                    'Feature extraction stages (Convolution, ReLU, Pooling) followed by Flatten, Dense Layers, and Output Layer.',
+                },
+                {
+                  type: 'list',
+                  title: 'CNN Training Phase',
+                  items: [
+                    '**Training Images**: Input images with known labels',
+                    '**Convolution**: Extracts features using filters',
+                    '**ReLU**: Introduces non-linearity',
+                    '**Pooling**: Reduces feature map size',
+                    '**Flatten**: Converts feature maps into a 1D vector',
+                    '**Dense Layers**: Learns patterns for classification',
+                    '**Output Layer**: Produces final prediction',
+                    '**Loss Function**: Measures prediction error',
+                    '**Backpropagation**: Calculates gradients',
+                    '**Update Filters & Weights**: Adjusts parameters to reduce loss',
+                    '**Next Epoch**: Repeats training to improve accuracy',
+                  ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/cnn-training-phase.svg',
-                  alt: 'CNN Training Phase diagram illustrating Forward Pass, Loss, Backpropagation updating filter weights, and Optimizer step',
-                  title: 'CNN Training Phase Loop',
+                  alt: 'CNN Training Phase diagram showing forward flow through CNN layers, loss, backpropagation, and updating filters and weights',
+                  title: 'CNN Training Phase',
                   caption:
-                    'Unlike fixed hand-crafted filters (e.g., Sobel), CNN kernel weights are learned automatically via backpropagation.',
+                    'Backpropagation updates both dense weights and convolutional filter values across epochs.',
                 },
                 {
                   type: 'image',
                   src: '/images/dl/cnn-pipeline-summary.svg',
-                  alt: 'Compact visual summary of the full CNN layer sequence and tensor transformations',
+                  alt: 'Summary diagram of the 7 CNN topics: Image Representation, Convolution, ReLU, Pooling, Flatten, Dense, Output Layer',
                   title: 'CNN Layer-by-Layer Summary',
                   caption:
-                    'Spatial dimensions shrink while channel depth grows across Conv/Pool blocks before flattening to class probabilities.',
+                    'Overview of the 7 CNN building blocks from pixel representation to class probabilities.',
                 },
               ],
             },
             {
               id: 'dl-cnn-conv-stride-padding',
-              title: 'Convolution Layer, Filters, Stride & Padding',
-              tags: ['Convolution', 'Kernel', 'Stride', 'Padding', 'Feature Map'],
+              title: 'Image Representation, Convolution Layer, Stride & Padding',
+              tags: ['Pixel Matrix', 'Filter', 'Feature Map', 'Stride', 'Padding'],
               summary:
-                'Exact output dimension formula, sliding dot-product mechanics, Stride step sizes, Valid vs Same Padding, and verified numerical matrix examples.',
+                'Pixel image representation, 3×3 convolution step-by-step trace, Feature Maps & filter updates, Stride (1/2/3), and Valid vs Same Zero Padding.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'How Convolution Works',
+                  text: 'Image Representation',
                 },
                 {
                   type: 'paragraph',
-                  text: 'A **Filter (Kernel)** is a small learnable matrix (e.g., $2×2$ or $3×3$) that slides over the input image/feature map. At each position, it computes the **element-wise dot product** (plus optional bias) to produce one cell of the output **Feature Map**.',
-                },
-                {
-                  type: 'formula',
-                  label: 'CNN Output Feature Map Dimension',
-                  expression: 'O = \\frac{N − F + 2P}{S} + 1',
-                  explanation:
-                    'Where **$N$** = input size (height/width), **$F$** = filter size, **$P$** = zero-padding size, **$S$** = stride step (take floor $⌊ · ⌋$ if non-integer).',
+                  text: 'An image is converted into numbers (pixel values). This numerical form is called **image representation**. A **pixel** is the smallest unit of an image.',
                 },
                 {
                   type: 'heading',
-                  text: 'Stride (Step Size)',
+                  text: 'A. Convolution Layer',
                 },
                 {
                   type: 'paragraph',
-                  text: '**Stride ($S$)** controls how many pixels the filter jumps at each step. Larger stride reduces output spatial size and computation.',
+                  text: 'The convolution layer is the core of CNN, responsible for extracting useful features. **Convolution** is the process of moving a small matrix called a **filter (kernel)** over an image to extract features.',
+                },
+                {
+                  type: 'list',
+                  title: 'Main Components',
+                  items: [
+                    'Input Image',
+                    'Filter (Kernel) — common sizes: $3×3$, $5×5$, $7×7$ (values are learned during training)',
+                    'Convolution Operation',
+                    'Feature Map',
+                  ],
                 },
                 {
                   type: 'problem',
                   number: 'Q2',
                   question:
-                    'Given input matrix $I = \\matrix{1 & 2 & 3 & 4 ; 5 & 6 & 7 & 8 ; 9 & 10 & 11 & 12 ; 13 & 14 & 15 & 16}$, filter $F = \\matrix{1 & 0 ; 0 & 1}$, and Padding $P = 0$, compute the output feature maps for Stride $S = 1$, $S = 2$, and $S = 3$.',
+                    'Given the $3×3$ pixel matrix $I = \\matrix{1 & 2 & 3 ; 4 & 5 & 6 ; 7 & 8 & 9}$ and $2×2$ filter $F = \\matrix{1 & 0 ; 0 & 1}$, compute the Feature Map step-by-step (`s1` to `s4`).',
                   steps: [
-                    'Top-left 2×2 window:   \\matrix{1 & 2 ; 5 & 6} · \\matrix{1 & 0 ; 0 & 1} = 1(1) + 2(0) + 5(0) + 6(1) = 7',
-                    'For S = 1:   O = \\frac{4 − 2 + 2(0)}{1} + 1 = 3   ⇒   3×3 feature map:   \\matrix{7 & 9 & 11 ; 15 & 17 & 19 ; 23 & 25 & 27}',
-                    'For S = 2:   O = \\frac{4 − 2 + 2(0)}{2} + 1 = 2   ⇒   2×2 feature map:   \\matrix{7 & 11 ; 23 & 27}',
-                    'For S = 3:   O = \\frac{4 − 2 + 2(0)}{3} + 1 = 1.67 → floor = 1   ⇒   1×1 feature map:   \\matrix{7}',
+                    '(s1) Place filter on top-left corner \\matrix{1 & 2 ; 4 & 5}:   1×1 + 2×0 + 4×0 + 5×1 = 1 + 5 = 6',
+                    '(s2) Move the filter one step to the right \\matrix{2 & 3 ; 5 & 6}:   2×1 + 3×0 + 5×0 + 6×1 = 8',
+                    '(s3) Move downward \\matrix{4 & 5 ; 7 & 8}:   4×1 + 5×0 + 7×0 + 8×1 = 12',
+                    '(s4) Move right \\matrix{5 & 6 ; 8 & 9}:   5×1 + 6×0 + 8×0 + 9×1 = 14',
+                    'Final Output – Feature Map:   \\matrix{6 & 8 ; 12 & 14}',
                   ],
-                  answer:
-                    'S = 1: \\matrix{7 & 9 & 11 ; 15 & 17 & 19 ; 23 & 25 & 27}   |   S = 2: \\matrix{7 & 11 ; 23 & 27}   |   S = 3: \\matrix{7}',
+                  answer: 'Feature Map = \\matrix{6 & 8 ; 12 & 14}',
                 },
                 {
                   type: 'heading',
-                  text: 'Padding (Valid vs Same)',
+                  text: 'Feature Map & Do Filters Change?',
                 },
                 {
                   type: 'list',
                   items: [
-                    '**Valid Padding ($P = 0$)**: No border zeros added; spatial dimensions shrink after each convolution and edge pixels participate fewer times.',
-                    '**Same Padding ($P = \\frac{F − 1}{2}$ for $S = 1$)**: Adds zero border rings so the output feature map keeps the exact same height and width as the input ($O = N$).',
+                    '**Feature Map**: The output produced after applying a filter to an image. Multiple filters are used because each filter detects a different feature: Filter 1 → Vertical edges, Filter 2 → Horizontal edges, Filter 3 → Corners, Filter 4 → Curves, Filter 5 → Textures.',
+                    '**Number of Feature Maps**: Each filter produces one Feature Map ($32$ filters → $32$ Feature Maps, $64$ → $64$, $128$ → $128$).',
+                    '**Do Filters Change?**: **Yes.** Initially, filter values are random. During training, backpropagation updates filter values so filters learn to detect useful features.',
                   ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Stride',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Stride ($S$)** is the number of pixels the filter moves at a time (applied in both height and width). Larger stride produces a smaller output size and fewer computations ($S = 1$ gives the most overlap and largest output).',
+                },
+                {
+                  type: 'formula',
+                  label: 'Output Size Formula',
+                  expression: 'O = \\frac{N + 2P − F}{S} + 1',
+                  explanation: 'Where **$N$** = Input size, **$F$** = Filter size, **$P$** = Padding, and **$S$** = Stride.',
                 },
                 {
                   type: 'problem',
                   number: 'Q3',
                   question:
-                    'Given $3×3$ input matrix $I = \\matrix{1 & 2 & 3 ; 4 & 5 & 6 ; 7 & 8 & 9}$ and vertical-edge filter $F = \\matrix{1 & 0 & −1 ; 1 & 0 & −1 ; 1 & 0 & −1}$ with Stride $S = 1$, compute the output for $P = 0$ (Valid) and $P = 1$ (Same).',
+                    'Given Input ($4×4$) $I = \\matrix{1 & 2 & 3 & 4 ; 5 & 6 & 7 & 8 ; 9 & 10 & 11 & 12 ; 13 & 14 & 15 & 16}$, Filter ($2×2$) $F = \\matrix{1 & 0 ; 0 & 1}$, and Padding $P = 0$, compute the outputs for Stride $S = 1$, $S = 2$, and $S = 3$, and verify the output size for $S = 2$.',
                   steps: [
-                    'For P = 0 (Valid):   O = \\frac{3 − 3 + 2(0)}{1} + 1 = 1   (1×1 output)',
-                    'Dot product:   (1 − 3) + (4 − 6) + (7 − 9) = (−2) + (−2) + (−2) = −6   ⇒   \\matrix{−6}',
-                    'For P = 1 (Same):   O = \\frac{3 − 3 + 2(1)}{1} + 1 = 3   (zero-padded 5×5 input → 3×3 output)',
-                    'Top-left cell:   0(1)+0(0)+0(−1) + 0(1)+1(0)+2(−1) + 0(1)+4(0)+5(−1) = −2 − 5 = −7',
-                    'Evaluating all 9 sliding windows gives:   \\matrix{−7 & −4 & 7 ; −15 & −6 & 15 ; −13 & −4 & 13}',
+                    'Top-left calculation:   \\matrix{1 & 2 ; 5 & 6} * \\matrix{1 & 0 ; 0 & 1} = 1×1 + 0×2 + 0×5 + 1×6 = 1 + 6 = 7',
+                    '(a) Stride = 1 → Output (3×3):   \\matrix{7 & 9 & 11 ; 15 & 17 & 19 ; 23 & 25 & 27}',
+                    '(b) Stride = 2 (moves 2 pixels each time) → Output (2×2):   \\matrix{7 & 11 ; 23 & 27}',
+                    '(c) Stride = 3 (moves 3 pixels each time) → Output (1×1):   \\matrix{7}',
+                    'Output Size Check (for Stride = 2):   O = \\frac{4 + 2(0) − 2}{2} + 1 = \\frac{2}{2} + 1 = 1 + 1 = 2',
                   ],
-                  answer:
-                    'P = 0: \\matrix{−6}   |   P = 1: \\matrix{−7 & −4 & 7 ; −15 & −6 & 15 ; −13 & −4 & 13}',
+                  answer: 'Stride 1: 3×3 \\matrix{7 & 9 & 11 ; 15 & 17 & 19 ; 23 & 25 & 27} | Stride 2: 2×2 \\matrix{7 & 11 ; 23 & 27} | Stride 3: 1×1 \\matrix{7}',
+                },
+                {
+                  type: 'heading',
+                  text: 'Padding',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Padding** adds extra pixels (usually zeros) around the border of an image.',
+                    'Helps to: **control output size**, **preserve border information**, and **prevent shrinking of feature maps**.',
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'Q4',
+                  question:
+                    'Given Input ($3×3$) $I = \\matrix{1 & 2 & 3 ; 4 & 5 & 6 ; 7 & 8 & 9}$ and Filter $F = \\matrix{1 & 0 & −1 ; 1 & 0 & −1 ; 1 & 0 & −1}$ with Stride $S = 1$, compute the output for (a) No Padding ($P = 0$) and (b) Padding = $1$ (Zero Padding).',
+                  steps: [
+                    '(a) No Padding (P = 0):   O = \\frac{3 + 2(0) − 3}{1} + 1 = 1   (1×1 output)',
+                    'Calculation:   (1 − 3) + (4 − 6) + (7 − 9) = −2 − 2 − 2 = −6   ⇒   Output (1×1): \\matrix{−6}',
+                    '(b) Padding = 1 (adds a 1-pixel border of zeros around the image) → Padded Input (5×5), Output Size: O = \\frac{3 + 2(1) − 3}{1} + 1 = 3',
+                    'Output (3×3):   \\matrix{−7 & −4 & 7 ; −15 & −6 & 15 ; −13 & −4 & 13}',
+                  ],
+                  answer: 'P = 0: \\matrix{−6} (1×1)   |   P = 1: \\matrix{−7 & −4 & 7 ; −15 & −6 & 15 ; −13 & −4 & 13} (3×3)',
                 },
               ],
             },
             {
               id: 'dl-cnn-pool-flatten-output',
               title: 'ReLU, Pooling, Flatten, Dense & Output Layer',
-              tags: ['ReLU', 'Max Pooling', 'Average Pooling', 'Flatten', 'Softmax'],
+              tags: ['ReLU', 'Max Pooling', 'Average Pooling', 'Flatten', 'Dense Layer', 'Output Layer'],
               summary:
-                'Non-linearity after convolution, spatial downsampling via Max/Average Pooling, flattening into Dense layers, and Sigmoid vs Softmax probability outputs.',
+                'ReLU negative clamping example, Max & Average Pooling, Flatten transformation, Dense layer comparison, and Sigmoid vs Softmax Output Layer.',
               blocks: [
                 {
                   type: 'heading',
-                  text: '1. ReLU Layer',
+                  text: 'B. ReLU (Rectified Linear Unit)',
                 },
                 {
                   type: 'paragraph',
-                  text: 'Immediately after each Convolution, **ReLU ($f(x) = max(0, x)$)** clamps negative feature-map values to $0$ while keeping positive activations unchanged, introducing non-linearity and sparsity.',
-                },
-                {
-                  type: 'heading',
-                  text: '2. Pooling Layer (Max vs Average)',
-                },
-                {
-                  type: 'paragraph',
-                  text: '**Pooling** downsamples each feature map spatially (reducing parameters and adding local translation invariance) without adding learnable weights.',
-                },
-                {
-                  type: 'problem',
-                  number: 'Q4',
-                  question:
-                    'Apply $2×2$ Max Pooling and $2×2$ Average Pooling ($S = 2$) to the $4×4$ feature map $\\matrix{4 & 2 & 1 & 0 ; 6 & 8 & 3 & 2 ; 1 & 5 & 7 & 4 ; 2 & 3 & 6 & 9}$.',
-                  steps: [
-                    'Top-left \\matrix{4 & 2 ; 6 & 8}:   Max = 8,   Avg = \\frac{4 + 2 + 6 + 8}{4} = \\frac{20}{4} = 5',
-                    'Top-right \\matrix{1 & 0 ; 3 & 2}:   Max = 3,   Avg = \\frac{1 + 0 + 3 + 2}{4} = \\frac{6}{4} = 1.5',
-                    'Bottom-left \\matrix{1 & 5 ; 2 & 3}:   Max = 5,   Avg = \\frac{1 + 5 + 2 + 3}{4} = \\frac{11}{4} = 2.75',
-                    'Bottom-right \\matrix{7 & 4 ; 6 & 9}:   Max = 9,   Avg = \\frac{7 + 4 + 6 + 9}{4} = \\frac{26}{4} = 6.5',
-                  ],
-                  answer:
-                    'Max Pooling: \\matrix{8 & 3 ; 5 & 9}   |   Average Pooling: \\matrix{5 & 1.5 ; 2.75 & 6.5}',
-                },
-                {
-                  type: 'heading',
-                  text: '3. Flatten & Dense (Fully Connected) Layers',
-                },
-                {
-                  type: 'paragraph',
-                  text: '**Flatten** reshapes the final multi-channel 2D feature maps (e.g., $H × W × C$) into a single 1D feature vector. That vector feeds into one or more **Dense (Fully Connected)** hidden layers that combine extracted spatial features for global classification.',
-                },
-                {
-                  type: 'heading',
-                  text: '4. Output Layer (Sigmoid vs Softmax)',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/cnn-output-layer.svg',
-                  alt: 'CNN Output Layer diagram comparing Binary Sigmoid and Multi-Class Softmax probability computation',
-                  title: 'CNN Output Layer: Binary vs Multi-Class',
-                  caption:
-                    'Binary tasks use 1 output unit with Sigmoid; C-class tasks use C output units with Softmax.',
+                  text: 'ReLU is an activation function used after convolution or fully connected layers. It introduces non-linearity by replacing negative values with $0$ and keeping positive values unchanged: **$f(x) = max(0, x)$**.',
                 },
                 {
                   type: 'problem',
                   number: 'Q5',
                   question:
-                    'Compute the output probabilities for (a) a binary classifier with logit $z = 2.5$ using Sigmoid, and (b) a 3-class classifier with logits $z = \\matrix{2.5 & 1.2 & 4.0}$ using Softmax.',
+                    'Apply ReLU ($f(x) = max(0, x)$) to the Input Feature Map $\\matrix{−4 & 3 & −1 & 2 ; −2 & 0 & 5 & −3 ; 1 & −6 & 2 & −8}$.',
                   steps: [
-                    '(a) Sigmoid:   σ(2.5) = \\frac{1}{1 + e^{−2.5}} ≈ \\frac{1}{1 + 0.0821} = \\frac{1}{1.0821} ≈ 0.924   (92.4%)',
-                    '(b) Exponentials:   e^{2.5} ≈ 12.182,   e^{1.2} ≈ 3.320,   e^{4.0} ≈ 54.598',
-                    'Sum of exponentials:   ∑_{j=1}^{3} e^{z_{j}} = 12.182 + 3.320 + 54.598 = 70.100',
-                    'p_{1} = \\frac{12.182}{70.100} ≈ 0.17,   p_{2} = \\frac{3.320}{70.100} ≈ 0.05,   p_{3} = \\frac{54.598}{70.100} ≈ 0.78   (∑ p_{i} = 1.00)',
+                    'Replace every negative value (< 0) with 0 and keep every value ≥ 0 unchanged:',
+                    'Output after ReLU:   \\matrix{0 & 3 & 0 & 2 ; 0 & 0 & 5 & 0 ; 1 & 0 & 2 & 0}',
                   ],
-                  answer:
-                    'Sigmoid: σ(2.5) = 0.924   |   Softmax: \\matrix{0.17 & 0.05 & 0.78}   (Predicted Class: 3)',
+                  answer: '\\matrix{0 & 3 & 0 & 2 ; 0 & 0 & 5 & 0 ; 1 & 0 & 2 & 0}',
+                },
+                {
+                  type: 'heading',
+                  text: 'C. Pooling Layer',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Pooling** reduces the size of a feature map while keeping important information. Without pooling, feature maps remain larger and require more memory and computation.',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**(1) Max Pooling**: Selects the maximum value from a small region → **Preserves strongest features**.',
+                    '**(2) Average Pooling**: Calculates the average of values in a small region → **Preserves overall information**.',
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'Q6',
+                  question:
+                    'Apply $2×2$ Max Pooling and $2×2$ Average Pooling to the $4×4$ Input $\\matrix{4 & 2 & 1 & 0 ; 6 & 8 & 3 & 2 ; 1 & 5 & 7 & 4 ; 2 & 3 & 6 & 9}$.',
+                  steps: [
+                    'Top-left \\matrix{4 & 2 ; 6 & 8}:   Max = 8,   Avg = \\frac{4 + 2 + 6 + 8}{4} = 5',
+                    'Top-right \\matrix{1 & 0 ; 3 & 2}:   Max = 3,   Avg = \\frac{1 + 0 + 3 + 2}{4} = 1.5',
+                    'Bottom-left \\matrix{1 & 5 ; 2 & 3}:   Max = 5,   Avg = \\frac{1 + 5 + 2 + 3}{4} = 2.75',
+                    'Bottom-right \\matrix{7 & 4 ; 6 & 9}:   Max = 9,   Avg = \\frac{7 + 4 + 6 + 9}{4} = 6.5',
+                  ],
+                  answer: 'Max Pooling: \\matrix{8 & 3 ; 5 & 9}   |   Average Pooling: \\matrix{5 & 1.5 ; 2.75 & 6.5}',
+                },
+                {
+                  type: 'heading',
+                  text: 'D. Flatten Layer',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'It is the layer between the convolutional part and the fully connected part. It converts a multidimensional feature map into a one-dimensional vector — e.g., $\\matrix{1 & 2 ; 3 & 4}$ → $\\matrix{1 ; 2 ; 3 ; 4}$.',
+                },
+                {
+                  type: 'heading',
+                  text: 'E. Fully Connected Layer (Dense Layer)',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Why is it called Dense?**: Every neuron is connected to every neuron in the previous layer, working similarly to the ANN forward pass.',
+                    '**Convolution Layer vs Dense Layer**: Convolution Layer learns filters to extract features; Dense Layer learns weights and biases to perform calculations.',
+                    '**Dense Layers in CNN**: Hidden dense layers can have many neurons (`64`, `128`, `256`, etc.), while the final dense layer has neurons equal to the number of output classes. A CNN can have one, two, or three dense layers (two dense layers are commonly used).',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'F. Output Layer',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'The Output Layer is the last layer of CNN that predicts the final class of the input image. The last dense layer produces raw scores called **Logits** (e.g., `2.5, 1.2, 4.0`), and the output layer converts logits into probabilities using an activation function.',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/cnn-output-layer.svg',
+                  alt: 'CNN Output Layer diagram comparing Binary Sigmoid and Multi-Class Softmax probability computation',
+                  title: 'Last Dense Layer (Logits) to Probabilities',
+                  caption:
+                    'Binary classification uses a single Sigmoid neuron; multi-class classification uses multiple Softmax neurons.',
+                },
+                {
+                  type: 'problem',
+                  number: 'Q7',
+                  question:
+                    'Convert logits into probabilities for (i) a Single Neuron Output Layer (Binary Classification) with Logit $z = 2.5$ using Sigmoid, and (ii) Multiple Neurons Output Layer (Multi-class Classification) with Logits $2.5, 1.2, 4.0$ using Softmax.',
+                  steps: [
+                    '(i) Sigmoid:   σ(z) = \\frac{1}{1 + e^{−z}} = \\frac{1}{1 + e^{−2.5}} ≈ 0.924',
+                    '(ii) Softmax:   e^{2.5} ≈ 12.182,   e^{1.2} ≈ 3.320,   e^{4.0} ≈ 54.598   ⇒   Sum = 70.100',
+                    'Probabilities:   p_{1} = \\frac{12.182}{70.100} ≈ 0.17,   p_{2} = \\frac{3.320}{70.100} ≈ 0.05,   p_{3} = \\frac{54.598}{70.100} ≈ 0.78',
+                  ],
+                  answer: 'Sigmoid: 0.924   |   Softmax: [0.17, 0.05, 0.78]',
                 },
               ],
             },
@@ -5274,114 +5248,177 @@ print(model.predict(new_house))           # [80.]`,
           id: 'dl-rnn',
           title: '5. Recurrent Neural Networks (RNN)',
           description:
-            'Sequence modeling with recurrent hidden state memory, unrolled through time, Backpropagation Through Time (BPTT), vanishing gradients, and real-world applications.',
+            'Why RNN, Note Points, Architecture & Components (X_t, h_t, y_t, W_h, U_h, W_y), Working of RNN, Training vs Prediction Phase, Activation Functions table, and Applications.',
           concepts: [
             {
               id: 'dl-rnn-architecture-math',
-              title: 'RNN Architecture, Equations & Hidden State',
-              tags: ['RNN', 'Sequence Data', 'Hidden State', 'Unrolled RNN'],
+              title: 'RNN Overview, Architecture & Equations',
+              tags: ['RNN', 'Sequential Data', 'Hidden State', 'W_h', 'U_h', 'W_y'],
               summary:
-                'How RNNs process sequential tokens step by step using a recurrent hidden state h_t that carries memory across time steps.',
+                'Why RNNs are needed over traditional networks, note points, unrolled architecture diagram, 5 components, and h_t / y_t equations with exact notations.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'Why RNNs for Sequential Data?',
+                  text: 'RNN (Recurrent Neural Network)',
                 },
                 {
                   type: 'paragraph',
-                  text: 'Standard ANNs and CNNs assume fixed-size independent inputs and have no built-in memory of previous steps. **Recurrent Neural Networks (RNNs)** introduce a **feedback loop** so the output at time step $t$ depends on both the current input $x_{t}$ and the previous hidden state $h_{t−1}$ — making them natural for text, time series, audio, and video.',
+                  text: '**RNN** is a type of neural network designed to process sequential data by remembering previous information.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why RNN?',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Traditional neural networks treat all inputs independently and forget previous information, making them unsuitable for sequential data. RNNs handle data where the current output depends on previous context.',
+                },
+                {
+                  type: 'list',
+                  title: 'Note Points',
+                  items: [
+                    'Works on sequential data.',
+                    '**Has Memory**: Uses hidden state memory to influence the current output.',
+                    '**Recurrent connection**: Hidden state is passed from one step to the next step.',
+                    '**Foundation for advanced models**: Such as LSTM, GRU, and Transformers.',
+                  ],
                 },
                 {
                   type: 'image',
                   src: '/images/dl/rnn-architecture.svg',
-                  alt: 'RNN rolled loop and unrolled-through-time sequence diagram showing W_xh, W_hh, and W_hy across time steps',
-                  title: 'RNN Rolled & Unrolled Architecture',
+                  alt: 'RNN Architecture unrolled through time steps 1, 2, 3, ..., t showing h_0, h_1, h_2, h_3, h_t, x_1..x_t, and y_1..y_t',
+                  title: 'RNN Architecture (Unrolled Through Time)',
                   caption:
-                    'The same weight matrices (W_xh, W_hh, W_hy) are shared across every time step t = 1, 2, ..., T.',
+                    'Hidden state passes across time steps 1 to t while reusing shared weight matrices.',
+                },
+                {
+                  type: 'list',
+                  title: 'Components of RNN',
+                  items: [
+                    '**1. Input Layer**: Receives input $X_{t}$ at each time step.',
+                    '**2. Hidden State**: Stores previous information (memory) and updates using current input and previous hidden state.',
+                    '**3. Output Layer**: Produces output $y_{t}$ using the hidden state.',
+                    '**4. Recurrent Connection**: Passes hidden state from one time step to the next.',
+                    '**5. Unrolling Through Time**: Expands RNN into multiple time steps to process sequential data.',
+                  ],
                 },
                 {
                   type: 'formula',
-                  label: 'Hidden State Update Equation',
-                  expression: 'h_{t} = tanh(W_{hh} h_{t−1} + W_{xh} x_{t} + b_{h})',
+                  label: 'Hidden State & Output Equations',
+                  expression: 'h_{t} = f(W_{h}X_{t} + U_{h}h_{t−1} + b_{h})     |     y_{t} = g(W_{y}h_{t} + b_{y})',
                   explanation:
-                    'Combines previous memory $h_{t−1}$ and current input $x_{t}$ using shared recurrent/input weights $W_{hh}$ and $W_{xh}$.',
+                    'Updates hidden state memory $h_{t}$ and emits prediction $y_{t}$ at each time step $t$.',
                 },
                 {
-                  type: 'formula',
-                  label: 'RNN Output Equation',
-                  expression: 'ŷ_{t} = g(W_{hy} h_{t} + b_{y})',
-                  explanation:
-                    'Maps hidden state $h_{t}$ to prediction $ŷ_{t}$ using task activation $g$ (e.g., Softmax for word prediction, Linear for forecasting).',
-                },
-                {
-                  type: 'keyTakeaways',
-                  points: [
-                    '**Parameter Sharing**: Reusing $W_{xh}$, $W_{hh}$, and $W_{hy}$ at every step allows RNNs to handle variable-length sequences.',
-                    '**Hidden State ($h_{t}$)**: Acts as a compressed summary of everything seen up to step $t$.',
+                  type: 'list',
+                  title: 'Notations',
+                  items: [
+                    '$X_{t}$ = Current input, $h_{t}$ = Current hidden state, $h_{t−1}$ = Previous hidden state',
+                    '$y_{t}$ = Current output, $h_{0}$ = Initial hidden state',
+                    '$U_{h}$ = Hidden-to-hidden weights, $W_{h}$ = Input-to-hidden weights, $W_{y}$ = Hidden-to-output weights',
                   ],
                 },
               ],
             },
             {
               id: 'dl-rnn-bptt-applications',
-              title: 'Training (BPTT) vs Inference, Activations & Applications',
-              tags: ['BPTT', 'Vanishing Gradient', 'LSTM', 'GRU', 'Sequence Modeling'],
+              title: 'Working of RNN, Training vs Prediction, Activations & Applications',
+              tags: ['Working of RNN', 'BPTT', 'Inference', 'tanh', 'Applications'],
               summary:
-                'Comparison of Training (Backpropagation Through Time) vs Inference, why tanh/ReLU are chosen, vanishing/exploding gradient challenges, and sequence applications.',
+                'RNN execution pipeline, Training vs Prediction (Inference) flow diagram, Activation Functions in RNN table, and key real-world applications.',
               blocks: [
                 {
                   type: 'heading',
-                  text: 'Training (BPTT) vs Inference',
+                  text: 'Working of RNN',
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'RNN Processing Flow',
+                  text: '`Input → Forward Propagation → Hidden State Update → Sequence Processing → Shared Weights → Output Generation`',
                 },
                 {
                   type: 'image',
                   src: '/images/dl/rnn-training-inference.svg',
-                  alt: 'Comparison diagram showing RNN Training with Backpropagation Through Time vs sequential forward Inference',
-                  title: 'RNN Training (BPTT) vs Inference',
+                  alt: 'What Happens in Training and Prediction phase: Training uses Sentences -> Forward Pass -> Loss -> BPTT -> Update Weights -> Save Weights; Prediction uses Input Words -> Forward Pass Only -> Next Word Probabilities -> Choose Highest -> Predicted Word',
+                  title: 'What Happens in Training and Prediction Phase',
                   caption:
-                    'Training unrolls the sequence and propagates gradients backward across time steps; inference runs purely forward with frozen weights.',
+                    'Training optimizes weights via BPTT and saves them; Prediction runs forward pass only using saved weights.',
                 },
                 {
                   type: 'table',
-                  title: 'Training Phase vs Inference Phase',
-                  headers: ['Phase', 'Direction', 'What Happens'],
+                  title: 'Activation Functions in RNN',
+                  headers: ['Layer', 'Activation Function', 'Why Used'],
                   rows: [
-                    [
-                      'Training (BPTT)',
-                      'Forward then Backward through time',
-                      'Unrolls sequence $t = 1..T$, computes total loss $∑_{t=1}^{T} L_{t}$, and propagates gradients backward across all time steps to update $W_{xh}, W_{hh}, W_{hy}$',
-                    ],
-                    [
-                      'Inference',
-                      'Forward only',
-                      'Weights stay frozen; feeds tokens one by one updating $h_{t}$ and emitting predictions $ŷ_{t}$',
-                    ],
-                  ],
-                },
-                {
-                  type: 'heading',
-                  text: 'Challenges & Common Sequence Architectures',
-                },
-                {
-                  type: 'list',
-                  items: [
-                    '**Activation Choice**: $tanh$ is standard for recurrent hidden states because it is zero-centered in $(−1, 1)$ and prevents state magnitudes from blowing up unchecked; output layers use **Softmax**, **Sigmoid**, or **Linear** depending on the task.',
-                    '**Vanishing / Exploding Gradients**: Repeatedly multiplying by $W_{hh}$ across many time steps in BPTT causes long-range gradients to vanish (forgetting early context) or explode (handled via **Gradient Clipping**).',
-                    '**Solutions for Long-Term Memory**: **LSTM (Long Short-Term Memory)** and **GRU (Gated Recurrent Unit)** add gating mechanisms (forget/input/output or reset/update gates) to preserve long-range dependencies.',
+                    ['Hidden Layer', '`tanh` (Most Common)', 'Keeps values between $-1$ and $1$; maintains stable memory.'],
+                    ['Hidden Layer', '`ReLU`', 'Faster training; reduces vanishing gradients.'],
+                    ['Output Layer (Classification)', '`Softmax` (Most Common)', 'Converts scores into probabilities.'],
+                    ['Output Layer (Regression)', '`Linear` (Most Common)', 'Predicts continuous values.'],
                   ],
                 },
                 {
                   type: 'list',
-                  title: 'Key Applications of RNNs',
+                  title: 'Applications of RNN',
                   items: [
-                    '**Many-to-One**: Sentiment analysis, spam/intent classification.',
-                    '**One-to-Many**: Image captioning, music/text generation.',
-                    '**Many-to-Many**: Named Entity Recognition (POS tagging), machine translation (Seq2Seq), speech recognition, stock/weather time-series forecasting.',
+                    'Text generation',
+                    'Sentiment analysis',
+                    'Translation',
+                    'Speech recognition',
+                    'Time series forecasting',
                   ],
                 },
               ],
             },
           ],
+        },
+        {
+          id: 'dl-lstm',
+          title: '6. LSTM',
+          description: 'Long Short-Term Memory (LSTM).',
+          tags: ['LSTM'],
+          concepts: [],
+        },
+        {
+          id: 'dl-gru',
+          title: '7. GRU',
+          description: 'Gated Recurrent Unit (GRU).',
+          tags: ['GRU'],
+          concepts: [],
+        },
+        {
+          id: 'dl-bidirectional-rnn',
+          title: '8. Bidirectional RNN',
+          description: 'Bidirectional RNN.',
+          tags: ['Bidirectional RNN'],
+          concepts: [],
+        },
+        {
+          id: 'dl-transformers',
+          title: '9. Transformers',
+          description: 'Transformers.',
+          tags: ['Transformers'],
+          concepts: [],
+        },
+        {
+          id: 'dl-frameworks',
+          title: '10. Deep Learning Frameworks',
+          description: 'Deep Learning Frameworks.',
+          tags: ['Deep Learning Frameworks'],
+          concepts: [],
+        },
+        {
+          id: 'dl-vae',
+          title: '11. Variational Autoencoders (VAE)',
+          description: 'Variational Autoencoders (VAE).',
+          tags: ['VAE'],
+          concepts: [],
+        },
+        {
+          id: 'dl-gan',
+          title: '12. Generative Adversarial Networks (GAN)',
+          description: 'Generative Adversarial Networks (GAN).',
+          tags: ['GAN'],
+          concepts: [],
         },
       ],
     },

@@ -6,6 +6,8 @@ import { aimlDataScienceSection } from './aimlDataScience';
 import { aptitudeSection } from './aptitude';
 import { projectsSection } from './projects';
 import { webDevelopmentSection } from './webDevelopment';
+import { groupDiscussionSection } from './groupDiscussion';
+import { hrRoundSection } from './hrRound';
 
 export const SECTIONS: Section[] = [
   programmingLanguagesSection,
@@ -15,6 +17,8 @@ export const SECTIONS: Section[] = [
   aptitudeSection,
   projectsSection,
   webDevelopmentSection,
+  groupDiscussionSection,
+  hrRoundSection,
 ];
 
 export const SECTION_MAP: Record<SectionId, Section> = SECTIONS.reduce(

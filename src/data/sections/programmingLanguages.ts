@@ -1161,17 +1161,17 @@ WHERE NOT EXISTS (
                     '**Extensible**: Can work with C and C++.',
                   ],
                 },
-                { type: 'heading', text: 'What pip?' },
+                { type: 'heading', text: 'What is pip?' },
                 {
                   type: 'paragraph',
                   text: '`pip` (Pip Installs Packages) is used to install and manage external Python packages/libraries. **Ex**: `pip install numpy`',
                 },
-                { type: 'heading', text: 'What python -m?' },
+                { type: 'heading', text: 'What is python -m?' },
                 {
                   type: 'paragraph',
                   text: '`python -m` runs a module as a script using the current Python interpreter. **Ex**: `python -m pip install pandas`',
                 },
-                { type: 'heading', text: 'What is the Stable python Version?' },
+                { type: 'heading', text: 'What is the Stable Python Version?' },
                 {
                   type: 'list',
                   items: [
@@ -1188,10 +1188,10 @@ WHERE NOT EXISTS (
                 {
                   type: 'list',
                   items: [
-                    '**(S1) Create a Python file**: Open any editor (VS Code, IDLE, Notepad) and create `hello.py`.',
-                    '**(S2) Write Python code**: `print("Hello World")`',
-                    '**(S3) Save the file**: Save as `hello.py`',
-                    '**(S4) Run the program**: Open terminal/command prompt and run `python hello.py` or `python3 hello.py`.',
+                    '**Step 1 — Create a Python file**: Open any editor (VS Code, IDLE, or Notepad) and create `hello.py`.',
+                    '**Step 2 — Write Python code**: Add `print("Hello World")`.',
+                    '**Step 3 — Save the file**: Save the file as `hello.py`.',
+                    '**Step 4 — Run the program**: Open a terminal or command prompt and run `python hello.py` or `python3 hello.py`.',
                   ],
                 },
                 {
@@ -1234,21 +1234,29 @@ print(name)`,
                 { type: 'heading', text: 'Output' },
                 {
                   type: 'paragraph',
-                  text: 'Output is used to print the results using `print()` function. `.nf` is used for limiting the decimal values.',
+                  text: 'Output displays results using the `print()` function. Format specifiers like `:.nf` limit floating-point numbers to `n` decimal places.',
                 },
                 {
                   type: 'code',
                   language: 'python',
                   code: `# Syntax:
-Var_name = "sai"
-print(f"{var_name:.nf}")`,
+print(f"{value:.2f}")
+
+# Example:
+name = "Sai"
+score = 92.456
+print(name)
+print(f"Score: {score:.2f}")
+# Output:
+# Sai
+# Score: 92.46`,
                 },
                 { type: 'heading', text: 'Python Comments' },
                 {
                   type: 'paragraph',
                   text: 'Comments are used to explain code and are ignored by the interpreter.',
                 },
-                { type: 'heading', text: '(i) Single-line comment' },
+                { type: 'heading', text: 'Single-line Comment' },
                 {
                   type: 'code',
                   language: 'python',
@@ -1259,7 +1267,7 @@ print(f"{var_name:.nf}")`,
 # Print message
 print("Hello")`,
                 },
-                { type: 'heading', text: '(ii) Multi-line comment' },
+                { type: 'heading', text: 'Multi-line Comment' },
                 {
                   type: 'code',
                   language: 'python',
@@ -1345,7 +1353,11 @@ x = 10 + 5`,
                   type: 'list',
                   title: 'Types of expressions',
                   items: [
-                    '**a. Arithmetic Expression** — Ex: `10 + 5`',                    '**b. Relational Expression** — Ex: `10 > 5`',                    '**c. Logical Expression** — Ex: `True and False`',                    '**d. Assignment Expression** — Ex: `x = 10`',                  ],
+                    '**Arithmetic Expression** — Ex: `10 + 5`',
+                    '**Relational Expression** — Ex: `10 > 5`',
+                    '**Logical Expression** — Ex: `True and False`',
+                    '**Assignment Expression** — Ex: `x = 10`',
+                  ],
                 },
               ],
             },
@@ -1360,7 +1372,8 @@ x = 10 + 5`,
               blocks: [
                 {
                   type: 'table',
-                  title: 'Arithmetic Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Arithmetic Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`+`', 'Addition'],
                     ['`-`', 'Subtraction'],
@@ -1373,7 +1386,8 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'Comparison Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Comparison Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`==`', 'Equal'],
                     ['`!=`', 'Not equal'],
@@ -1385,7 +1399,8 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'Logical Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Logical Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`and`', 'Both conditions True'],
                     ['`or`', 'At least one condition True'],
@@ -1394,7 +1409,8 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'Bitwise Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Bitwise Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`&`', 'Bitwise AND'],
                     ['`|`', 'Bitwise OR'],
@@ -1406,7 +1422,8 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'Membership Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Membership Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`in`', 'Value exists in sequence'],
                     ['`not in`', 'Value does not exist in sequence'],
@@ -1414,7 +1431,8 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'Assignment Operators',                  headers: ['Operator', 'Meaning'],
+                  title: 'Assignment Operators',
+                  headers: ['Operator', 'Meaning'],
                   rows: [
                     ['`=`', 'Assign value'],
                     ['`+=`', 'Add and assign'],
@@ -1428,7 +1446,7 @@ x = 10 + 5`,
                 },
                 {
                   type: 'table',
-                  title: 'PYTHON BUILT-IN MATHEMATICAL FUNCTIONS',
+                  title: 'Python Built-in Mathematical Functions',
                   headers: ['Function', 'Syntax', 'Example', 'Output'],
                   rows: [
                     ['`abs()`', '`abs(number)`', '`abs(-10)`', '`10`'],
@@ -1453,14 +1471,14 @@ x = 10 + 5`,
           concepts: [
             {
               id: 'py-string-basics-operations',
-              title: 'Strings & String Operations (1 to 6)',
+              title: 'Strings & String Operations',
               summary:
                 'String quotes and characteristics, followed by Concatenation, Repetition, Indexing, Slicing, Membership, and Comparison.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['Strings', 'Concatenation', 'Repetition', 'Indexing', 'Slicing', 'Membership', 'Comparison'],
               blocks: [
-                { type: 'heading', text: 'STRINGS IN PYTHON' },
+                { type: 'heading', text: 'Strings in Python' },
                 {
                   type: 'paragraph',
                   text: 'A **string** is a sequence of characters enclosed in single (`\' \'`), double (`" "`) or triple quotes (`\'\'\' \'\'\'`).',
@@ -1553,7 +1571,7 @@ print("abc" > "abd")
             },
             {
               id: 'py-string-methods',
-              title: 'String Methods in Python (1 to 5)',
+              title: 'String Methods in Python',
               summary:
                 'Case Conversion, Boolean Checking, Search, Modification, and Formatting methods with individual programs and outputs.',
               difficulty: 'Beginner',
@@ -1567,7 +1585,6 @@ print("abc" > "abd")
                 },
                 {
                   type: 'list',
-                  title: 'Methods',
                   items: [
                     '`lower()`',
                     '`upper()`',
@@ -1600,7 +1617,6 @@ print(text.casefold())
                 },
                 {
                   type: 'list',
-                  title: 'Methods',
                   items: [
                     '`isdecimal()`',
                     '`isdigit()`',
@@ -1639,7 +1655,6 @@ print(text.endswith("on"))
                 },
                 {
                   type: 'list',
-                  title: 'Methods',
                   items: [
                     '`find()`',
                     '`index()`',
@@ -1666,7 +1681,6 @@ print(text.count("a"))
                 },
                 {
                   type: 'list',
-                  title: 'Methods',
                   items: [
                     '`replace()`',
                     '`split()`',
@@ -1702,7 +1716,6 @@ print("hi ".rstrip())
                 },
                 {
                   type: 'list',
-                  title: 'Methods',
                   items: [
                     '`center()`',
                     '`ljust()`',
@@ -1743,9 +1756,9 @@ print(text.rjust(5))
           concepts: [
             {
               id: 'py-selection-statements',
-              title: '1. Selection (Decision Making)',
+              title: 'Selection (Decision Making)',
               summary:
-                'Control structure overview plus separate Syntax, Example, and Output for if, if-else, if-elif-else, and Nested if.',
+                'Overview of control structures with syntax, examples, and outputs for if, if-else, if-elif-else, and nested if statements.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['if', 'if-else', 'if-elif-else', 'Nested if'],
@@ -1758,7 +1771,10 @@ print(text.rjust(5))
                   type: 'list',
                   title: 'Types of Control Structures',
                   items: [
-                    '**a. Selection** – Decision-making.',                    '**b. Iteration** – Looping.',                    '**c. Jump Statements** – Transfer of control.',                  ],
+                    '**Selection** – Decision-making.',
+                    '**Iteration** – Looping.',
+                    '**Jump Statements** – Transfer of control.',
+                  ],
                 },
                 { type: 'heading', text: 'a. if Statement' },
                 { type: 'paragraph', text: 'Executes a block of code when the condition is True.' },
@@ -1849,9 +1865,9 @@ else:
             },
             {
               id: 'py-iteration-and-jump',
-              title: '2. Iteration (Loops) & 3. Jump Statements',
+              title: 'Iteration (Loops) & Jump Statements',
               summary:
-                'Separate sections for for Loop, while Loop, break Statement, continue Statement, pass Statement, and Comparison Table.',
+                'How for and while loops repeat execution, how break, continue, and pass alter control flow, and a comparison table of jump statements.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['for', 'while', 'break', 'continue', 'pass'],
@@ -1977,12 +1993,12 @@ while i <= 5:
               id: 'py-functions-and-arguments',
               title: 'Functions in Python & Types of Arguments',
               summary:
-                'Separate sections for Built-in vs User-defined functions and each argument type (Positional, Keyword, Default, *args, **kwargs).',
+                'Built-in vs user-defined functions, syntax, advantages, and argument types (Positional, Keyword, Default, *args, and **kwargs).',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['def', 'Positional', 'Keyword', 'Default', '*args', '**kwargs'],
               blocks: [
-                { type: 'heading', text: 'FUNCTIONS IN PYTHON' },
+                { type: 'heading', text: 'Functions in Python' },
                 { type: 'paragraph', text: 'A **function** is a reusable block of code that performs a specific task.' },
                 {
                   type: 'list',
@@ -2033,6 +2049,7 @@ print(x)
 # Output:
 # 30`,
                 },
+                { type: 'heading', text: 'Types of Function Arguments' },
                 { type: 'heading', text: 'a. Positional Arguments' },
                 { type: 'paragraph', text: 'Arguments are passed to parameters based on their position or order.' },
                 {
@@ -2115,7 +2132,7 @@ student(name="Sai", age=20)
               estimatedMinutes: 4,
               tags: ['Scope', 'Local', 'Global', 'Lifetime', 'global'],
               blocks: [
-                { type: 'heading', text: 'SCOPE AND LIFETIME OF VARIABLES IN PYTHON' },
+                { type: 'heading', text: 'Scope and Lifetime of Variables in Python' },
                 { type: 'paragraph', text: '**Scope** defines where a variable can be accessed in a program.' },
                 { type: 'heading', text: 'a. Local Scope' },
                 { type: 'paragraph', text: 'A variable declared inside a function is called a **local variable**. It can be accessed only within that function.' },
@@ -2176,12 +2193,12 @@ print(x)
               id: 'py-lambda-docstrings-recursion',
               title: 'Lambda Functions, Docstrings & Recursive Functions',
               summary:
-                'Dedicated Syntax, Examples, and Outputs for Lambda (Square & Addition), Documentation Strings (__doc__), and Recursive Factorial.',
+                'Anonymous lambda functions with examples, documentation strings (__doc__), and recursive functions with factorial.',
               difficulty: 'Intermediate',
               estimatedMinutes: 5,
               tags: ['Lambda', 'Docstrings', 'Recursion', 'Factorial'],
               blocks: [
-                { type: 'heading', text: 'LAMBDA (ANONYMOUS) FUNCTIONS IN PYTHON' },
+                { type: 'heading', text: 'Lambda (Anonymous) Functions in Python' },
                 { type: 'paragraph', text: 'A **lambda function** is a small anonymous function without a name, used for simple operations.' },
                 {
                   type: 'list',
@@ -2212,7 +2229,7 @@ print(add(10, 20))
 # Output:
 # 30`,
                 },
-                { type: 'heading', text: 'DOCUMENTATION STRINGS (DOCSTRINGS) IN PYTHON' },
+                { type: 'heading', text: 'Documentation Strings (Docstrings) in Python' },
                 {
                   type: 'list',
                   items: [
@@ -2238,7 +2255,7 @@ print(add.__doc__)
 # Output:
 # Returns sum of two numbers`,
                 },
-                { type: 'heading', text: 'RECURSIVE FUNCTIONS IN PYTHON' },
+                { type: 'heading', text: 'Recursive Functions in Python' },
                 {
                   type: 'list',
                   items: [
@@ -2287,7 +2304,7 @@ print(factorial(5))
               id: 'py-modules-builtin',
               title: 'Modules in Python (Math, Random, DateTime, OS & dir())',
               summary:
-                'Module definition and separate full programs & outputs for Math, Random, DateTime, OS, and dir().',
+                'Module basics and practical programs using Math, Random, DateTime, OS, and dir().',
               difficulty: 'Beginner',
               estimatedMinutes: 7,
               tags: ['math', 'random', 'datetime', 'os', 'dir()'],
@@ -2322,18 +2339,28 @@ print(math.sqrt(25))
                 {
                   type: 'list',
                   items: [
-                    '**a. Built-in Modules**: Predefined modules. Examples: `math`, `random`, `datetime`.',                    '**b. User-defined Modules**: Modules created by the programmer.',                  ],
+                    '**Built-in Modules**: Predefined modules provided by Python. Examples: `math`, `random`, `datetime`.',
+                    '**User-defined Modules**: Custom `.py` modules created by the programmer.',
+                  ],
                 },
-                { type: 'heading', text: 'Math Module (`import math`)' },
+                { type: 'heading', text: 'Math Module (import math)' },
                 {
                   type: 'list',
-                  title: 'Functions',
+                  title: 'Common Math Functions',
                   items: [
-                    '`sqrt(x)` – Square root · `pow(x, y)` – Power · `factorial(x)` – Factorial',
-                    '`ceil(x)` – Round up · `floor(x)` – Round down · `exp(x)` – e to the power of x',
-                    '`log(x)` – Natural logarithm · `log10(x)` – Base-10 logarithm',
-                    '`degrees(x)` – Radians to degrees · `radians(x)` – Degrees to radians',
-                    '`fabs(x)` – Absolute value (float) · `sin(x)`, `cos(x)`, `tan(x)` · `gcd(a, b)` – Greatest Common Divisor',
+                    '`sqrt(x)` – Square root',
+                    '`pow(x, y)` – Power (`x` raised to `y`)',
+                    '`factorial(x)` – Factorial',
+                    '`ceil(x)` – Round up to the nearest integer',
+                    '`floor(x)` – Round down to the nearest integer',
+                    '`exp(x)` – `e` raised to the power of `x`',
+                    '`log(x)` – Natural logarithm',
+                    '`log10(x)` – Base-10 logarithm',
+                    '`degrees(x)` – Convert radians to degrees',
+                    '`radians(x)` – Convert degrees to radians',
+                    '`fabs(x)` – Absolute value (float)',
+                    '`sin(x)`, `cos(x)`, `tan(x)` – Trigonometric functions (radians)',
+                    '`gcd(a, b)` – Greatest Common Divisor',
                   ],
                 },
                 {
@@ -2374,7 +2401,7 @@ print(math.gcd(20, 100))
 # 20
 # Note: Trigonometric functions accept angles in radians, not degrees.`,
                 },
-                { type: 'heading', text: 'Random Module (`import random`)' },
+                { type: 'heading', text: 'Random Module (import random)' },
                 {
                   type: 'list',
                   items: [
@@ -2400,12 +2427,14 @@ random.shuffle(my_list)
 print(my_list)
 # Output: Values will vary because they are randomly generated.`,
                 },
-                { type: 'heading', text: 'DateTime Module (`from datetime import *`)' },
+                { type: 'heading', text: 'DateTime Module (from datetime import *)' },
                 {
                   type: 'list',
                   items: [
-                    '`now()` – Gets current date and time · `today()` – Gets current date',
-                    '`strftime()` – Converts date/time into formatted string · `strptime()` – Converts string into date/time object',
+                    '`now()` – Returns the current date and time',
+                    '`today()` – Returns the current date',
+                    '`strftime()` – Converts a date/time object into a formatted string',
+                    '`strptime()` – Parses a formatted string into a date/time object',
                   ],
                 },
                 {
@@ -2424,7 +2453,7 @@ print(datetime.strptime("24-11-2026", "%d-%m-%Y"))
 # 03-12-2026
 # 2026-11-24 00:00:00`,
                 },
-                { type: 'heading', text: 'OS Module (`import os`)' },
+                { type: 'heading', text: 'OS Module (import os)' },
                 {
                   type: 'list',
                   title: 'Functions',
@@ -2469,7 +2498,7 @@ print(dir(math))`,
               id: 'py-packages-namespaces-locals',
               title: 'Packages, Namespaces, locals(), globals() & reload()',
               summary:
-                'Separate sections for Python Packages (mypackage/), Namespaces (Built-in, Global, Local), locals(), globals(), and importlib.reload().',
+                'Python package organization (mypackage/), Built-in/Global/Local namespaces, locals(), globals(), and importlib.reload().',
               difficulty: 'Intermediate',
               estimatedMinutes: 5,
               tags: ['Packages', 'Namespaces', 'locals()', 'globals()', 'reload()'],
@@ -2491,7 +2520,9 @@ print(dir(math))`,
                 {
                   type: 'list',
                   items: [
-                    '**a. Built-in/Third-party Packages**: Examples: `numpy`, `pandas`.',                    '**b. User-defined Packages**: Created by the programmer.',                  ],
+                    '**Built-in / Third-party Packages**: Prebuilt packages such as `numpy` and `pandas`.',
+                    '**User-defined Packages**: Package folders created by the programmer.',
+                  ],
                 },
                 { type: 'heading', text: 'Package Structure' },
                 {
@@ -2639,7 +2670,7 @@ importlib.reload(math)`,
               id: 'py-functional-programming',
               title: 'Functional Programming: map(), filter() & reduce()',
               summary:
-                'Separate sections with Purpose, Syntax, Example, and Output for map(), filter(), and reduce().',
+                'Purpose, syntax, examples, and outputs for Python functional utilities map(), filter(), and reduce().',
               difficulty: 'Intermediate',
               estimatedMinutes: 4,
               tags: ['map()', 'filter()', 'reduce()', 'Functional Programming'],
@@ -2651,8 +2682,12 @@ importlib.reload(math)`,
                 },
                 {
                   type: 'list',
-                  title: 'Important Functions',
-                  items: ['`map()`', '`filter()`', '`reduce()`'],
+                  title: 'Key Functions',
+                  items: [
+                    '`map()` – Transforms every item in an iterable using a function.',
+                    '`filter()` – Selects items from an iterable that satisfy a condition.',
+                    '`reduce()` – Combines elements of an iterable into a single cumulative value.',
+                  ],
                 },
                 { type: 'heading', text: 'map()' },
                 {
@@ -2733,9 +2768,9 @@ print(result)
           concepts: [
             {
               id: 'py-lists',
-              title: 'Lists in Python (Properties, 6 Operations, Functions & Methods)',
+              title: 'Lists in Python (Operations, Functions & Methods)',
               summary:
-                'Separate examples for Concatenation, Repetition, Membership, Indexing, Slicing, Updating, 8 Built-in Functions, and 11 List Methods.',
+                'List properties, operations (concatenation, repetition, membership, indexing, slicing, updating), 8 built-in functions, and 11 list methods.',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['List', 'List Operations', 'List Methods'],
@@ -2745,7 +2780,13 @@ print(result)
                 {
                   type: 'list',
                   title: 'Properties',
-                  items: ['Ordered', 'Mutable (can modify elements)', 'Allows duplicate values', 'Can store different data types', 'Indexed (starts from 0)'],
+                  items: [
+                    'Ordered',
+                    'Mutable (can modify elements)',
+                    'Allows duplicate values',
+                    'Can store different data types',
+                    'Indexed (starts from `0`)',
+                  ],
                 },
                 { type: 'heading', text: 'List Operations in Python' },
                 { type: 'heading', text: 'Concatenation (+)' },
@@ -2889,7 +2930,7 @@ print(a)             # []`,
               id: 'py-tuples',
               title: 'Tuples in Python (Operations, Functions & Methods)',
               summary:
-                'Separate Tuple properties, Syntax, 5 Tuple Operations, 8 Built-in Functions, and 2 Tuple Methods.',
+                'Tuple properties, syntax, 5 tuple operations, 8 built-in functions, and tuple methods count() and index().',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['Tuple', 'Immutable', 'count()', 'index()'],
@@ -2899,7 +2940,14 @@ print(a)             # []`,
                 {
                   type: 'list',
                   title: 'Properties',
-                  items: ['Ordered', 'Immutable (cannot modify elements)', 'Allows duplicate values', 'Supports different data types', 'Indexed (starts from 0)', 'Generally faster than lists for iteration and access'],
+                  items: [
+                    'Ordered',
+                    'Immutable (cannot modify elements)',
+                    'Allows duplicate values',
+                    'Supports different data types',
+                    'Indexed (starts from `0`)',
+                    'Generally faster than lists for iteration and access',
+                  ],
                 },
                 {
                   type: 'code',
@@ -2913,7 +2961,8 @@ print(nums)  # Output: (10, 20, 30, 40)`,
                   type: 'code',
                   language: 'python',
                   code: `# 1. Concatenation (+)
-a = (1, 2); b = (3, 4)
+a = (1, 2)
+b = (3, 4)
 print(a + b)           # (1, 2, 3, 4)
 
 # 2. Repetition (*)
@@ -2986,9 +3035,9 @@ print(t.index(20))
             },
             {
               id: 'py-sets',
-              title: 'Sets in Python (Functions & 13 Built-in Methods)',
+              title: 'Sets in Python (Functions & Methods)',
               summary:
-                'Separate Set properties, Empty Set, 8 Built-in Functions, and all 13 Set Built-in Methods with programs & outputs.',
+                'Set properties, creating an empty set, 8 built-in functions, and all 13 set built-in methods with examples.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['Set', 'Unique', 'union', 'intersection', 'difference'],
@@ -2998,7 +3047,13 @@ print(t.index(20))
                 {
                   type: 'list',
                   title: 'Properties',
-                  items: ['Unordered', 'Does not allow duplicate values', 'Mutable (elements can be added or removed)', 'Does not support indexing or slicing', 'Allows different data types (if elements are hashable)'],
+                  items: [
+                    'Unordered',
+                    'Does not allow duplicate values',
+                    'Mutable (elements can be added or removed)',
+                    'Does not support indexing or slicing',
+                    'Allows different data types (if elements are hashable)',
+                  ],
                 },
                 {
                   type: 'code',
@@ -3081,17 +3136,23 @@ print(s)            # set()
               id: 'py-dictionaries-and-comparison',
               title: 'Dictionaries in Python & Comparison Table',
               summary:
-                'Separate Dictionary points, Syntax, 5 Operations, Built-in Functions table, 10 Built-in Methods table, and List vs Tuple vs Set vs Dictionary.',
+                'Dictionary key-value pairs, syntax, 5 operations, built-in functions, 10 methods, and List vs Tuple vs Set vs Dictionary comparison.',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['Dictionary', 'keys()', 'values()', 'items()', 'Comparison'],
               blocks: [
-                { type: 'heading', text: 'DICTIONARIES IN PYTHON' },
+                { type: 'heading', text: 'Dictionaries in Python' },
                 { type: 'paragraph', text: 'A **dictionary** is a mutable collection of key-value pairs enclosed in `{}`.' },
                 {
                   type: 'list',
                   title: 'Important Points',
-                  items: ['Stores data as `key : value` pairs.', 'Mutable (can modify values).', 'Keys must be unique.', 'Allows different data types.', 'Access values using keys.'],
+                  items: [
+                    'Stores data as `key : value` pairs.',
+                    'Mutable (can modify values).',
+                    'Keys must be unique.',
+                    'Allows different data types.',
+                    'Access values using keys.',
+                  ],
                 },
                 {
                   type: 'code',
@@ -3132,7 +3193,7 @@ print("name" in student)   # True`,
                 },
                 {
                   type: 'table',
-                  title: 'DICTIONARY BUILT-IN FUNCTIONS',
+                  title: 'Dictionary Built-in Functions',
                   headers: ['Function', 'Purpose'],
                   rows: [
                     ['`len()`', 'Returns the number of key-value pairs'],
@@ -3160,7 +3221,7 @@ print(sum({1: 10, 2: 20}))       # 3`,
                 },
                 {
                   type: 'table',
-                  title: 'DICTIONARY BUILT-IN METHODS',
+                  title: 'Dictionary Built-in Methods',
                   headers: ['Method', 'Purpose'],
                   rows: [
                     ['`keys()`', 'Returns all keys'],
@@ -3179,23 +3240,32 @@ print(sum({1: 10, 2: 20}))       # 3`,
                   type: 'code',
                   language: 'python',
                   code: `d = {"name": "Sai", "age": 20}
-print(d.keys())    # dict_keys(['name', 'age'])
-print(d.values())  # dict_values(['Sai', 20])
-print(d.items())   # dict_items([('name', 'Sai'), ('age', 20)])
+print(d.keys())      # dict_keys(['name', 'age'])
+print(d.values())    # dict_values(['Sai', 20])
+print(d.items())     # dict_items([('name', 'Sai'), ('age', 20)])
 print(d.get("name")) # Sai
 
-d.update({"age": 21}); print(d)  # {'name': 'Sai', 'age': 21}
-d.pop("age");          print(d)  # {'name': 'Sai'}
-d.popitem();           print(d)  # {}
+d.update({"age": 21})
+print(d)             # {'name': 'Sai', 'age': 21}
+
+d.pop("age")
+print(d)             # {'name': 'Sai'}
+
+d.popitem()
+print(d)             # {}
 
 d = {"name": "Sai", "age": 20}
-print(d.copy())                  # {'name': 'Sai', 'age': 20}
-d.setdefault("city", "Hyd"); print(d) # {'name': 'Sai', 'age': 20, 'city': 'Hyd'}
-d.clear(); print(d)              # {}`,
+print(d.copy())      # {'name': 'Sai', 'age': 20}
+
+d.setdefault("city", "Hyd")
+print(d)             # {'name': 'Sai', 'age': 20, 'city': 'Hyd'}
+
+d.clear()
+print(d)             # {}`,
                 },
                 {
                   type: 'table',
-                  title: 'DIFFERENCE BETWEEN LIST, TUPLE, SET AND DICTIONARY',
+                  title: 'Difference Between List, Tuple, Set and Dictionary',
                   headers: ['Feature', 'List', 'Tuple', 'Set', 'Dictionary'],
                   rows: [
                     ['**Syntax**', '`[]`', '`()`', '`{}`', '`{key:value}`'],
@@ -3220,12 +3290,12 @@ d.clear(); print(d)              # {}`,
               id: 'py-file-handling',
               title: 'Files Concept, Modes, Read/Write Methods & File Positions',
               summary:
-                'Separate sections for File Modes, Opening/Closing/with, Writing/Reading, all 9 File Methods, and tell() & seek() examples.',
+                'File modes, opening and closing files with open() and with, reading and writing, 9 file methods, and tell() / seek() pointer control.',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['Files', 'open()', 'with', 'read()', 'write()', 'tell()', 'seek()'],
               blocks: [
-                { type: 'heading', text: 'FILES CONCEPT IN PYTHON' },
+                { type: 'heading', text: 'Files Concept in Python' },
                 {
                   type: 'paragraph',
                   text: 'A **file** is used to store data permanently on storage devices so that data is available even after the program ends.',
@@ -3266,7 +3336,7 @@ d.clear(); print(d)              # {}`,
                     ['`"a+"`', 'Append + Read'],
                   ],
                 },
-                { type: 'heading', text: 'OPENING AND CLOSING FILES IN PYTHON' },
+                { type: 'heading', text: 'Opening and Closing Files in Python' },
                 { type: 'heading', text: 'Opening a File' },
                 {
                   type: 'paragraph',
@@ -3315,7 +3385,7 @@ f.close()`,
                   code: `with open("sample.txt", "r") as f:
     print(f.read())`,
                 },
-                { type: 'heading', text: 'READING AND WRITING FILES IN PYTHON' },
+                { type: 'heading', text: 'Reading and Writing Files in Python' },
                 { type: 'heading', text: 'Writing to a File' },
                 {
                   type: 'paragraph',
@@ -3352,7 +3422,7 @@ f.close()
                 },
                 {
                   type: 'table',
-                  title: 'FILE READ AND WRITE METHODS IN PYTHON',
+                  title: 'File Read and Write Methods in Python',
                   headers: ['Method', 'Purpose', 'Example'],
                   rows: [
                     ['`read()`', 'Reads the complete file', '`f.read()`'],
@@ -3403,15 +3473,18 @@ f = open("file2.txt", "w")
 f.writelines(["Apple\\n", "Banana\\n", "Cherry\\n"])
 f.close()`,
                 },
-                { type: 'heading', text: 'FILE POSITIONS IN PYTHON' },
+                { type: 'heading', text: 'File Positions in Python' },
                 {
                   type: 'paragraph',
                   text: 'File position means the current location of the file pointer (cursor) in a file.',
                 },
                 {
                   type: 'list',
-                  title: 'Important Methods',
-                  items: ['`tell()`', '`seek()`'],
+                  title: 'Position Methods',
+                  items: [
+                    '`tell()` – Returns the current byte/character position of the file pointer.',
+                    '`seek()` – Moves the file pointer to a specified position.',
+                  ],
                 },
                 { type: 'heading', text: 'tell()' },
                 {
@@ -3458,28 +3531,26 @@ f.close()
               id: 'py-os-and-exceptions',
               title: 'Renaming/Deleting Files, Directory Methods & Exception Handling',
               summary:
-                'Separate os.rename(), os.remove(), 8 OS Directory Methods, and Exception Handling structures (try, except, else, finally).',
+                'Renaming and deleting files with os.rename() and os.remove(), 8 OS directory methods, and Python exception handling with try, except, else, and finally.',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['os.rename', 'os.remove', 'Directory Methods', 'try', 'except', 'else', 'finally'],
               blocks: [
-                { type: 'heading', text: 'RENAMING AND DELETING FILES IN PYTHON (`import os`)' },
+                { type: 'heading', text: 'Renaming and Deleting Files in Python (import os)' },
                 {
                   type: 'code',
                   language: 'python',
-                  code: `# 1. Renaming Files (Before: sample.txt)
-import os
-os.rename("sample.txt", "data.txt")
-# After execution: data.txt
+                  code: `import os
 
-# 2. Deleting Files (File: sample.txt)
-import os
-os.remove("sample.txt")
-# Output: sample.txt is deleted permanently.`,
+# Renaming a file (Before: sample.txt -> After: data.txt)
+os.rename("sample.txt", "data.txt")
+
+# Deleting a file permanently
+os.remove("data.txt")`,
                 },
                 {
                   type: 'table',
-                  title: 'DIRECTORY METHODS IN PYTHON (OS MODULE)',
+                  title: 'Directory Methods in Python (os Module)',
                   headers: ['Method', 'Purpose', 'Example'],
                   rows: [
                     ['`getcwd()`', 'Returns current working directory', '`os.getcwd()`'],
@@ -3492,35 +3563,54 @@ os.remove("sample.txt")
                     ['`rename()`', 'Renames a directory', '`os.rename("old", "new")`'],
                   ],
                 },
-                { type: 'heading', text: 'EXCEPTION HANDLING IN PYTHON' },
+                { type: 'heading', text: 'Exception Handling in Python' },
+                {
+                  type: 'table',
+                  title: 'Exception Handling Keywords',
+                  headers: ['Keyword', 'Purpose'],
+                  rows: [
+                    ['`try`', 'Contains code that may cause an error'],
+                    ['`except`', 'Handles the exception'],
+                    ['`else`', 'Runs if no exception occurs'],
+                    ['`finally`', 'Always runs (cleanup code)'],
+                  ],
+                },
+                { type: 'heading', text: 'Basic Structure & Simple Example' },
                 {
                   type: 'code',
                   language: 'python',
-                  code: `# 1. Basic Structure
+                  code: `# Syntax
 try:
-    pass # Code that may raise an exception
+    pass  # Code that may raise an exception
 except SomeException:
-    pass # Code that runs if exception occurs
+    pass  # Code that runs if an exception occurs
 
-# 2. Simple Example
+# Simple Example
 try:
     x = 10 / 0
 except ZeroDivisionError:
     print("You cannot divide by zero!")
-# Output: You cannot divide by zero!
-
-# 3. Handling Multiple Exceptions
-try:
+# Output:
+# You cannot divide by zero!`,
+                },
+                { type: 'heading', text: 'Handling Multiple Exceptions' },
+                {
+                  type: 'code',
+                  language: 'python',
+                  code: `try:
     num = int(input("Enter a number: "))
     result = 10 / num
 except ValueError:
     print("Invalid input! Please enter a number.")
 except ZeroDivisionError:
     print("Cannot divide by zero.")
-# Example input abc -> Invalid input! Please enter a number.
-
-# 4. Using else and finally
-try:
+# Example input "abc" -> Invalid input! Please enter a number.`,
+                },
+                { type: 'heading', text: 'Using else and finally' },
+                {
+                  type: 'code',
+                  language: 'python',
+                  code: `try:
     num = int(input("Enter a number: "))
     result = 10 / num
 except ZeroDivisionError:
@@ -3529,18 +3619,9 @@ else:
     print("Result:", result)
 finally:
     print("Execution completed.")
-# Example input 2 -> Result: 5.0 / Execution completed.`,
-                },
-                {
-                  type: 'table',
-                  title: 'Explanation',
-                  headers: ['Keyword', 'Purpose'],
-                  rows: [
-                    ['`try`', 'Contains code that may cause an error'],
-                    ['`except`', 'Handles the exception'],
-                    ['`else`', 'Runs if no exception occurs'],
-                    ['`finally`', 'Always runs (cleanup code)'],
-                  ],
+# Example input 2 ->
+# Result: 5.0
+# Execution completed.`,
                 },
               ],
             },
@@ -3557,14 +3638,14 @@ finally:
               id: 'py-ternary-comprehensions-packing',
               title: 'Conditional Expressions, Comprehensions & Sequence Packing/Unpacking',
               summary:
-                'Separate sections for Basic & Nested Ternary, List/Set/Dict Comprehensions, and Sequence Packing & Unpacking.',
+                'Basic and nested ternary conditional expressions, list/set/dictionary comprehensions, and sequence packing and unpacking.',
               difficulty: 'Beginner',
               estimatedMinutes: 5,
               tags: ['Ternary', 'Comprehensions', 'Packing', 'Unpacking'],
               blocks: [
-                { type: 'heading', text: 'CONDITIONAL EXPRESSIONS IN PYTHON' },
+                { type: 'heading', text: 'Conditional Expressions in Python' },
                 { type: 'paragraph', text: 'In Python, conditional expressions (also called the **ternary operator**) allow you to write an if-else condition in a single line.' },
-                { type: 'heading', text: 'Syntax & 2. Basic Example' },
+                { type: 'heading', text: 'Basic Syntax & Example' },
                 {
                   type: 'code',
                   language: 'python',
@@ -3604,7 +3685,7 @@ elif marks >= 75:
 else:
     grade = "C"`,
                 },
-                { type: 'heading', text: 'COMPREHENSIONS IN PYTHON' },
+                { type: 'heading', text: 'Comprehensions in Python' },
                 { type: 'paragraph', text: 'Comprehensions in Python are a short way to create collections like lists, sets, dictionaries, and generator expressions.' },
                 { type: 'heading', text: 'a. List Comprehension' },
                 { type: 'paragraph', text: 'Used to create a list in a single line.' },
@@ -3639,7 +3720,7 @@ print(unique)  # Output: {1, 2, 3, 4}`,
 square = {x: x*x for x in range(1, 6)}
 print(square)  # Output: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}`,
                 },
-                { type: 'heading', text: 'PACKING AND UNPACKING OF SEQUENCES IN PYTHON' },
+                { type: 'heading', text: 'Packing and Unpacking of Sequences in Python' },
                 { type: 'paragraph', text: 'A sequence can be a list, tuple, string, etc.' },
                 { type: 'heading', text: 'Packing' },
                 { type: 'paragraph', text: 'Packing means putting multiple values into a single variable.' },
@@ -3677,19 +3758,19 @@ print(c)
           id: 'py-oop',
           title: '10. Object-Oriented Programming (OOP)',
           description:
-            'Separate structured sections for OOP Basics (1–6), Encapsulation & Access Specifiers, Getters/Setters, Inheritance (1–5), Polymorphism, Abstraction, and Shallow vs Deep Copy.',
+            'OOP fundamentals (class, object, __init__, self, instance/class variables), encapsulation, getters/setters, all 5 inheritance types, polymorphism, abstraction, and shallow vs deep copy.',
           tags: ['OOP', 'Class', 'Object', 'Encapsulation', 'Inheritance', 'Polymorphism', 'Abstraction'],
           concepts: [
             {
               id: 'py-oop-core-concepts',
-              title: 'OOP Introduction & Important Concepts (1. Class to 6. Class Variables)',
+              title: 'OOP Introduction & Core Concepts',
               summary:
-                'Separate headings, explanations, and code examples for OOP intro, Class, Object, Constructor (__init__), self, Instance Variables, and Class Variables.',
+                'OOP basics with syntax and examples for Class, Object, Constructor (__init__), self, Instance Variables, and Class Variables.',
               difficulty: 'Beginner',
               estimatedMinutes: 6,
               tags: ['Class', 'Object', 'Constructor', 'self', 'Instance Variables', 'Class Variables'],
               blocks: [
-                { type: 'heading', text: 'OBJECT-ORIENTED PROGRAMMING (OOP)' },
+                { type: 'heading', text: 'Object-Oriented Programming (OOP)' },
                 {
                   type: 'list',
                   items: [
@@ -3806,12 +3887,12 @@ print(s2.college)
               id: 'py-encapsulation-access-getters',
               title: 'Encapsulation, Access Specifiers & Getters/Setters',
               summary:
-                'Separate sections for Encapsulation, Public/Protected(_)/Private(__) members, name mangling note, and Getters & Setters.',
+                'Encapsulation principles, Public, Protected (_), and Private (__) access specifiers, name mangling, and Getters & Setters.',
               difficulty: 'Intermediate',
               estimatedMinutes: 6,
               tags: ['Encapsulation', 'Public', 'Protected', 'Private', 'Getters', 'Setters'],
               blocks: [
-                { type: 'heading', text: 'ENCAPSULATION IN PYTHON' },
+                { type: 'heading', text: 'Encapsulation in Python' },
                 { type: 'paragraph', text: 'Encapsulation means wrapping data (variables) and methods (functions) together into a single unit (class) and controlling access to data.' },
                 {
                   type: 'list',
@@ -3866,7 +3947,13 @@ obj = Child()
 obj.show()  # Output: 20`,
                 },
                 { type: 'heading', text: 'c. Private Members (__variable)' },
-                { type: 'paragraph', text: 'A double underscore (`__`) makes variables harder to access directly from outside the class. **Note**: Python uses naming conventions rather than strict access restrictions. Protected members can still be accessed from outside, and private members use name mangling.' },
+                { type: 'paragraph', text: 'A double underscore (`__`) makes attributes harder to access directly from outside the class.' },
+                {
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Name Mangling Note',
+                  text: 'Python uses naming conventions rather than strict access restrictions. Protected members (`_var`) can still be accessed from outside, and private members (`__var`) use name mangling (`_ClassName__var`).',
+                },
                 {
                   type: 'code',
                   language: 'python',
@@ -3877,7 +3964,7 @@ obj.show()  # Output: 20`,
 obj = Bank()
 print(obj.__balance)  # Output: AttributeError`,
                 },
-                { type: 'heading', text: 'GETTERS AND SETTERS IN PYTHON' },
+                { type: 'heading', text: 'Getters and Setters in Python' },
                 {
                   type: 'list',
                   items: [
@@ -3908,15 +3995,24 @@ print(s.getMarks())  # Output: 85`,
             },
             {
               id: 'py-inheritance',
-              title: 'Inheritance & Types of Inheritance (1 to 5)',
+              title: 'Inheritance & Types of Inheritance',
               summary:
-                'Base Inheritance overview plus separate Syntax, Example, and Output for Single, Multiple, Multilevel, Hierarchical, and Hybrid inheritance.',
+                'Inheritance overview and examples for Single, Multiple, Multilevel, Hierarchical, and Hybrid inheritance.',
               difficulty: 'Intermediate',
               estimatedMinutes: 7,
               tags: ['Inheritance', 'Single', 'Multiple', 'Multilevel', 'Hierarchical', 'Hybrid'],
               blocks: [
-                { type: 'heading', text: 'INHERITANCE IN PYTHON' },
-                { type: 'paragraph', text: 'Inheritance is an OOP concept where one class (child/subclass) acquires properties and methods of another class (parent/superclass). **Benefits**: Code reusability, Reduces duplicate code, Easy maintenance.' },
+                { type: 'heading', text: 'Inheritance in Python' },
+                { type: 'paragraph', text: 'Inheritance is an OOP concept where one class (child/subclass) acquires properties and methods of another class (parent/superclass).' },
+                {
+                  type: 'list',
+                  title: 'Benefits of Inheritance',
+                  items: [
+                    'Code reusability',
+                    'Reduces duplicate code',
+                    'Easier maintenance',
+                  ],
+                },
                 {
                   type: 'code',
                   language: 'python',
@@ -4063,12 +4159,12 @@ obj.show()
               id: 'py-polymorphism-abstraction-copy',
               title: 'Polymorphism, Abstraction & Shallow vs Deep Copy',
               summary:
-                'Separate sections for Method Overriding, Method Overloading, Abstraction (ABC), Shallow Copy, Deep Copy, and Comparison Table.',
+                'Method overriding and indirect overloading, Abstraction with ABC, Shallow vs Deep Copy, and comparison table.',
               difficulty: 'Intermediate',
               estimatedMinutes: 6,
               tags: ['Polymorphism', 'Overriding', 'Overloading', 'Abstraction', 'Shallow Copy', 'Deep Copy'],
               blocks: [
-                { type: 'heading', text: 'POLYMORPHISM IN PYTHON' },
+                { type: 'heading', text: 'Polymorphism in Python' },
                 { type: 'paragraph', text: '**Polymorphism** means "many forms." The same method, operator, or function name can behave differently depending on the object or data (`Human – speak() – talks`, `Dog – speak() – barks`).' },
                 { type: 'heading', text: 'a. Method Overriding' },
                 { type: 'paragraph', text: 'When a child class provides its own implementation of a method already defined in the parent class.' },
@@ -4099,7 +4195,7 @@ obj = Calculator()
 obj.add(10)      # Output: 10
 obj.add(10, 20)  # Output: 30`,
                 },
-                { type: 'heading', text: 'ABSTRACTION IN PYTHON' },
+                { type: 'heading', text: 'Abstraction in Python' },
                 { type: 'paragraph', text: 'Abstraction means **hiding implementation details and showing only essential features** to the user.' },
                 {
                   type: 'list',
@@ -4147,14 +4243,10 @@ r = Rectangle()
 c.area()  # Output: Area of Circle
 r.area()  # Output: Area of Rectangle`,
                 },
-                { type: 'heading', text: 'SHALLOW COPY AND DEEP COPY IN PYTHON' },
+                { type: 'heading', text: 'Shallow Copy and Deep Copy in Python' },
                 {
                   type: 'paragraph',
                   text: 'Copying an object creates another object with the same values. Python provides two types of copying:',
-                },
-                {
-                  type: 'list',
-                  items: ['Shallow Copy', 'Deep Copy'],
                 },
                 { type: 'heading', text: 'a. Shallow Copy' },
                 { type: 'paragraph', text: 'A **shallow copy** creates a new object, but nested objects still share the same memory reference. If nested data changes, both objects may be affected.' },
@@ -4210,12 +4302,12 @@ print(list2)  # Output: [1, 2, [100, 4]]`,
               id: 'py-zip-enumerate-iter-gen',
               title: 'zip(), enumerate(), Iterators & Generators',
               summary:
-                'Separate Syntax, Example, Output, and Important Points for each of zip(), enumerate(), Iterators (iter/next), and Generators (yield).',
+                'Syntax, examples, outputs, and key points for zip(), enumerate(), Iterators (iter/next), and Generators (yield).',
               difficulty: 'Intermediate',
               estimatedMinutes: 6,
               tags: ['zip()', 'enumerate()', 'Iterators', 'Generators'],
               blocks: [
-                { type: 'heading', text: 'ZIP FUNCTION' },
+                { type: 'heading', text: 'The zip() Function' },
                 { type: 'paragraph', text: 'The `zip()` function combines elements from two or more iterables based on their positions.' },
                 {
                   type: 'code',
@@ -4239,7 +4331,7 @@ print(result)
                     'Can combine multiple iterables.',
                   ],
                 },
-                { type: 'heading', text: 'ENUMERATE FUNCTION' },
+                { type: 'heading', text: 'The enumerate() Function' },
                 { type: 'paragraph', text: 'The `enumerate()` function returns both the index and value of each element in an iterable. Default index starts from `0` and can be changed using `start`.' },
                 {
                   type: 'code',
@@ -4254,8 +4346,8 @@ for index, value in enumerate(fruits):
 # 1 Banana
 # 2 Mango`,
                 },
-                { type: 'heading', text: 'ITERATORS' },
-                { type: 'paragraph', text: 'An iterator accesses elements one at a time using `iter()` and `next()`. Remembers its current position; raises `StopIteration` when exhausted.' },
+                { type: 'heading', text: 'Iterators' },
+                { type: 'paragraph', text: 'An iterator accesses elements one at a time using `iter()` and `next()`. It remembers its current position and raises `StopIteration` when all elements are exhausted.' },
                 {
                   type: 'code',
                   language: 'python',
@@ -4266,7 +4358,7 @@ print(next(itr))  # 10
 print(next(itr))  # 20
 print(next(itr))  # 30`,
                 },
-                { type: 'heading', text: 'GENERATORS' },
+                { type: 'heading', text: 'Generators' },
                 { type: 'paragraph', text: 'A generator is a special type of iterator that produces values one at a time using `yield` without storing all values in memory at once.' },
                 {
                   type: 'code',
@@ -4288,12 +4380,12 @@ print(next(gen))  # 30`,
               id: 'py-decorators-args-context',
               title: 'Decorators, *args & **kwargs & Context Managers',
               summary:
-                'Separate sections for Decorators (@), *args, **kwargs (+ Difference Table), and Context Managers (with).',
+                'Decorators (@), *args and **kwargs with comparison table, and Context Managers using with.',
               difficulty: 'Intermediate',
               estimatedMinutes: 5,
               tags: ['Decorators', '*args', '**kwargs', 'Context Managers'],
               blocks: [
-                { type: 'heading', text: 'DECORATORS' },
+                { type: 'heading', text: 'Decorators' },
                 { type: 'paragraph', text: 'A **decorator** adds extra functionality to an existing function without modifying its original code using `@`. Commonly used for logging, authentication, and timing.' },
                 {
                   type: 'code',
@@ -4316,7 +4408,7 @@ greet()
 # Hello
 # After function`,
                 },
-                { type: 'heading', text: '*ARGS AND **KWARGS' },
+                { type: 'heading', text: '*args and **kwargs' },
                 {
                   type: 'code',
                   language: 'python',
@@ -4341,7 +4433,7 @@ details(name="Ram", age=22)  # Output: {'name': 'Ram', 'age': 22}`,
                     ['Stores arguments as a tuple.', 'Stores arguments as a dictionary.'],
                   ],
                 },
-                { type: 'heading', text: 'CONTEXT MANAGERS' },
+                { type: 'heading', text: 'Context Managers' },
                 { type: 'paragraph', text: 'A **context manager** manages resources such as files using the `with` statement, automatically closing the file after the block and reducing manual cleanup.' },
                 {
                   type: 'code',

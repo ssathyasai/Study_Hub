@@ -3624,17 +3624,18 @@ Now, 5 resources are available for other processes.`,
                   text: 'MySQL, Oracle, PostgreSQL.',
                 },
                 {
-                  type: 'list',
-                  title: 'Database Concepts',
-                  items: [
-                    '**Table / Relation**: Stores data in rows and columns.',
-                    '**Row / Tuple**: A complete record in a table.',
-                    '**Column / Attribute**: A property of the data, such as `ID`, `Name`, `Department`.',
-                    '**Domain**: Set of valid values for an attribute. Example: `Age → 0 to 120`.',
-                    '**Degree**: Number of columns in a table. Example: `3` columns → `Degree = 3`.',
-                    '**Cardinality**: Number of rows in a table. Example: `100` rows → `Cardinality = 100`.',
-                    '**Schema**: Structure or design of a database. Example: `Student (ID, Name, Age, Course)`.',
-                    '**Instance**: Actual data stored in the database at a particular time.',
+                  type: 'table',
+                  title: 'Core Database Concepts',
+                  headers: ['Concept', 'Meaning', 'Example'],
+                  rows: [
+                    ['**Table / Relation**', 'Stores data in rows and columns.', '`STUDENT` table'],
+                    ['**Row / Tuple**', 'A complete single record in a table.', '`(101, Ravi, CSE)`'],
+                    ['**Column / Attribute**', 'A property or field of the data.', '`ID`, `Name`, `Department`'],
+                    ['**Domain**', 'Set of valid values allowed for an attribute.', '`Age` → `0` to `120`'],
+                    ['**Degree**', 'Number of columns (attributes) in a table.', '`3` columns → `Degree = 3`'],
+                    ['**Cardinality**', 'Number of rows (tuples) in a table.', '`100` rows → `Cardinality = 100`'],
+                    ['**Schema**', 'Overall structure or design of a database/table.', '`Student(ID, Name, Age, Course)`'],
+                    ['**Instance**', 'Actual snapshot of data stored at a particular time.', 'Current rows in `Student`'],
                   ],
                 },
               ],
@@ -3887,7 +3888,14 @@ Now, 5 resources are available for other processes.`,
                 { type: 'heading', text: 'Document Model' },
                 {
                   type: 'paragraph',
-                  text: 'Data is stored as documents, commonly in **JSON-like format**. **Example Database**: MongoDB. **Best for**: Web applications and flexible or semi-structured data.',
+                  text: 'Data is stored as documents, commonly in **JSON-like format**.',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Example Database**: `MongoDB`',
+                    '**Best For**: Web applications and flexible or semi-structured data.',
+                  ],
                 },
                 {
                   type: 'code',
@@ -3902,12 +3910,27 @@ Now, 5 resources are available for other processes.`,
                 { type: 'heading', text: 'Column-Family Model' },
                 {
                   type: 'paragraph',
-                  text: 'Data is organized into **column families** rather than traditional relational tables (`Student: ID, Name, Age, Department`). It is designed for large-scale distributed data storage and processing. **Example Database**: Apache Cassandra. **Best for**: Big Data and distributed applications.',
+                  text: 'Data is organized into **column families** (`Student: ID, Name, Age, Department`) rather than traditional relational tables, designed for large-scale distributed storage and processing.',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Example Database**: `Apache Cassandra`',
+                    '**Best For**: Big Data and distributed applications.',
+                  ],
                 },
                 { type: 'heading', text: 'Graph Model' },
                 {
                   type: 'paragraph',
-                  text: 'Data is represented using **Nodes** (Entities / Objects), **Edges** (Relationships), and **Properties** (Additional information about nodes or edges). In the graph example: `Ravi`, `Sita`, `DBMS` are Nodes; `FRIEND_OF`, `STUDIES` are Relationships / Edges. **Example Database**: Neo4j. **Best for**: Social networks and recommendation systems.',
+                  text: 'Data is represented using **Nodes** (Entities / Objects), **Edges** (Relationships), and **Properties** (details on nodes or edges).',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Example Graph**: `Ravi`, `Sita`, and `DBMS` are Nodes; `FRIEND_OF` and `STUDIES` are Edges.',
+                    '**Example Database**: `Neo4j`',
+                    '**Best For**: Social networks and recommendation systems.',
+                  ],
                 },
               ],
             },
@@ -3917,26 +3940,37 @@ Now, 5 resources are available for other processes.`,
               summary:
                 'Relation, Tuple, Attribute, Domain, Degree, Cardinality, and Relation Schema with annotated table anatomy.',
               blocks: [
-                { type: 'heading', text: 'RELATIONAL MODEL' },
+                { type: 'heading', text: 'Relational Model' },
                 {
                   type: 'paragraph',
-                  text: 'The **Relational Model** is one of the most important DBMS concepts. It represents data in the form of **tables (relations)** consisting of rows and columns.',
+                  text: 'The **Relational Model** represents data in the form of **tables (relations)** consisting of rows and columns.',
                 },
                 {
-                  type: 'list',
-                  items: [
-                    '**Relation**: A relation is a table containing related data (`Relation = Table`).',
-                    '**Tuple**: A tuple represents a single row or record in a relation (`Tuple = Row / Record`).',
-                    '**Attribute**: An attribute represents a column or property of an entity (`Attribute = Column`).',
-                    '**Domain**: Set of valid values that an attribute can take. Example: `CGPA → 0 to 10`, `Domain = [0, 10]`.',
-                    '**Degree**: Number of attributes (columns) in a relation. Example: `STUDENT (ID, Name, Branch, CGPA)` has 4 columns → `Degree = 4`.',
-                    '**Cardinality**: Number of tuples (rows) in a relation. Example: If a `STUDENT` table contains 3 records → `Cardinality = 3`.',
+                  type: 'table',
+                  title: 'Relational Model Terminology',
+                  headers: ['Term', 'Meaning', 'Example'],
+                  rows: [
+                    ['**Relation**', 'A table containing related data (`Relation = Table`).', '`STUDENT` table'],
+                    ['**Tuple**', 'A single row or record (`Tuple = Row / Record`).', '`(101, Sathya, CSE, 8.5)`'],
+                    ['**Attribute**', 'A column or property (`Attribute = Column`).', '`ID`, `Name`, `Branch`, `CGPA`'],
+                    ['**Domain**', 'Set of valid values an attribute can take.', '`CGPA` → `[0, 10]`'],
+                    ['**Degree**', 'Number of attributes (columns) in a relation.', '`4` columns → `Degree = 4`'],
+                    ['**Cardinality**', 'Number of tuples (rows) in a relation.', '`3` records → `Cardinality = 3`'],
                   ],
                 },
                 { type: 'heading', text: 'Relation Schema' },
                 {
                   type: 'paragraph',
-                  text: 'A **relation schema** describes the structure of a relation, including its name and attributes (`STUDENT (ID, Name, Branch, CGPA)`). It specifies: Relation Name → `STUDENT`, Attributes → `ID, Name, Branch, CGPA`. It describes the structure, not the actual records.',
+                  text: 'A **relation schema** describes the structure (blueprint) of a relation rather than its actual records.',
+                },
+                {
+                  type: 'list',
+                  title: 'Syntax & Breakdown',
+                  items: [
+                    '**Schema Syntax**: `STUDENT (ID, Name, Branch, CGPA)`',
+                    '**Relation Name**: `STUDENT`',
+                    '**Attributes**: `ID`, `Name`, `Branch`, `CGPA`',
+                  ],
                 },
                 {
                   type: 'image',
@@ -3952,7 +3986,7 @@ Now, 5 resources are available for other processes.`,
               summary:
                 'Super Key, Candidate Key, Primary Key, Alternate Key, Foreign Key, Composite Key, plus NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, and DEFAULT constraints.',
               blocks: [
-                { type: 'heading', text: 'KEYS IN DBMS' },
+                { type: 'heading', text: 'Keys in DBMS' },
                 {
                   type: 'paragraph',
                   text: 'A **key** is an attribute or a set of attributes used to uniquely identify tuples (rows) in a relation (table).',
@@ -4074,10 +4108,10 @@ Now, 5 resources are available for other processes.`,
                   type: 'paragraph',
                   text: '`Student_ID` alone → Not unique. `Course_ID` alone → Not unique. `Student_ID + Course_ID` → Unique. Therefore, **`(Student_ID, Course_ID)` is a Composite Key**.',
                 },
-                { type: 'heading', text: 'CONSTRAINTS IN DBMS' },
+                { type: 'heading', text: 'Constraints in DBMS' },
                 {
                   type: 'paragraph',
-                  text: '**Constraints** are rules imposed on table columns to maintain **data integrity, accuracy, and consistency**.',
+                  text: '**Constraints** are rules applied to table columns to ensure accuracy, validity, and consistency of data in a database.',
                 },
                 {
                   type: 'image',
@@ -4086,14 +4120,16 @@ Now, 5 resources are available for other processes.`,
                   title: 'Types of Constraints',
                 },
                 {
-                  type: 'list',
-                  items: [
-                    '**a. NOT NULL**: Ensures that a column cannot contain `NULL` values. Example: `Name – NOT NULL` (Every student must have a name).',
-                    '**b. UNIQUE**: Ensures that all values in a column are unique. Example: `Email – UNIQUE` (Two students cannot have the same email address).',
-                    '**c. PRIMARY KEY**: Uniquely identifies each record in a table (`PRIMARY KEY = UNIQUE + NOT NULL`). Each table can have only one Primary Key constraint.',
-                    '**d. FOREIGN KEY**: Maintains a valid relationship between two tables by referencing a key in another table (`Student.Dept_ID → Department.Dept_ID`). Maintains referential integrity.',
-                    '**e. CHECK**: Restricts values according to a specified condition. Example: `Age >= 18` (`Age = 20` → Valid, `Age = 10` → Invalid).',
-                    '**f. DEFAULT**: Automatically provides a predefined value when no value is supplied for a column. Example: `Status – DEFAULT \'Active\'` (if omitted, value becomes `\'Active\'`).',
+                  type: 'table',
+                  title: 'SQL / DBMS Integrity Constraints',
+                  headers: ['Constraint', 'Rule / Syntax', 'Example'],
+                  rows: [
+                    ['**NOT NULL**', 'Column cannot store `NULL` values (`col type NOT NULL`).', '`Name VARCHAR(50) NOT NULL` (every student needs a name)'],
+                    ['**UNIQUE**', 'All values in the column must be distinct (`col type UNIQUE`).', '`Email VARCHAR(100) UNIQUE` (no duplicate emails)'],
+                    ['**PRIMARY KEY**', 'Uniquely identifies each row (`UNIQUE + NOT NULL`; 1 per table).', '`Student_ID INT PRIMARY KEY`'],
+                    ['**FOREIGN KEY**', 'References another table\'s key for referential integrity (`FOREIGN KEY (col) REFERENCES tbl(pk)`).', '`Student.Dept_ID → Department.Dept_ID`'],
+                    ['**CHECK**', 'Restricts values to satisfy a boolean condition (`CHECK (cond)`).', '`CHECK (Age >= 18)` (`20` Valid, `10` Invalid)'],
+                    ['**DEFAULT**', 'Supplies a default value when omitted (`DEFAULT val`).', '`Status VARCHAR(20) DEFAULT \'Active\'`'],
                   ],
                 },
               ],
@@ -4113,17 +4149,17 @@ Now, 5 resources are available for other processes.`,
               summary:
                 'Entities & Entity Sets, Relationship Degrees (Unary/Binary/Ternary), Mapping Constraints, Total vs Partial Participation, and Strong vs Weak Entities.',
               blocks: [
-                { type: 'heading', text: 'ER MODEL (ENTITY-RELATIONSHIP MODEL)' },
+                { type: 'heading', text: 'ER Model (Entity-Relationship Model)' },
                 {
                   type: 'paragraph',
-                  text: '**ER = Entity-Relationship**. The ER Model is used to represent the structure of a database visually before creating the actual database. **Purpose**: To understand entities, their attributes, and relationships between them.',
+                  text: '**ER = Entity-Relationship**. The ER Model represents the structure of a database visually before creating the actual database so you can understand entities, attributes, and relationships.',
                 },
                 {
                   type: 'list',
                   title: 'ER Model Structure',
                   items: [
                     'Three main components: **Entity**, **Attribute**, **Relationship**.',
-                    'Other important concepts include **participation** and **cardinality**.',
+                    'Other important constraints: **Participation** and **Cardinality**.',
                   ],
                 },
                 {
@@ -4132,14 +4168,19 @@ Now, 5 resources are available for other processes.`,
                   alt: 'ER Model overview: Entity (Strong/Weak), Attribute types, Relationship degrees, Cardinality, and Participation',
                   title: 'ER Model Structure',
                 },
-                { type: 'heading', text: 'ENTITY & ENTITY SET' },
+                { type: 'heading', text: 'Entity & Entity Set' },
                 {
-                  type: 'paragraph',
-                  text: 'An **Entity** is a real-world object that can be uniquely identified (Examples: Student, Teacher, Course, Employee). An **Entity Set** is a collection of similar entities.',
+                  type: 'list',
+                  items: [
+                    '**Entity**: A real-world object that can be uniquely identified (e.g., Student, Teacher, Course, Employee).',
+                    '**Entity Type**: Category of entities (`Student`).',
+                    '**Individual Entity**: A single instance (`101 – Sathya`).',
+                    '**Entity Set**: Collection of all similar entities in the table.',
+                  ],
                 },
                 {
                   type: 'table',
-                  title: 'Example: STUDENT ENTITY SET (`Student` → Entity Type, `101 – Sathya` → Individual Entity, all rows → Entity Set)',
+                  title: 'Example: Student Entity Set',
                   headers: ['Student_ID', 'Name'],
                   rows: [
                     ['101', 'Sathya'],
@@ -4148,10 +4189,10 @@ Now, 5 resources are available for other processes.`,
                     ['104', 'Priya'],
                   ],
                 },
-                { type: 'heading', text: 'RELATIONSHIP & RELATIONSHIP DEGREE' },
+                { type: 'heading', text: 'Relationship & Relationship Degree' },
                 {
                   type: 'paragraph',
-                  text: 'A **Relationship** represents an association between two or more entities (e.g., `STUDENT — ENROLLS — COURSE` where Student & Course are Entities, and Enrolls is the Relationship). The **degree** of a relationship tells us how many entity sets participate in a relationship.',
+                  text: 'A **Relationship** represents an association between two or more entities (e.g., `STUDENT — ENROLLS — COURSE`). The **degree** tells us how many entity sets participate in the relationship.',
                 },
                 {
                   type: 'image',
@@ -4160,32 +4201,35 @@ Now, 5 resources are available for other processes.`,
                   title: 'Relationship Degrees',
                 },
                 {
-                  type: 'list',
-                  items: [
-                    '**a. Unary Relationship (Degree = 1)**: Only one entity set participates in the relationship (e.g., `EMPLOYEE — MANAGES — EMPLOYEE`: one employee manages another employee).',
-                    '**b. Binary Relationship (Degree = 2)**: Two entity sets participate (`STUDENT — ENROLLS — COURSE`). Binary relationships are the most common type.',
-                    '**c. Ternary Relationship (Degree = 3)**: Three entity sets participate (`SUPPLIER`, `PRODUCT`, `PROJECT` all participate in the `SUPPLIES` relationship).',
+                  type: 'table',
+                  title: 'Types of Relationship Degrees',
+                  headers: ['Degree Type', 'Meaning', 'Example'],
+                  rows: [
+                    ['**Unary (Degree = 1)**', 'Only one entity set participates.', '`EMPLOYEE — MANAGES — EMPLOYEE` (one employee manages another)'],
+                    ['**Binary (Degree = 2)**', 'Two entity sets participate (most common).', '`STUDENT — ENROLLS — COURSE`'],
+                    ['**Ternary (Degree = 3)**', 'Three entity sets participate.', '`SUPPLIER`, `PRODUCT`, `PROJECT` via `SUPPLIES`'],
                   ],
                 },
-                { type: 'heading', text: 'CARDINALITY (MAPPING CONSTRAINTS)' },
+                { type: 'heading', text: 'Cardinality (Mapping Constraints)' },
                 {
                   type: 'paragraph',
-                  text: '**Cardinality** tells us how many entities of one entity set can be associated with entities of another entity set in a relationship.',
+                  text: '**Cardinality** specifies how many entities of one entity set can be associated with entities of another entity set.',
                 },
                 {
-                  type: 'list',
-                  title: 'Main Types',
-                  items: [
-                    '**a. One-to-One (1:1)**: One entity is related to only one entity on the other side. Example: `PERSON (1) — HAS — PASSPORT (1)`.',
-                    '**b. One-to-Many (1:N)**: One entity can be related to many entities on the other side. Example: `DEPARTMENT (1) — HAS — EMPLOYEE (N)`.',
-                    '**c. Many-to-One (N:1)**: Many entities are related to one entity on the other side. Example: `EMPLOYEE (N) — WORKS_FOR — DEPARTMENT (1)`.',
-                    '**d. Many-to-Many (M:N)**: Many entities on both sides can be related to each other. Example: `STUDENT (M) — ENROLLS — COURSE (N)` (one student can enroll in many courses, and one course can have many students).',
+                  type: 'table',
+                  title: 'Cardinality Types',
+                  headers: ['Cardinality', 'Meaning', 'Example'],
+                  rows: [
+                    ['**One-to-One (1:1)**', 'One entity relates to at most one entity on the other side.', '`PERSON (1) — HAS — PASSPORT (1)`'],
+                    ['**One-to-Many (1:N)**', 'One entity relates to many entities on the other side.', '`DEPARTMENT (1) — HAS — EMPLOYEE (N)`'],
+                    ['**Many-to-One (N:1)**', 'Many entities relate to one entity on the other side.', '`EMPLOYEE (N) — WORKS_FOR — DEPARTMENT (1)`'],
+                    ['**Many-to-Many (M:N)**', 'Many entities on both sides relate to each other.', '`STUDENT (M) — ENROLLS — COURSE (N)`'],
                   ],
                 },
-                { type: 'heading', text: 'PARTICIPATION CONSTRAINTS & ER SYMBOLS' },
+                { type: 'heading', text: 'Participation Constraints & ER Symbols' },
                 {
                   type: 'paragraph',
-                  text: '**Participation** tells us whether every entity must participate in a relationship.',
+                  text: '**Participation** tells us whether every entity in a set must participate in a relationship.',
                 },
                 {
                   type: 'image',
@@ -4194,28 +4238,23 @@ Now, 5 resources are available for other processes.`,
                   title: 'Participation Lines & ER Symbols',
                 },
                 {
-                  type: 'list',
-                  title: 'Two Types',
-                  items: [
-                    '**a. Total Participation**: Every entity must participate in the relationship. Example: `EMPLOYEE — WORKS_FOR — DEPARTMENT` (if every employee must belong to a department, `Employee → Total Participation`).',
-                    '**b. Partial Participation**: Participation in a relationship is optional; some entities may not participate. Example: `EMPLOYEE — MANAGES — EMPLOYEE` (some employees may not manage anyone → `Partial Participation`).',
+                  type: 'table',
+                  title: 'Participation Types',
+                  headers: ['Type', 'Rule', 'Example'],
+                  rows: [
+                    ['**Total Participation**', 'Every entity must participate (double line).', '`EMPLOYEE — WORKS_FOR — DEPARTMENT` (every employee belongs to a department)'],
+                    ['**Partial Participation**', 'Participation is optional for some entities (single line).', '`EMPLOYEE — MANAGES — EMPLOYEE` (some employees do not manage anyone)'],
                   ],
                 },
-                { type: 'heading', text: 'STRONG ENTITY vs WEAK ENTITY' },
-                {
-                  type: 'list',
-                  items: [
-                    '**Strong Entity**: Can exist independently and has its own primary key. Example: `STUDENT (Student_ID (PK), Name)` — `Student_ID` uniquely identifies each student without depending on another entity.',
-                    '**Weak Entity**: Cannot be uniquely identified using its own attributes alone. It depends on an **Owner Entity (Strong Entity)** for identification. Example: `EMPLOYEE — HAS — DEPENDENT`, where a dependent is identified using `Employee_ID + Dependent_Name` (`Employee_ID` = Owner Entity key, `Dependent_Name` = Partial Key).',
-                  ],
-                },
+                { type: 'heading', text: 'Strong Entity vs Weak Entity' },
                 {
                   type: 'table',
-                  title: 'Key Difference: Strong Entity vs Weak Entity',
-                  headers: ['STRONG ENTITY', 'WEAK ENTITY'],
+                  title: 'Strong Entity vs Weak Entity Comparison & Examples',
+                  headers: ['Aspect', 'Strong Entity', 'Weak Entity'],
                   rows: [
-                    ['Independent', 'Dependent on strong entity'],
-                    ['Has its own key', 'Doesn\'t have a complete key of its own'],
+                    ['**Existence**', 'Independent (exists on its own)', 'Dependent on an Owner (Strong) Entity'],
+                    ['**Key**', 'Has its own complete Primary Key', 'Has only a Partial Key; needs Owner PK + Partial Key'],
+                    ['**Example**', '`STUDENT (Student_ID (PK), Name)`', '`DEPENDENT` via `Employee_ID (Owner PK) + Dependent_Name (Partial Key)`'],
                   ],
                 },
               ],
@@ -4226,10 +4265,10 @@ Now, 5 resources are available for other processes.`,
               summary:
                 'Six Attribute Types (Simple, Composite, Single-Valued, Multi-Valued, Derived, Key Attribute) and full University ER Design.',
               blocks: [
-                { type: 'heading', text: 'ATTRIBUTES IN ER MODEL' },
+                { type: 'heading', text: 'Attributes in ER Model' },
                 {
                   type: 'paragraph',
-                  text: 'An **Attribute** describes a property or characteristic of an entity. Example (`STUDENT`): `Student_ID`, `Name`, `Age`, `Branch`, `CGPA`.',
+                  text: 'An **Attribute** describes a property or characteristic of an entity (e.g., `STUDENT` has `Student_ID`, `Name`, `Age`, `Branch`, `CGPA`).',
                 },
                 {
                   type: 'image',
@@ -4238,15 +4277,16 @@ Now, 5 resources are available for other processes.`,
                   title: 'Types of Attributes & Notation',
                 },
                 {
-                  type: 'list',
+                  type: 'table',
                   title: 'Types of Attributes',
-                  items: [
-                    '**a. Simple Attribute**: Cannot be divided further into smaller meaningful attributes. Examples: `Age`, `Gender`, `Salary`.',
-                    '**b. Composite Attribute**: Can be divided into smaller meaningful attributes. Example: `Name` → `First Name`, `Middle Name`, `Last Name`.',
-                    '**c. Single-Valued Attribute**: An entity has only one value for that attribute. Examples: `Student_ID = 101`, `Date_of_Birth = 10-05-2004`.',
-                    '**d. Multi-Valued Attribute**: An entity can have multiple values for an attribute. Example: `Phone Numbers` (`9876...`, `9123...`).',
-                    '**e. Derived Attribute**: An attribute whose value can be calculated from another attribute. Example: `Age` can be calculated using `Date of Birth`.',
-                    '**f. Key Attribute**: An attribute that uniquely identifies an entity. Example: `Student_ID` (`101`, `102`, `103`).',
+                  headers: ['Attribute Type', 'Meaning', 'Example'],
+                  rows: [
+                    ['**Simple**', 'Cannot be divided into smaller meaningful parts.', '`Age`, `Gender`, `Salary`'],
+                    ['**Composite**', 'Can be divided into smaller sub-attributes.', '`Name` → `First Name`, `Middle Name`, `Last Name`'],
+                    ['**Single-Valued**', 'Holds only one value per entity.', '`Student_ID = 101`, `Date_of_Birth = 10-05-2004`'],
+                    ['**Multi-Valued**', 'Can hold multiple values for a single entity (double oval).', '`Phone_Numbers` (`9876...`, `9123...`)'],
+                    ['**Derived**', 'Value is computed from another stored attribute (dashed oval).', '`Age` calculated from `Date_of_Birth`'],
+                    ['**Key Attribute**', 'Uniquely identifies each entity (underlined).', '`Student_ID` (`101`, `102`, `103`)'],
                   ],
                 },
                 { type: 'heading', text: 'Sample University ER Diagram Task' },
@@ -4307,17 +4347,19 @@ Now, 5 resources are available for other processes.`,
                   text: 'Unary operations work on a **single relation (table)**.',
                 },
                 {
-                  type: 'list',
-                  items: [
-                    '**Selection (`σ`)**: Chooses **ROWS** that satisfy a given condition. Example: Find students whose CGPA > 8 → `σ_{CGPA > 8}(STUDENT)` returns `(101, Sathya, CSE, 8.5)` and `(103, Ravi, CSE, 9.1)`.',
-                    '**Projection (`π`)**: Chooses specific **COLUMNS** from a relation. Example: Find only Name and Branch → `π_{Name, Branch}(STUDENT)`.',
-                    '**Rename (`ρ`)**: Used to rename a relation or its attributes. Example: Rename `STUDENT` as `S` → `ρ_S(STUDENT)`.',
+                  type: 'table',
+                  title: 'Unary Relational Algebra Operations',
+                  headers: ['Operation', 'Syntax', 'Purpose', 'Example & Output'],
+                  rows: [
+                    ['**Selection (`σ`)**', '`σ_{condition}(Relation)`', 'Chooses **rows** matching a condition.', '`σ_{CGPA > 8}(STUDENT)` → `(101, Sathya, CSE, 8.5)`, `(103, Ravi, CSE, 9.1)`'],
+                    ['**Projection (`π`)**', '`π_{col1, col2}(Relation)`', 'Chooses specific **columns**.', '`π_{Name, Branch}(STUDENT)` → Name & Branch columns'],
+                    ['**Rename (`ρ`)**', '`ρ_{NewName}(Relation)`', 'Renames a relation or attributes.', '`ρ_{S}(STUDENT)` renames `STUDENT` to `S`'],
                   ],
                 },
                 { type: 'heading', text: 'b. Binary Operations' },
                 {
                   type: 'paragraph',
-                  text: 'Binary operations operate on **two relations (tables)** and produce a new relation as the result.',
+                  text: 'Binary operations operate on **two relations (tables)** and produce a new relation as the result. (**Union Compatibility Rule** for `∪`, `∩`, `−`: both relations must have the same number of attributes with compatible domains.)',
                 },
                 {
                   type: 'image',
@@ -4326,26 +4368,29 @@ Now, 5 resources are available for other processes.`,
                   title: 'Union, Intersection & Set Difference Examples',
                 },
                 {
-                  type: 'list',
-                  items: [
-                    '**Union (`∪`)**: Combines tuples from two relations and returns all distinct tuples present in either relation (`A ∪ B = {1, 2, 3, 4, 5}`). **Condition (Union Compatibility)**: Both relations must have the same number of attributes, and corresponding attributes must have compatible domains.',
-                    '**Intersection (`∩`)**: Returns tuples that are present in both relations (`A ∩ B = {2, 3}`).',
-                    '**Set Difference (`−`)**: Returns tuples that exist in the first relation but not in the second (`A − B = {1}`, `B − A = {4}`).',
-                    '**Cartesian Product (`×`)**: Combines every tuple of one relation with every tuple of another relation (`A = {1, 2}`, `B = {X, Y, Z}` → `A × B` has `m × n = 2 × 3 = 6` rows: `(1,X), (1,Y), (1,Z), (2,X), (2,Y), (2,Z)`).',
+                  type: 'table',
+                  title: 'Binary Relational Algebra Operations',
+                  headers: ['Operation', 'Syntax', 'Purpose', 'Example'],
+                  rows: [
+                    ['**Union (`∪`)**', '`A ∪ B`', 'Combines all distinct tuples present in either relation.', '`{1, 2, 3} ∪ {2, 3, 4, 5} = {1, 2, 3, 4, 5}`'],
+                    ['**Intersection (`∩`)**', '`A ∩ B`', 'Returns tuples present in **both** relations.', '`{1, 2, 3} ∩ {2, 3, 4} = {2, 3}`'],
+                    ['**Set Difference (`−`)**', '`A − B`', 'Returns tuples in `A` that are **not** in `B`.', '`A − B = {1}`, `B − A = {4}`'],
+                    ['**Cartesian Product (`×`)**', '`A × B`', 'Pairs every tuple of `A` with every tuple of `B` (`m × n` rows).', '`{1, 2} × {X, Y, Z}` → 6 pairs: `(1,X), ..., (2,Z)`'],
                   ],
                 },
-                { type: 'heading', text: 'JOIN (`⋈`) IN RELATIONAL ALGEBRA' },
+                { type: 'heading', text: 'Join (⋈) in Relational Algebra' },
                 {
                   type: 'paragraph',
-                  text: 'A **Join** combines related tuples (rows) from two relations based on a specified condition. **Purpose**: To retrieve related data from multiple tables (`STUDENT ⋈ DEPARTMENT` gives `(101, Sathya, 10, CSE)` and `(102, Rahul, 20, ECE)`).',
+                  text: 'A **Join** combines related tuples (rows) from two relations based on a join condition to retrieve related data across multiple tables (e.g., `STUDENT ⋈ DEPARTMENT` gives `(101, Sathya, 10, CSE)`).',
                 },
                 {
-                  type: 'list',
-                  title: 'Types of JOIN',
-                  items: [
-                    '**a. Theta Join (`⋈_θ`)**: Combines two relations using any comparison condition (`>`, `<`, `=`, `>=`, `<=`, `!=`). General form: `A ⋈_{θ} B`. Example: `A ⋈_{A.Value > B.Value} B` produces `(2, 20, 1, 15)` and `(3, 30, 1, 15)`.',
-                    '**b. Equi Join (`⋈`)**: Special type of Theta Join where the condition uses only the equality operator (`=`). General form: `A ⋈_{A.attr = B.attr} B`. Example: `STUDENT ⋈_{STUDENT.Dept_ID = DEPARTMENT.Dept_ID} DEPARTMENT`.',
-                    '**c. Natural Join (`⋈`)**: Automatically joins two relations using their common attribute names without repeating the common column (`STUDENT ⋈ DEPARTMENT` outputs `ID, Name, Dept_Name`).',
+                  type: 'table',
+                  title: 'Types of Join in Relational Algebra',
+                  headers: ['Join Type', 'Syntax', 'Rule / Condition', 'Example'],
+                  rows: [
+                    ['**a. Theta Join (`⋈_θ`)**', '`A ⋈_{θ} B`', 'Joins using any comparison (`>`, `<`, `=`, `>=`, `<=`, `!=`).', '`A ⋈_{A.Value > B.Value} B` → `(2, 20, 1, 15)`, `(3, 30, 1, 15)`'],
+                    ['**b. Equi Join (`⋈`)**', '`A ⋈_{A.col = B.col} B`', 'Theta join restricted to equality (`=`).', '`STUDENT ⋈_{STUDENT.Dept_ID = DEPARTMENT.Dept_ID} DEPARTMENT`'],
+                    ['**c. Natural Join (`⋈`)**', '`A ⋈ B`', 'Automatically matches common attribute names without duplicating the column.', '`STUDENT ⋈ DEPARTMENT` → `(ID, Name, Dept_Name)`'],
                   ],
                 },
                 {
@@ -4362,22 +4407,16 @@ Now, 5 resources are available for other processes.`,
                   title: 'Relational Algebra Examples (5 Questions)',
                 },
                 {
-                  type: 'code',
-                  language: 'text',
-                  code: `Q1: Find the names of students who are older than 20 and belong to CSE.
-Expression: π_Name ( σ_{Dept = 'CSE' ∧ Age > 20} ( STUDENT ) )
-
-Q2: Find the names of students who enrolled in the course 'DBMS'.
-Expression: π_Name ( σ_{CName = 'DBMS'} ( ( STUDENT ⋈_{STUDENT.SID = ENROLL.SID} ENROLL ) ⋈_{ENROLL.CID = COURSE.CID} COURSE ) )
-
-Q3: Find the set of students who belong to either CSE department or ECE department.
-Expression: π_SID ( σ_{Dept = 'CSE'} ( STUDENT ) ) ∪ π_SID ( σ_{Dept = 'ECE'} ( STUDENT ) )
-
-Q4: Find the students who got a scholarship but are not from CSE department.
-Expression: π_SID ( σ_{HasScholarship = 'Yes'} ( STUDENT ) ) − π_SID ( σ_{Dept = 'CSE'} ( STUDENT ) )
-
-Q5: Find the students who enrolled in all the courses offered by CSE department.
-Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_{Dept = 'CSE'} ( COURSE ) ) ) )`,
+                  type: 'table',
+                  title: 'Practice Questions & Relational Algebra Expressions',
+                  headers: ['Query Goal', 'Relational Algebra Expression'],
+                  rows: [
+                    ['**Q1**: Names of students older than `20` in `CSE`', '`π_{Name}( σ_{Dept = \'CSE\' ∧ Age > 20}(STUDENT) )`'],
+                    ['**Q2**: Names of students enrolled in course `DBMS`', '`π_{Name}( σ_{CName = \'DBMS\'}( (STUDENT ⋈_{STUDENT.SID = ENROLL.SID} ENROLL) ⋈_{ENROLL.CID = COURSE.CID} COURSE ) )`'],
+                    ['**Q3**: Student IDs belonging to `CSE` or `ECE`', '`π_{SID}( σ_{Dept = \'CSE\'}(STUDENT) ) ∪ π_{SID}( σ_{Dept = \'ECE\'}(STUDENT) )`'],
+                    ['**Q4**: Scholarship students not in `CSE`', '`π_{SID}( σ_{HasScholarship = \'Yes\'}(STUDENT) ) − π_{SID}( σ_{Dept = \'CSE\'}(STUDENT) )`'],
+                    ['**Q5**: Students enrolled in **all** `CSE` courses', '`π_{Name}( STUDENT ⋈_{STUDENT.SID = X.SID} (ENROLL ÷ π_{CID}( σ_{Dept = \'CSE\'}(COURSE) )) )`'],
+                  ],
                 },
               ],
             },
@@ -4394,19 +4433,19 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                 },
                 {
                   type: 'list',
-                  title: 'Expression: `A → B`',
+                  title: 'Expression Syntax: A → B',
                   items: [
-                    '**`A` – Determinant**: Attribute that determines another attribute.',
-                    '**`B` – Dependent**: Attribute whose value is determined by `A`.',
+                    '**`A` (Determinant)**: Attribute that determines another attribute.',
+                    '**`B` (Dependent)**: Attribute whose value is determined by `A`.',
                     '**Meaning**: For every value of `A`, there must be only one corresponding value of `B`.',
-                    '**Valid FD**: `Student_ID → Branch` (each Student_ID determines one Branch).',
+                    '**Valid FD**: `Student_ID → Branch` (each `Student_ID` determines one `Branch`).',
                     '**Invalid FD**: `Branch ↛ Student_ID` (multiple students can belong to the same branch).',
                     '**Important Point**: `A → B` does NOT imply `B → A` (`A → B ⇏ B → A`).',
                   ],
                 },
                 {
                   type: 'table',
-                  title: 'Example 1: STUDENT Relation (`Student_ID → Name`, `Student_ID → Dept`, `Student_ID → Dept_HOD`, `Dept → Dept_HOD`; `Dept ↛ Student_ID`)',
+                  title: 'Example 1: STUDENT Relation',
                   headers: ['Student_ID', 'Name', 'Dept', 'Dept_HOD'],
                   rows: [
                     ['101', 'Sathya', 'CSE', 'Kumar'],
@@ -4415,8 +4454,16 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                   ],
                 },
                 {
+                  type: 'list',
+                  title: 'STUDENT Functional Dependencies',
+                  items: [
+                    '**Valid FDs**: `Student_ID → Name`, `Student_ID → Dept`, `Student_ID → Dept_HOD`, `Dept → Dept_HOD`',
+                    '**Invalid FD**: `Dept ↛ Student_ID` (same department has multiple students)',
+                  ],
+                },
+                {
                   type: 'table',
-                  title: 'Example 2: COURSE Relation (`Course_ID → Course_Name`, `Course_ID → Credits`, `Course_ID → Instructor_ID`, `Instructor_ID → Instructor_Name`; `Instructor_Name ↛ Instructor_ID`)',
+                  title: 'Example 2: COURSE Relation',
                   headers: ['Course_ID', 'Course_Name', 'Credits', 'Instructor_ID', 'Instructor_Name'],
                   rows: [
                     ['C01', 'DBMS', '4', '101', 'Sharma'],
@@ -4425,12 +4472,22 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                     ['C04', 'CN', '3', '103', 'Singh'],
                   ],
                 },
-                { type: 'heading', text: 'TRIVIAL vs NON-TRIVIAL FUNCTIONAL DEPENDENCY' },
                 {
                   type: 'list',
+                  title: 'COURSE Functional Dependencies',
                   items: [
-                    '**a. Trivial Functional Dependency**: `X → Y` where `Y ⊆ X` (RHS is a subset of LHS). Example: `{A, B} → A` (`A` is already present in `{A, B}`).',
-                    '**b. Non-Trivial Functional Dependency**: `X → Y` where `Y ⊈ X` (RHS is not a subset of LHS). Example: `Student_ID → Name`.',
+                    '**Valid FDs**: `Course_ID → Course_Name`, `Course_ID → Credits`, `Course_ID → Instructor_ID`, `Instructor_ID → Instructor_Name`',
+                    '**Invalid FD**: `Instructor_Name ↛ Instructor_ID` (two instructors could share a name)',
+                  ],
+                },
+                { type: 'heading', text: 'Trivial vs Non-Trivial Functional Dependency' },
+                {
+                  type: 'table',
+                  title: 'Trivial vs Non-Trivial FD',
+                  headers: ['Type', 'Condition (`X → Y`)', 'Example'],
+                  rows: [
+                    ['**a. Trivial FD**', '`Y ⊆ X` (RHS is a subset of LHS)', '`{A, B} → A` (`A` is already in `{A, B}`)'],
+                    ['**b. Non-Trivial FD**', '`Y ⊈ X` (RHS is not a subset of LHS)', '`Student_ID → Name`'],
                   ],
                 },
                 {
@@ -4439,10 +4496,20 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                   alt: 'Flowchart trick: For X -> Y, if Y is a subset of X -> Trivial FD, else Non-Trivial FD',
                   title: 'Easy Trick: Trivial vs Non-Trivial FD',
                 },
-                { type: 'heading', text: 'ATTRIBUTE CLOSURE (`X⁺`)' },
+                { type: 'heading', text: 'Attribute Closure (X⁺)' },
                 {
                   type: 'paragraph',
-                  text: 'The **closure** of an attribute set `X`, denoted by `X⁺`, is the set of all attributes that can be determined by `X` using the given Functional Dependencies (FDs). **Steps**: Start with `X⁺ = X`; check given FDs; if LHS of an FD is present in `X⁺`, add its RHS attributes to `X⁺`; repeat until no new attributes can be added.',
+                  text: 'The **closure** of an attribute set `X`, denoted by `X⁺`, is the set of all attributes that can be determined by `X` using the given Functional Dependencies (FDs).',
+                },
+                {
+                  type: 'list',
+                  title: 'Steps to Compute X⁺',
+                  items: [
+                    'Start with `X⁺ = X`.',
+                    'Check the given Functional Dependencies.',
+                    'If the LHS of an FD is present in `X⁺`, add its RHS attributes to `X⁺`.',
+                    'Repeat until no new attributes can be added.',
+                  ],
                 },
                 {
                   type: 'image',
@@ -4450,7 +4517,7 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                   alt: 'Attribute Closure worked examples 1 to 4 showing step-by-step closure table expansion',
                   title: 'Attribute Closure – Worked Examples (1 to 4)',
                 },
-                { type: 'heading', text: 'FINDING CANDIDATE KEYS USING ATTRIBUTE CLOSURE' },
+                { type: 'heading', text: 'Finding Candidate Keys Using Attribute Closure' },
                 {
                   type: 'list',
                   title: 'Steps to Find Candidate Keys',
@@ -4474,7 +4541,7 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                   alt: 'Finding Candidate Keys Examples 4, 5, 6 using Attribute Closure',
                   title: 'Finding Candidate Keys – Examples 4 to 6',
                 },
-                { type: 'heading', text: 'ARMSTRONG\'S AXIOMS & DERIVED RULES' },
+                { type: 'heading', text: 'Armstrong\'s Axioms & Derived Rules' },
                 {
                   type: 'paragraph',
                   text: '**Armstrong\'s Axioms** are rules used to derive new Functional Dependencies (FDs) from existing FDs (used for deriving new FDs, Attribute Closure, Candidate Keys, and Normalization).',
@@ -4531,21 +4598,23 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                 },
                 { type: 'heading', text: 'Problems Without Normalization (Data Anomalies)' },
                 {
-                  type: 'list',
-                  items: [
-                    '**a. Insertion Anomaly**: Unable to insert information without having unrelated information. Example: A new department `AI` is created with HOD `Kumar`, but has no students yet — if department info is stored only inside student rows, we cannot insert `AI → Kumar` without a student record.',
-                    '**b. Update Anomaly**: The same information must be updated in multiple rows. Example: Initially `CSE → Kumar`. If the HOD changes to `Ravi`, all CSE rows must be updated; updating only some causes inconsistency.',
-                    '**c. Deletion Anomaly**: Deleting one record may unintentionally delete other important information. Example: If `AI` has only one student and that student record is deleted, `AI → Kumar` is also lost.',
+                  type: 'table',
+                  title: 'Types of Data Anomalies',
+                  headers: ['Anomaly', 'Problem', 'Example'],
+                  rows: [
+                    ['**a. Insertion Anomaly**', 'Cannot insert certain data without unrelated data.', 'Cannot add department `AI → Kumar` if department details live inside `STUDENT` and no `AI` student exists yet.'],
+                    ['**b. Update Anomaly**', 'Same fact must be updated across multiple rows.', 'Changing `CSE → Kumar` to `Ravi` requires updating every `CSE` row; partial updates cause inconsistency.'],
+                    ['**c. Deletion Anomaly**', 'Deleting a row unintentionally deletes other important data.', 'Deleting the only student in `AI` also deletes `AI → Kumar`.'],
                   ],
                 },
-                { type: 'heading', text: 'FIRST NORMAL FORM (1NF)' },
+                { type: 'heading', text: 'First Normal Form (1NF)' },
                 {
                   type: 'paragraph',
-                  text: 'A relation is in **1NF** if every attribute contains only **atomic (single) values**.',
+                  text: 'A relation is in **1NF** if every attribute contains only **atomic (single) values** (no multi-valued or repeating columns).',
                 },
                 {
                   type: 'table',
-                  title: 'Not in 1NF vs In 1NF (`Phone` split into atomic rows)',
+                  title: 'Not in 1NF vs In 1NF (Phone split into atomic rows)',
                   headers: ['Table State', 'Student_ID', 'Name', 'Phone'],
                   rows: [
                     ['Not in 1NF', '101', 'Sathya', '9876, 9123'],
@@ -4553,26 +4622,28 @@ Expression: π_Name ( STUDENT ⋈_{STUDENT.SID = X.SID} ( ENROLL ÷ π_CID ( σ_
                     ['In 1NF (Row 2)', '101', 'Sathya', '9123'],
                   ],
                 },
-                { type: 'heading', text: 'SECOND NORMAL FORM (2NF)' },
+                { type: 'heading', text: 'Second Normal Form (2NF)' },
                 {
-                  type: 'paragraph',
-                  text: 'A relation is in **2NF** if it is in **1NF** and has **no partial dependency**. **Partial Dependency** occurs when a non-key attribute depends on only a part of a composite key, not on the whole key (e.g., Primary Key = `(A, B)` and `A → C`).',
+                  type: 'list',
+                  items: [
+                    '**Rule**: Relation must be in **1NF** and have **no Partial Dependency**.',
+                    '**Partial Dependency**: A non-key attribute depends on only part of a composite key (e.g., Primary Key = `(A, B)` and `A → C`).',
+                  ],
                 },
                 {
-                  type: 'code',
-                  language: 'text',
-                  code: `Example – Not in 2NF:
-ENROLLMENT(Student_ID, Course_ID, Student_Name, Course_Name, Grade)
-Primary Key: (Student_ID, Course_ID)
-FDs:
-• Student_ID → Student_Name    (Partial Dependency!)
-• Course_ID  → Course_Name     (Partial Dependency!)
-• (Student_ID, Course_ID) → Grade
-
-How to Achieve 2NF? Decompose into 3 tables:
-1. STUDENT(Student_ID, Student_Name)
-2. COURSE(Course_ID, Course_Name)
-3. ENROLLMENT(Student_ID, Course_ID, Grade)`,
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Example — Relation Not in 2NF',
+                  text: '**Schema**: `ENROLLMENT(Student_ID, Course_ID, Student_Name, Course_Name, Grade)` with **Primary Key** `(Student_ID, Course_ID)`. Here `Student_ID → Student_Name` and `Course_ID → Course_Name` are **Partial Dependencies**, while `(Student_ID, Course_ID) → Grade` is a full dependency.',
+                },
+                {
+                  type: 'list',
+                  title: 'Solution — Decomposition into 2NF Tables',
+                  items: [
+                    '`STUDENT(Student_ID, Student_Name)`',
+                    '`COURSE(Course_ID, Course_Name)`',
+                    '`ENROLLMENT(Student_ID, Course_ID, Grade)`',
+                  ],
                 },
               ],
             },
@@ -4582,26 +4653,36 @@ How to Achieve 2NF? Decompose into 3 tables:
               summary:
                 'Transitive dependency removal in 3NF, strict super-key rule of BCNF, and step-by-step decomposition examples.',
               blocks: [
-                { type: 'heading', text: 'THIRD NORMAL FORM (3NF)' },
+                { type: 'heading', text: 'Third Normal Form (3NF)' },
                 {
-                  type: 'paragraph',
-                  text: 'A relation is in **3NF** if it is in **2NF** and has **no transitive dependency**. A **Transitive Dependency** occurs when a non-key attribute depends on another non-key attribute instead of depending directly on the key (`Student_ID → Dept_ID` and `Dept_ID → Dept_Name` ⇒ `Student_ID → Dept_Name`).',
+                  type: 'list',
+                  items: [
+                    '**Rule**: Relation must be in **2NF** and have **no Transitive Dependency**.',
+                    '**Transitive Dependency**: A non-key attribute depends on another non-key attribute (`Student_ID → Dept_ID` and `Dept_ID → Dept_Name` ⇒ `Student_ID → Dept_Name`).',
+                  ],
                 },
                 {
-                  type: 'code',
-                  language: 'text',
-                  code: `Example – Not in 3NF:
-STUDENT(Student_ID, Student_Name, Dept_ID, Dept_Name)
-FDs: Student_ID → Student_Name, Student_ID → Dept_ID, Dept_ID → Dept_Name
-
-Convert to 3NF (Separate tables):
-1. STUDENT(Student_ID, Student_Name, Dept_ID) -> (101, Sathya, 10), (102, Rahul, 20)
-2. DEPARTMENT(Dept_ID, Dept_Name)             -> (10, CSE), (20, ECE)`,
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Example — Relation Not in 3NF',
+                  text: '**Schema**: `STUDENT(Student_ID, Student_Name, Dept_ID, Dept_Name)` with FDs `Student_ID → Student_Name`, `Student_ID → Dept_ID`, and `Dept_ID → Dept_Name`.',
                 },
-                { type: 'heading', text: 'BCNF – BOYCE-CODD NORMAL FORM' },
                 {
-                  type: 'paragraph',
-                  text: '**BCNF** is a normal form stronger than 3NF. **Rule**: For every non-trivial Functional Dependency `X → Y`, **`X` must be a Super Key**. If `X` is a Super Key → Satisfies BCNF; otherwise → BCNF violation.',
+                  type: 'list',
+                  title: 'Solution — Decomposition into 3NF Tables',
+                  items: [
+                    '`STUDENT(Student_ID, Student_Name, Dept_ID)` → `(101, Sathya, 10)`, `(102, Rahul, 20)`',
+                    '`DEPARTMENT(Dept_ID, Dept_Name)` → `(10, CSE)`, `(20, ECE)`',
+                  ],
+                },
+                { type: 'heading', text: 'BCNF – Boyce-Codd Normal Form' },
+                {
+                  type: 'list',
+                  items: [
+                    '**Definition**: A stronger normal form than 3NF.',
+                    '**Rule**: For every non-trivial Functional Dependency `X → Y`, **`X` must be a Super Key**.',
+                    '**Check**: If `X` is a Super Key → Satisfies BCNF; otherwise → **BCNF Violation** (decompose).',
+                  ],
                 },
                 {
                   type: 'image',
@@ -4635,7 +4716,15 @@ Convert to 3NF (Separate tables):
                 { type: 'heading', text: 'Transactions' },
                 {
                   type: 'paragraph',
-                  text: 'A **transaction** is a sequence of database operations that performs one logical unit of work (e.g., Bank Transfer: subtract `₹500` from `A` and add `₹500` to `B`). **COMMIT**: If both operations succeed, save changes permanently. **ROLLBACK**: If an error occurs, undo changes.',
+                  text: 'A **transaction** is a sequence of database operations that performs one logical unit of work (e.g., Bank Transfer: subtract `₹500` from account `A` and add `₹500` to account `B`).',
+                },
+                {
+                  type: 'list',
+                  title: 'Transaction Control Actions',
+                  items: [
+                    '**COMMIT**: If all operations succeed, save changes permanently.',
+                    '**ROLLBACK**: If an error occurs, undo all changes back to the consistent state.',
+                  ],
                 },
                 {
                   type: 'code',
@@ -4666,7 +4755,7 @@ Convert to 3NF (Separate tables):
                   alt: 'Transaction State Transition diagram: Active, Partially Committed, Committed, Failed, Aborted, Terminated',
                   title: 'Transition States in DBMS',
                 },
-                { type: 'heading', text: 'ACID PROPERTIES IN DBMS' },
+                { type: 'heading', text: 'ACID Properties in DBMS' },
                 {
                   type: 'paragraph',
                   text: '**ACID** properties ensure reliable and safe execution of database transactions: **Atomicity**, **Consistency**, **Isolation**, **Durability**.',
@@ -4700,16 +4789,17 @@ Convert to 3NF (Separate tables):
               summary:
                 'Serial vs Non-Serial schedules, Conflict Operations table, Conflict Serializability precedence graph steps & examples, and View Serializability.',
               blocks: [
-                { type: 'heading', text: 'SCHEDULES IN DBMS' },
+                { type: 'heading', text: 'Schedules in DBMS' },
                 {
                   type: 'paragraph',
                   text: 'A **schedule** is the order in which operations of multiple transactions (`T1`, `T2`) are executed.',
                 },
                 {
                   type: 'list',
+                  title: 'Types of Schedules',
                   items: [
-                    '**Serial Schedule**: One transaction completes entirely before another starts (`T1 → T2` or `T2 → T1`; slower because transactions wait).',
-                    '**Non-Serial Schedule**: Operations of different transactions are interleaved (`T1 → T2 → T1 → T2`; improves concurrency & CPU/I/O utilization, but may produce incorrect results without serializability).',
+                    '**Serial Schedule (`T1 → T2` or `T2 → T1`)**: One transaction completes entirely before another starts. Always consistent, but slower because transactions wait.',
+                    '**Non-Serial Schedule (`T1 → T2 → T1 → T2`)**: Operations of different transactions are interleaved. Improves concurrency & CPU/I/O utilization, but must be serializable to preserve correctness.',
                   ],
                 },
                 {
@@ -4718,10 +4808,19 @@ Convert to 3NF (Separate tables):
                   alt: 'Serial vs Non-Serial schedules, Serializability types (Conflict & View), and Conflict operations rules',
                   title: 'Schedules & Serializability Overview',
                 },
-                { type: 'heading', text: 'SERIALIZABILITY & CONFLICT OPERATIONS' },
+                { type: 'heading', text: 'Serializability & Conflict Operations' },
                 {
                   type: 'paragraph',
-                  text: 'A non-serial schedule is **serializable** if its final effect is equivalent to some valid serial schedule. Two operations **conflict** when they belong to different transactions, operate on the same data item, and at least one operation is a **WRITE**.',
+                  text: 'A non-serial schedule is **serializable** if its final outcome matches some valid serial schedule.',
+                },
+                {
+                  type: 'list',
+                  title: 'When Do Two Operations Conflict? (All 3 Must Hold)',
+                  items: [
+                    'They belong to **different transactions** (`T1` and `T2`).',
+                    'They access the **same data item** (e.g., `A`).',
+                    'At least one of the operations is a **WRITE** (`R-W`, `W-R`, or `W-W`).',
+                  ],
                 },
                 {
                   type: 'table',
@@ -4757,7 +4856,7 @@ Convert to 3NF (Separate tables):
                   alt: 'Precedence Graph example showing a Not Conflict Serializable schedule with a cycle (T1 <-> T2)',
                   title: 'Example – Not Conflict Serializable',
                 },
-                { type: 'heading', text: 'VIEW SERIALIZABILITY' },
+                { type: 'heading', text: 'View Serializability' },
                 {
                   type: 'list',
                   items: [
@@ -4783,10 +4882,13 @@ Convert to 3NF (Separate tables):
               summary:
                 'Four concurrency anomalies, Shared & Exclusive locks with compatibility table, Two-Phase Locking phases, and Strict 2PL.',
               blocks: [
-                { type: 'heading', text: 'CONCURRENCY CONTROL & CONCURRENCY PROBLEMS' },
+                { type: 'heading', text: 'Concurrency Control & Concurrency Problems' },
                 {
-                  type: 'paragraph',
-                  text: '**Concurrency** means multiple transactions executing at the same time (`T1 → Database ← T2`). **Concurrency Control** refers to techniques used to manage simultaneous transactions and maintain database consistency.',
+                  type: 'list',
+                  items: [
+                    '**Concurrency**: Multiple transactions executing simultaneously (`T1 → Database ← T2`).',
+                    '**Concurrency Control**: Techniques used to coordinate simultaneous transactions and preserve database consistency.',
+                  ],
                 },
                 {
                   type: 'image',
@@ -4795,16 +4897,17 @@ Convert to 3NF (Separate tables):
                   title: 'Concurrency Problems',
                 },
                 {
-                  type: 'list',
+                  type: 'table',
                   title: 'Types of Concurrency Problems',
-                  items: [
-                    '**a. Lost Update**: Two transactions update the same data (`A = 1000`), and one transaction\'s update overwrites the other\'s (`T1` writes `900`, `T2` writes `800` → `T1`\'s update is lost).',
-                    '**b. Dirty Read**: A transaction (`T2`) reads data modified by another transaction (`T1: A = 500`) before it is committed; if `T1` rolls back, `T2` read invalid data.',
-                    '**c. Non-Repeatable Read**: A transaction reads the same row twice (`A = 1000`, then `A = 800`) and gets different values because another transaction modifies and commits between the two reads.',
-                    '**d. Phantom Read**: A transaction executes the same query twice and gets new or missing rows because another transaction inserts or deletes matching rows (`Rahul` with CGPA `9.0` appears on second query).',
+                  headers: ['Problem', 'What Happens', 'Example'],
+                  rows: [
+                    ['**a. Lost Update**', 'One transaction\'s update overwrites another\'s.', '`A = 1000`: `T1` writes `900`, `T2` writes `800` → `T1` update is lost.'],
+                    ['**b. Dirty Read**', 'Reading uncommitted changes that are later rolled back.', '`T1` sets `A = 500`, `T2` reads `500`, then `T1` aborts → `T2` has invalid data.'],
+                    ['**c. Non-Repeatable Read**', 'Reading the same row twice yields different values.', '`T1` reads `A = 1000`, `T2` commits `A = 800`, `T1` reads `800`.'],
+                    ['**d. Phantom Read**', 'Re-running a query finds newly inserted/deleted rows.', 'Second query sees new row `Rahul (CGPA 9.0)` inserted by another transaction.'],
                   ],
                 },
-                { type: 'heading', text: 'LOCKING & TWO TYPES OF LOCKS' },
+                { type: 'heading', text: 'Locking & Two Types of Locks' },
                 {
                   type: 'paragraph',
                   text: 'A **Lock** controls access to a data item while a transaction is using it.',
@@ -4831,10 +4934,15 @@ Convert to 3NF (Separate tables):
                     ['X (Exclusive)', 'Not Compatible ✗', 'Not Compatible ✗'],
                   ],
                 },
-                { type: 'heading', text: 'TWO-PHASE LOCKING (2PL) & STRICT 2PL' },
+                { type: 'heading', text: 'Two-Phase Locking (2PL) & Strict 2PL' },
                 {
-                  type: 'paragraph',
-                  text: '**2PL (Two-Phase Locking)** guarantees conflict serializability by dividing transaction execution into two phases: **Growing Phase** (acquire locks, cannot release) and **Shrinking Phase** (release locks, cannot acquire new locks). **Strict 2PL** holds all **Exclusive (X) locks** until Commit/Abort — preventing **Dirty Reads** and **Cascading Rollbacks**.',
+                  type: 'list',
+                  items: [
+                    '**2PL (Two-Phase Locking)**: Guarantees conflict serializability using two phases:',
+                    '**Growing Phase**: Transaction can acquire locks, but cannot release any lock.',
+                    '**Shrinking Phase**: Transaction can release locks, but cannot acquire any new lock.',
+                    '**Strict 2PL**: Holds all **Exclusive (`X`) locks** until Commit/Abort — preventing **Dirty Reads** and **Cascading Rollbacks**.',
+                  ],
                 },
                 {
                   type: 'image',
@@ -4850,7 +4958,7 @@ Convert to 3NF (Separate tables):
               summary:
                 'Deadlock cycle, 4 Necessary Conditions, Prevention/Avoidance/Detection/Recovery, and the 7 steps of Query Processing.',
               blocks: [
-                { type: 'heading', text: 'DEADLOCK IN DBMS' },
+                { type: 'heading', text: 'Deadlock in DBMS' },
                 {
                   type: 'paragraph',
                   text: '**Deadlock** occurs when two or more transactions wait for each other indefinitely (`T1` locks `A` & wants `B`; `T2` locks `B` & wants `A`), so none of them can continue execution.',
@@ -4882,7 +4990,7 @@ Convert to 3NF (Separate tables):
                     '**d. Recovery**: Break the cycle via **Abort** (terminate transaction & release locks) or **Rollback** (return to an earlier safe state & release locks).',
                   ],
                 },
-                { type: 'heading', text: 'QUERY PROCESSING' },
+                { type: 'heading', text: 'Query Processing' },
                 {
                   type: 'paragraph',
                   text: '**Query Processing** is the process by which a DBMS takes a query, determines how to execute it efficiently, and produces the required result.',

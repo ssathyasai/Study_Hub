@@ -1,12 +1,14 @@
 import React from 'react';
 import {
   BrainCircuit,
+  Briefcase,
   Calculator,
   Code2,
   Cpu,
   FolderGit2,
   GitBranch,
   Globe,
+  Users,
 } from 'lucide-react';
 import { Section } from '../types/study';
 
@@ -36,5 +38,9 @@ export const SectionIcon: React.FC<SectionIconProps> = ({
       return <FolderGit2 size={size} className={className} />;
     case 'Globe':
       return <Globe size={size} className={className} />;
+    case 'Users':
+      return <Users size={size} className={className} />;
+    case 'Briefcase':
+      return <Briefcase size={size} className={className} />;
   }
 };

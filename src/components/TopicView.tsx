@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   ChevronDown,
   ChevronRight,
   FolderOpen,
+  LayoutGrid,
   Layers,
   List,
 } from 'lucide-react';
@@ -40,6 +42,12 @@ export const TopicView: React.FC<TopicViewProps> = ({
 
   const subTopics = topic.subTopics;
   const hasSubTopics = Boolean(subTopics && subTopics.length > 0);
+  const supportsSubTopicOverview = topic.id === 'machine-learning';
+  const showSubTopicOverview =
+    supportsSubTopicOverview &&
+    hasSubTopics &&
+    !activeSubTopicId &&
+    !activeConceptId;
 
   // Resolve active sub-topic: match explicit id, or find the sub-topic owning activeConceptId,
   // or auto-select the first non-empty sub-topic (skipping the card grid landing screen).
@@ -184,6 +192,26 @@ export const TopicView: React.FC<TopicViewProps> = ({
         </div>
 
         <div className="topic-header-controls">
+          {supportsSubTopicOverview && hasSubTopics && !showSubTopicOverview && (
+            <button
+              type="button"
+              className="mode-tab"
+              style={{
+                border: '1px solid var(--border-subtle)',
+                background: 'var(--bg-card)',
+              }}
+              onClick={() =>
+                onNavigate({
+                  view: 'topic',
+                  sectionId: section.id,
+                  topicId: topic.id,
+                })
+              }
+            >
+              <LayoutGrid size={15} />
+              <span>Overview</span>
+            </button>
+          )}
           {flashcards.length > 0 && (
             <div className="mode-switcher" role="tablist" aria-label="Study mode">
               <button
@@ -216,6 +244,50 @@ export const TopicView: React.FC<TopicViewProps> = ({
           cards={flashcards}
           accentColor={section.accentColor}
         />
+      ) : showSubTopicOverview && subTopics ? (
+        <div className="topics-grid">
+          {subTopics.map((st) => {
+            const hasNotes = st.concepts.length > 0;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                className="topic-card"
+                style={
+                  { '--section-accent': section.accentColor } as React.CSSProperties
+                }
+                onClick={() =>
+                  onNavigate({
+                    view: 'topic',
+                    sectionId: section.id,
+                    topicId: topic.id,
+                    subTopicId: st.id,
+                    conceptId: st.concepts[0]?.id,
+                  })
+                }
+              >
+                <div className="topic-card-top">
+                  <div className="topic-card-icon">
+                    <FolderOpen size={18} />
+                  </div>
+                  <span className="topic-progress-badge">
+                    {hasNotes
+                      ? `${st.concepts.length} ${st.concepts.length === 1 ? 'note' : 'notes'}`
+                      : 'Ready for notes'}
+                  </span>
+                </div>
+
+                <h3 className="topic-card-title">{st.title}</h3>
+
+                <div className="topic-card-footer">
+                  <span className="open-arrow">
+                    {hasNotes ? 'Study' : 'Open'} <ArrowRight size={14} />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       ) : totalConcepts === 0 && !hasSubTopics ? (
         <div className="empty-mini-card">
           Ready for your <strong>{topic.title}</strong> notes — share them in
