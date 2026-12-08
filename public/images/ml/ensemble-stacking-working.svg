@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">How Stacking (Stacked Generalization) Works</text>
+
+  <!-- Training Data cylinder -->
+  <ellipse cx="78" cy="126" rx="48" ry="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 30 126 L 30 184 A 48 12 0 0 0 126 184 L 126 126" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="78" cy="126" rx="48" ry="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <text x="78" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Training</text>
+  <text x="78" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Data</text>
+
+  <path d="M 126 156 L 160 156 L 160 76 L 188 76" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 126 156 L 188 156" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 126 156 L 160 156 L 160 236 L 188 236" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Level-0 Container -->
+  <rect x="192" y="44" width="166" height="226" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="275" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Level-0 Models (Base Models)</text>
+
+  <rect x="208" y="56" width="134" height="42" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="275" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model 1</text>
+  <text x="275" y="90" text-anchor="middle" font-size="10.5" fill="#475569">(e.g., MLP / Neural Net)</text>
+
+  <rect x="208" y="134" width="134" height="42" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="275" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model 2</text>
+  <text x="275" y="168" text-anchor="middle" font-size="10.5" fill="#475569">(Decision Tree)</text>
+
+  <rect x="208" y="214" width="134" height="42" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="275" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model 3</text>
+  <text x="275" y="248" text-anchor="middle" font-size="10.5" fill="#475569">(SVM)</text>
+
+  <!-- Pred pills -->
+  <line x1="342" y1="77" x2="378" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="342" y1="155" x2="378" y2="155" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="342" y1="235" x2="378" y2="235" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <rect x="382" y="61" width="76" height="32" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="420" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Pred 1</text>
+
+  <rect x="382" y="139" width="76" height="32" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="420" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Pred 2</text>
+
+  <rect x="382" y="219" width="76" height="32" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="420" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Pred 3</text>
+
+  <!-- Arrows to Level-1 Meta-Model -->
+  <path d="M 458 77 L 486 77 L 486 155 L 502 155" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 458 155 L 502 155" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 458 235 L 486 235 L 486 155 L 502 155" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Level-1 Meta-Model -->
+  <rect x="506" y="104" width="136" height="102" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="574" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Level-1 Model</text>
+  <text x="574" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">(Meta-Model)</text>
+  <text x="574" y="176" text-anchor="middle" font-size="10" fill="#475569">Learns optimal way</text>
+  <text x="574" y="190" text-anchor="middle" font-size="10" fill="#475569">to combine predictions</text>
+
+  <line x1="642" y1="155" x2="664" y2="155" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Final Prediction -->
+  <rect x="668" y="120" width="76" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="706" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Final</text>
+  <text x="706" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Prediction</text>
+</svg>

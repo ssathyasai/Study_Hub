@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Gradient Boosting Prediction Flow</text>
+
+  <!-- Input -->
+  <rect x="20" y="64" width="136" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="88" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Input</text>
+  <text x="88" y="116" text-anchor="middle" font-size="11.5" fill="#334155">New sample</text>
+  <text x="88" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">x_new</text>
+
+  <line x1="156" y1="105" x2="188" y2="105" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Pass through weak learners -->
+  <rect x="192" y="52" width="192" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="288" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Pass Through All</text>
+  <text x="288" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Weak Learners</text>
+  <rect x="212" y="106" width="152" height="36" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="288" y="129" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">h₁(x_new), h₂(x_new), …, h_M(x_new)</text>
+
+  <line x1="384" y1="105" x2="416" y2="105" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Combine (Weighted Sum) -->
+  <rect x="420" y="52" width="174" height="106" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="507" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Combine (Weighted Sum)</text>
+  <text x="507" y="102" text-anchor="middle" font-size="11" fill="#475569">Multiply each tree output</text>
+  <text x="507" y="118" text-anchor="middle" font-size="11" fill="#475569">by learning rate (η) &amp; add:</text>
+  <text x="507" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">η·h₁ + η·h₂ + … + η·h_M</text>
+
+  <line x1="594" y1="105" x2="622" y2="105" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Final Prediction -->
+  <rect x="626" y="58" width="118" height="94" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="685" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Final Prediction</text>
+  <text x="685" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">F_M(x_new) =</text>
+  <text x="685" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Σ η · h_m(x_new)</text>
+
+  <text x="380" y="190" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Final Model stores all trained trees and sums their scaled contributions during inference.</text>
+</svg>

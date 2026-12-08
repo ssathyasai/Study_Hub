@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Training Multiple Trees in Bagging</text>
+
+  <!-- Original Dataset D -->
+  <rect x="24" y="114" width="118" height="92" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+  <text x="83" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Original Data (D)</text>
+  <circle cx="52" cy="158" r="5" fill="#2563eb"/><circle cx="72" cy="176" r="5" fill="#dc2626"/>
+  <circle cx="94" cy="156" r="5" fill="#16a34a"/><circle cx="114" cy="182" r="5" fill="#2563eb"/>
+  <circle cx="62" cy="188" r="5" fill="#d97706"/><circle cx="106" cy="166" r="5" fill="#dc2626"/>
+
+  <!-- Bootstrap Sampling label + arrows -->
+  <line x1="142" y1="150" x2="210" y2="78" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="142" y1="160" x2="210" y2="148" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="142" y1="172" x2="210" y2="236" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text x="172" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Bootstrap</text>
+  <text x="172" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Sampling</text>
+
+  <!-- Bootstrap Samples -->
+  <rect x="214" y="54" width="126" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="277" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Bootstrap Sample 1</text>
+
+  <rect x="214" y="126" width="126" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="277" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Bootstrap Sample 2</text>
+
+  <text x="277" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#64748b">⋮</text>
+
+  <rect x="214" y="214" width="126" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="277" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Bootstrap Sample n</text>
+
+  <!-- Arrows to Decision Trees -->
+  <line x1="340" y1="76" x2="378" y2="76" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="340" y1="148" x2="378" y2="148" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="340" y1="236" x2="378" y2="236" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Models -->
+  <rect x="382" y="54" width="144" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="454" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model 1</text>
+  <text x="454" y="89" text-anchor="middle" font-size="10.5" fill="#92400e">(Decision Tree)</text>
+
+  <rect x="382" y="126" width="144" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="454" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model 2</text>
+  <text x="454" y="161" text-anchor="middle" font-size="10.5" fill="#92400e">(Decision Tree)</text>
+
+  <text x="454" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#64748b">⋮</text>
+
+  <rect x="382" y="214" width="144" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="454" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Model n</text>
+  <text x="454" y="249" text-anchor="middle" font-size="10.5" fill="#92400e">(Decision Tree)</text>
+
+  <!-- Aggregate -->
+  <path d="M 526 76 L 560 148" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 526 148 L 560 148" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 526 236 L 560 148" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <rect x="564" y="108" width="106" height="80" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="617" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Aggregate</text>
+  <text x="617" y="154" text-anchor="middle" font-size="10" fill="#6d28d9">Majority Vote /</text>
+  <text x="617" y="169" text-anchor="middle" font-size="10" fill="#6d28d9">Averaging</text>
+
+  <line x1="670" y1="148" x2="686" y2="148" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="688" y="118" width="60" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="718" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Final</text>
+  <text x="718" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Output</text>
+
+  <!-- Bottom note -->
+  <rect x="130" y="276" width="500" height="28" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="380" y="294" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">All models are trained in parallel (at the same time) on different bootstrap samples.</text>
+</svg>

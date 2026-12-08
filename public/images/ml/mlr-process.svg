@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Multiple Linear Regression (MLR) Process</text>
+
+  <!-- Step 1 -->
+  <rect x="16" y="48" width="136" height="186" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="34" cy="66" r="11" fill="#2563eb"/><text x="34" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="92" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Collect Data</text>
+  <text x="84" y="96" text-anchor="middle" font-size="10.5" fill="#334155">Collect training data</text>
+  <text x="84" y="112" text-anchor="middle" font-size="10.5" fill="#334155">with m examples:</text>
+  <rect x="34" y="130" width="100" height="52" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="84" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">(x₁, x₂, …, xₙ, y)</text>
+  <text x="84" y="170" text-anchor="middle" font-size="10" fill="#64748b">Multiple features</text>
+
+  <line x1="152" y1="141" x2="170" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="174" y="48" width="144" height="186" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="192" cy="66" r="11" fill="#475569"/><text x="192" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="252" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Create Matrices</text>
+  <text x="246" y="94" text-anchor="middle" font-size="10" fill="#475569">Add bias column of 1s</text>
+  <rect x="188" y="106" width="116" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="246" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">X = [1  x₁₁  x₁₂]</text>
+  <text x="246" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">    [1  x₂₁  x₂₂]</text>
+  <text x="246" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">    [1  xₘ₁  xₘ₂]</text>
+  <rect x="188" y="176" width="116" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="246" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">y = [y₁, y₂, …, yₘ]ᵀ</text>
+  <text x="246" y="211" text-anchor="middle" font-size="9.5" fill="#64748b">m × 1 target vector</text>
+
+  <line x1="318" y1="141" x2="336" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="340" y="48" width="140" height="186" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="358" cy="66" r="11" fill="#d97706"/><text x="358" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="422" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Compute θ</text>
+  <text x="410" y="96" text-anchor="middle" font-size="10.5" fill="#78350f">Using Normal Equation:</text>
+  <rect x="352" y="108" width="116" height="36" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="410" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">θ = (XᵀX)⁻¹ Xᵀy</text>
+  <rect x="366" y="154" width="88" height="62" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="410" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">θ = [θ₀]</text>
+  <text x="410" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">    [θ₁]</text>
+  <text x="410" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">    [θ₂]</text>
+
+  <line x1="480" y1="141" x2="498" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <rect x="502" y="48" width="136" height="186" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="520" cy="66" r="11" fill="#16a34a"/><text x="520" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="576" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Predict</text>
+  <text x="570" y="96" text-anchor="middle" font-size="10.5" fill="#166534">x_new = [1, x₁, x₂]</text>
+  <rect x="518" y="108" width="104" height="30" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+  <text x="570" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">ŷ = x_new · θ</text>
+  <!-- Tiny 3D plane sketch -->
+  <polygon points="526,204 560,164 622,168 588,208" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.4"/>
+  <circle cx="554" cy="182" r="3" fill="#0f172a"/><circle cx="586" cy="176" r="3" fill="#0f172a"/>
+  <circle cx="570" cy="196" r="3" fill="#0f172a"/>
+
+  <line x1="638" y1="141" x2="656" y2="141" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 5 -->
+  <rect x="660" y="48" width="104" height="186" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="678" cy="66" r="11" fill="#7c3aed"/><text x="678" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="724" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Evaluate</text>
+  <text x="712" y="102" text-anchor="middle" font-size="10" fill="#4c1d95">Error metrics:</text>
+  <text x="676" y="128" font-size="11.5" font-weight="700" fill="#5b21b6">• MSE</text>
+  <text x="676" y="150" font-size="11.5" font-weight="700" fill="#5b21b6">• RMSE</text>
+  <text x="676" y="172" font-size="11.5" font-weight="700" fill="#5b21b6">• MAE</text>
+  <text x="676" y="194" font-size="11.5" font-weight="700" fill="#5b21b6">• R² Score</text>
+</svg>

@@ -18,7 +18,9 @@ export function getTopicConcepts(topic: Topic): Concept[] {
 
 export function getSectionStats(section: Section, masteredIds: string[]) {
   const topicCount = section.topics.length;
-  const concepts = section.topics.flatMap(getTopicConcepts);
+  const concepts = section.topics
+    .flatMap(getTopicConcepts)
+    .filter((c) => c.blocks.length > 0);
   const conceptCount = concepts.length;
   const masteredCount = concepts.filter((c) => masteredIds.includes(c.id)).length;
   const progressPct =
@@ -28,9 +30,9 @@ export function getSectionStats(section: Section, masteredIds: string[]) {
 }
 
 export function getGlobalStats(sections: Section[], masteredIds: string[]) {
-  const allConcepts = sections.flatMap((s) =>
-    s.topics.flatMap(getTopicConcepts)
-  );
+  const allConcepts = sections
+    .flatMap((s) => s.topics.flatMap(getTopicConcepts))
+    .filter((c) => c.blocks.length > 0);
   const totalTopics = sections.reduce((sum, s) => sum + s.topics.length, 0);
   const totalConcepts = allConcepts.length;
   const masteredCount = allConcepts.filter((c) => masteredIds.includes(c.id)).length;

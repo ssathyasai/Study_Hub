@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <text x="330" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Kernel Trick: Mapping Non-Linear 2D Data into Higher Dimensions</text>
+
+  <!-- Left 2D Box -->
+  <rect x="20" y="48" width="210" height="172" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="125" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">2D Input Space (Non-Linear)</text>
+  <!-- Outer Red Ring -->
+  <circle cx="72" cy="94" r="6" fill="#dc2626"/>
+  <circle cx="116" cy="84" r="6" fill="#dc2626"/>
+  <circle cx="164" cy="92" r="6" fill="#dc2626"/>
+  <circle cx="192" cy="126" r="6" fill="#dc2626"/>
+  <circle cx="186" cy="172" r="6" fill="#dc2626"/>
+  <circle cx="144" cy="196" r="6" fill="#dc2626"/>
+  <circle cx="90" cy="192" r="6" fill="#dc2626"/>
+  <circle cx="56" cy="160" r="6" fill="#dc2626"/>
+  <circle cx="54" cy="124" r="6" fill="#dc2626"/>
+  <!-- Inner Blue Cluster -->
+  <circle cx="106" cy="122" r="6" fill="#2563eb"/>
+  <circle cx="136" cy="118" r="6" fill="#2563eb"/>
+  <circle cx="114" cy="152" r="6" fill="#2563eb"/>
+  <circle cx="144" cy="148" r="6" fill="#2563eb"/>
+  <circle cx="126" cy="136" r="6" fill="#2563eb"/>
+
+  <!-- Arrow: Kernel Trick -->
+  <line x1="244" y1="134" x2="334" y2="134" stroke="#0f172a" stroke-width="2.4"/>
+  <polygon points="342,134 331,128 331,140" fill="#0f172a"/>
+  <text x="292" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">Kernel</text>
+  <text x="292" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">Trick</text>
+
+  <!-- Right 3D Hyperplane Box -->
+  <rect x="356" y="48" width="284" height="172" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="498" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">3D Feature Space (Linearly Separable)</text>
+
+  <!-- 3D Axes -->
+  <line x1="400" y1="184" x2="400" y2="82" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="400,77 396,85 404,85" fill="#334155"/>
+  <line x1="400" y1="184" x2="612" y2="184" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="618,184 610,180 610,188" fill="#334155"/>
+  <line x1="400" y1="184" x2="366" y2="210" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- Separating Hyperplane -->
+  <polygon points="392,150 538,118 614,148 468,180" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8" opacity="0.82"/>
+  <text x="576" y="166" font-size="10.5" font-weight="700" fill="#15803d">Hyperplane</text>
+
+  <!-- Red Dots (lifted above hyperplane) -->
+  <circle cx="436" cy="100" r="5.5" fill="#dc2626"/>
+  <circle cx="478" cy="92" r="5.5" fill="#dc2626"/>
+  <circle cx="526" cy="96" r="5.5" fill="#dc2626"/>
+  <circle cx="574" cy="108" r="5.5" fill="#dc2626"/>
+  <circle cx="546" cy="122" r="5.5" fill="#dc2626"/>
+  <circle cx="468" cy="116" r="5.5" fill="#dc2626"/>
+  <circle cx="418" cy="126" r="5.5" fill="#dc2626"/>
+
+  <!-- Blue Dots (below hyperplane) -->
+  <circle cx="458" cy="196" r="5.5" fill="#2563eb"/>
+  <circle cx="496" cy="186" r="5.5" fill="#2563eb"/>
+  <circle cx="534" cy="196" r="5.5" fill="#2563eb"/>
+  <circle cx="480" cy="204" r="5.5" fill="#2563eb"/>
+  <circle cx="514" cy="202" r="5.5" fill="#2563eb"/>
+</svg>

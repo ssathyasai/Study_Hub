@@ -4359,17 +4359,539 @@ plt.show()`,
           id: 'ml-linear-regression',
           title: '3. Simple Linear Regression',
           description:
-            'Supervised algorithm for continuous targets: y = mx + c intuition, MSE cost & Gradient Descent derivation, Normal Equation, and scikit-learn code.',
-          tags: ['Linear Regression', 'Gradient Descent', 'Normal Equation', 'sklearn'],
-          concepts: [],
+            'Supervised algorithm for continuous targets: y = mx + c intuition, assumptions, MSE cost & Gradient Descent derivation, and Normal Equation.',
+          tags: ['Linear Regression', 'Gradient Descent', 'Normal Equation', 'MSE'],
+          concepts: [
+            {
+              id: 'ml-lr-overview',
+              title: 'Overview, Working, Example & Assumptions',
+              summary:
+                'Best-fit straight line y = mx + c for predicting continuous numeric outputs, training workflow, house price example, applications, and core assumptions.',
+              tags: ['Overview', 'Working', 'Assumptions', 'Applications'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Linear Regression?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Linear Regression** is a supervised learning algorithm used to predict a **continuous numerical output** by finding the best-fit straight line that describes the relationship between the input (independent variable) and output (dependent variable).',
+                },
+                {
+                  type: 'formula',
+                  label: 'Simple Linear Regression Equation',
+                  expression: 'y = mx + c',
+                },
+                {
+                  type: 'list',
+                  title: 'Equation Terms (Where)',
+                  items: [
+                    '**y:** Predicted output (dependent variable)',
+                    '**x:** Input feature (independent variable)',
+                    '**m:** Slope (weight)',
+                    '**c:** Intercept (bias)',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How Linear Regression Works',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/linear-regression-flow.svg',
+                  alt: 'How Linear Regression Works',
+                  title: 'How Linear Regression Works',
+                  caption: 'Training data (x, y) is fed into the Linear Regression algorithm to fit the best straight line, learn slope m and intercept c, and predict y_new for x_new.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Training Process',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Collect training data `(X, y)`.',
+                    'Choose a linear model: `y = mx + c`.',
+                    'Find the best values of `m` and `c` that minimize the error between actual and predicted values.',
+                    'Use the trained model to predict new values.',
+                    'Evaluate the model using metrics like **MSE**, **MAE**, and **R² Score**.',
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Goal of Linear Regression',
+                  text: 'Minimize the error between **predicted values** and **actual values**.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Worked Example (House Size vs Price)',
+                },
+                {
+                  type: 'table',
+                  title: 'Training Data',
+                  headers: ['Size (X)', 'Price (Y)'],
+                  rows: [
+                    ['1000', '50'],
+                    ['1500', '75'],
+                    ['2000', '100'],
+                    ['2500', '125'],
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Learned Model Equation',
+                  expression: 'y = 0.05x + 0',
+                },
+                {
+                  type: 'list',
+                  title: 'Prediction for a New House',
+                  items: [
+                    '**Input Size:** `1800 sq.ft`',
+                    '**Calculation:** `Predicted Price = 0.05 × 1800 + 0`',
+                    '**Predicted Price:** `90`',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Applications',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**House Price Prediction:** Predicting house prices based on size, location, number of rooms, etc.',
+                    '**Salary Prediction:** Predicting employee salary based on experience, skills, etc.',
+                    '**Demand Forecasting:** Predicting future demand for products or services.',
+                    '**Sales Forecasting:** Predicting future sales based on past sales and other factors.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Assumptions of Linear Regression',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Linearity:** Relationship between input (`X`) and output (`Y`) is linear.',
+                    '**Independence:** Observations (data points) are independent of each other.',
+                    '**Homoscedasticity:** Constant variance of errors (residuals) across all values of `X`.',
+                    '**No Multicollinearity:** Independent variables are not highly correlated with each other.',
+                    '**Normality of Residuals:** Residuals (errors) are approximately normally distributed.',
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-lr-math-gd',
+              title: 'Mathematics & Gradient Descent',
+              summary:
+                'Hypothesis, residual error, Mean Squared Error cost function J(θ₀, θ₁), partial derivatives, Gradient Descent update rule, numerical example, and notations.',
+              tags: ['Cost Function', 'MSE', 'Gradient Descent', 'Partial Derivatives'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Mathematics Behind Linear Regression',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/linear-regression-math-overview.svg',
+                  alt: 'Mathematics Behind Linear Regression (6-Step Framework)',
+                  title: 'Mathematics Behind Linear Regression (6-Step Framework)',
+                  caption: 'Overview of the 6 mathematical components: Hypothesis, Residual Error, MSE Cost Function, Partial Derivatives, Update Rule, and Objective.',
+                },
+                {
+                  type: 'heading',
+                  text: '1) Hypothesis',
+                },
+                {
+                  type: 'formula',
+                  label: 'Linear Hypothesis Function',
+                  expression: 'ŷ = θ_{0} + θ_{1}x',
+                },
+                {
+                  type: 'list',
+                  title: 'Parameters in Hypothesis',
+                  items: [
+                    '**`ŷ`:** Predicted value (output)',
+                    '**`x`:** Input feature',
+                    '**`θ₀`:** Intercept (bias)',
+                    '**`θ₁`:** Weight / slope (coefficient)',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '2) Error (Residual)',
+                },
+                {
+                  type: 'formula',
+                  label: 'Single-Example Error',
+                  expression: 'e = y - ŷ',
+                },
+                {
+                  type: 'formula',
+                  label: 'Error for Training Example (x⁽ⁱ⁾, y⁽ⁱ⁾)',
+                  expression: 'e^{(i)} = y^{(i)} - ŷ^{(i)}',
+                },
+                {
+                  type: 'heading',
+                  text: '3) Cost Function (MSE)',
+                },
+                {
+                  type: 'formula',
+                  label: 'Mean Squared Error Cost Function',
+                  expression: 'J(θ_{0}, θ_{1}) = \\frac{1}{2m} ∑_{i=1}^{m} (y^{(i)} - ŷ^{(i)})^{2}',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**`m`:** Number of training examples',
+                    '**Goal:** Minimize `J(θ₀, θ₁)`',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '4) Partial Derivatives',
+                },
+                {
+                  type: 'formula',
+                  label: 'Gradient with Respect to θ₀',
+                  expression: '\\frac{∂J}{∂θ_{0}} = \\frac{1}{m} ∑_{i=1}^{m} (ŷ^{(i)} - y^{(i)})',
+                },
+                {
+                  type: 'formula',
+                  label: 'Gradient with Respect to θ₁',
+                  expression: '\\frac{∂J}{∂θ_{1}} = \\frac{1}{m} ∑_{i=1}^{m} (ŷ^{(i)} - y^{(i)}) x^{(i)}',
+                },
+                {
+                  type: 'heading',
+                  text: '5) Update Rule & 6) Objective',
+                },
+                {
+                  type: 'formula',
+                  label: 'Gradient Descent Parameter Updates',
+                  expression: 'θ_{0} := θ_{0} - α(\\frac{∂J}{∂θ_{0}})  ,    θ_{1} := θ_{1} - α(\\frac{∂J}{∂θ_{1}})',
+                },
+                {
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Objective',
+                  text: 'Find optimal parameters **`θ₀`** and **`θ₁`** that make the Cost **`J(θ₀, θ₁)`** as small as possible.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Worked Numerical Example (Gradient Descent)',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/linear-regression-gd-example.svg',
+                  alt: 'Gradient Descent Numerical Example',
+                  title: 'Gradient Descent Numerical Example (Steps S1–S6)',
+                  caption: 'Step-by-step evaluation starting at θ₀ = 0, θ₁ = 1 on (1, 3) and (2, 5) with α = 0.01 and α = 0.1.',
+                },
+                {
+                  type: 'problem',
+                  number: 'Gradient Descent Numerical Example (m = 2)',
+                  question:
+                    'Given data points `(1, 3)` and `(2, 5)` (`m = 2`) with initial parameters `θ₀ = 0` and `θ₁ = 1`, execute Steps S1–S6 for learning rates `α = 0.01` and `α = 0.1`.',
+                  steps: [
+                    '(S1) Hypothesis: ŷ = θ₀ + θ₁x with θ₀ = 0, θ₁ = 1',
+                    '(S2) Prediction: For x = 1, ŷ = 0 + 1(1) = 1; For x = 2, ŷ = 0 + 1(2) = 2',
+                    '(S3) Error (e = y - ŷ): For x = 1, e = 3 - 1 = 2; For x = 2, e = 5 - 2 = 3',
+                    '(S4) Cost Function: J(θ₀, θ₁) = \\frac{1}{2 × 2} [(3 - 1)^{2} + (5 - 2)^{2}] = \\frac{1}{4}(4 + 9) = \\frac{13}{4} = 3.25',
+                    '(S5) Gradients: \\frac{∂J}{∂θ₀} = \\frac{(1 - 3) + (2 - 5)}{2} = -2.5;  \\frac{∂J}{∂θ₁} = \\frac{(1 - 3)(1) + (2 - 5)(2)}{2} = -4.0',
+                    '(S6a) Update (α = 0.01): θ₀ = 0 - 0.01(-2.5) = 0.025;  θ₁ = 1 - 0.01(-4) = 1.04',
+                    '(S6b) Update (α = 0.1): θ₀ = 0 - 0.1(-2.5) = 0.25;  θ₁ = 1 - 0.1(-4) = 1.4',
+                  ],
+                  answer: 'For α = 0.1, updated model is ŷ = 0.25 + 1.4x (Cost decreases from J(0, 1) = 3.25)',
+                },
+                {
+                  type: 'heading',
+                  text: 'Repeat Until Convergence',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Repeat steps **(S2) to (S6)** until cost **`J`** becomes minimum or changes very little.',
+                    'Then, we obtain the best **`θ₀`** and **`θ₁`** (the best-fit line).',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Notations Used',
+                  headers: ['Notation', 'Meaning'],
+                  rows: [
+                    ['m', 'Number of training examples'],
+                    ['x⁽ⁱ⁾', 'Input value of the i-th example'],
+                    ['y⁽ⁱ⁾', 'Actual output value of the i-th example'],
+                    ['ŷ⁽ⁱ⁾', 'Predicted output value of the i-th example'],
+                    ['e⁽ⁱ⁾', 'Error of the i-th example'],
+                    ['J(θ₀, θ₁)', 'Cost function'],
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-lr-normal-eq',
+              title: 'Normal Equation & Matrix Example',
+              summary:
+                'Closed-form matrix solution θ = (XᵀX)⁻¹Xᵀy to compute optimal parameters directly without iterative Gradient Descent.',
+              tags: ['Normal Equation', 'Matrix Algebra', 'Closed Form'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Normal Equation',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Closed-Form Solution',
+                  text: 'Instead of repeatedly updating **`θ`** using Gradient Descent, we can calculate the optimal parameters directly in one step using the **Normal Equation**.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Normal Equation Formula',
+                  expression: 'θ = (X^{T} X)^{-1} X^{T} y',
+                },
+                {
+                  type: 'table',
+                  title: 'Where (Matrix & Vector Dimensions)',
+                  headers: ['Notation', 'Meaning & Dimension'],
+                  rows: [
+                    ['X', 'Feature matrix (m × n)'],
+                    ['Y', 'Target value vector (m × 1)'],
+                    ['θ', 'Parameter vector (n × 1)'],
+                    ['m', 'Number of training examples'],
+                    ['n', 'Number of features (including bias column)'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Normal Equation Worked Matrix Example',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/normal-equation-example.svg',
+                  alt: 'Normal Equation Matrix Worked Example',
+                  title: 'Normal Equation Matrix Worked Example (Steps 1–6)',
+                  caption: 'Step-by-step matrix computation of Xᵀ, XᵀX, (XᵀX)⁻¹, Xᵀy, and θ ≈ [1, 2, 1]ᵀ to predict ŷ = 2204.',
+                },
+                {
+                  type: 'table',
+                  title: 'Example — Given Data',
+                  headers: ['Size (x₁)', 'Bedrooms (x₂)', 'Price (y)'],
+                  rows: [
+                    ['1000', '2', '50'],
+                    ['1200', '3', '60'],
+                    ['1500', '3', '75'],
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'Normal Equation Matrix Derivation (Steps 1–6)',
+                  question:
+                    'Using the given 3-row dataset (`Size x₁`, `Bedrooms x₂`, `Price y`), construct matrix `X = [Bias 1s, Size, Bedrooms]` and vector `y`, compute `θ = (XᵀX)⁻¹ Xᵀy`, and predict for `Size = 1100, Bedrooms = 2`.',
+                  steps: [
+                    'Step 1 (Create X and y): X = \\matrix{1 & 1000 & 2 ; 1 & 1200 & 3 ; 1 & 1500 & 3},  y = \\matrix{50 ; 60 ; 75}',
+                    'Step 2 (Compute X^{T}): X^{T} = \\matrix{1 & 1 & 1 ; 1000 & 1200 & 1500 ; 2 & 3 & 3}',
+                    'Step 3 (Compute X^{T}X): X^{T}X = \\matrix{3 & 3700 & 8 ; 3700 & 4690000 & 8700 ; 8 & 8700 & 22}',
+                    'Step 4 (Compute Inverse): (X^{T}X)^{-1} ≈ \\matrix{2.33 & -1 & -1 ; -1 & 0.5 & 0 ; -1 & 0 & 1}',
+                    'Step 5 (Compute X^{T}y): X^{T}y = \\matrix{185 ; 230000 ; 435}',
+                    'Step 6 (Compute θ = (X^{T}X)^{-1} X^{T}y): θ ≈ \\matrix{1 ; 2 ; 1}  ⇒  Model: ŷ = 1 + 2x_{1} + 1x_{2}',
+                    'Prediction (Size = 1100, Bedrooms = 2): ŷ = 1 + 2(1100) + 1(2) = 2204',
+                  ],
+                  answer: 'θ = [1, 2, 1]^{T}; ŷ = 2204',
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'ml-multiple-linear-regression',
           title: '4. Multiple Linear Regression (MLR)',
           description:
-            'Predict continuous targets using multiple features via hyperplane equations, matrix form y = Xθ, numerical example, and Python code.',
-          tags: ['MLR', 'Hyperplane', 'Matrix Form', 'sklearn'],
-          concepts: [],
+            'Predict continuous targets using multiple features via hyperplane equations, matrix form ŷ = Xθ, Normal Equation worked example, and key characteristics.',
+          tags: ['MLR', 'Hyperplane', 'Matrix Form', 'Normal Equation'],
+          concepts: [
+            {
+              id: 'ml-mlr-overview',
+              title: 'Overview, Process & Mathematical Formulation',
+              summary:
+                'Modeling a continuous target using two or more independent features via a best-fitting hyperplane, 5-step matrix pipeline, and Normal Equation formulation.',
+              tags: ['Overview', 'Hyperplane', 'Matrix Form', 'Process'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Multiple Linear Regression?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Multiple Linear Regression (MLR)** models the linear relationship between **one continuous dependent variable** and **two or more independent variables**.',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'It finds the **best-fitting hyperplane** that minimizes the error between actual and predicted values.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Example Setup (Predicting House Price)',
+                },
+                {
+                  type: 'list',
+                  title: 'Input Features',
+                  items: [
+                    '**`X₁`:** Size of the house (in sq.ft)',
+                    '**`X₂`:** Number of bedrooms',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Given House Dataset',
+                  headers: ['House', 'Size (X₁)', 'Bedrooms (X₂)', 'Price (y in lakhs)'],
+                  rows: [
+                    ['1', '1000', '2', '50'],
+                    ['2', '1200', '3', '60'],
+                    ['3', '1500', '3', '75'],
+                    ['4', '1800', '4', '90'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Model Equation',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'We want to learn **`θ₀`**, **`θ₁`**, and **`θ₂`** such that:',
+                },
+                {
+                  type: 'formula',
+                  label: 'House Price MLR Equation',
+                  expression: 'ŷ = θ_{0} + θ_{1}(Size) + θ_{2}(Bedrooms)',
+                },
+                {
+                  type: 'heading',
+                  text: 'Multiple Linear Regression Process',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/mlr-process.svg',
+                  alt: 'Multiple Linear Regression 5-Step Process',
+                  title: 'Multiple Linear Regression 5-Step Process',
+                  caption: '1. Collect Data -> 2. Create Matrices (with bias 1s) -> 3. Compute Parameters via Normal Equation -> 4. Predict -> 5. Evaluate (MSE, RMSE, MAE, R²).',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Collect Data:** Collect training data `(x₁, x₂, ..., xₙ, y)` with `m` examples.',
+                    '**Create Matrices:** Add a bias column of `1`s to construct feature matrix `X` and target vector `y`.',
+                    '**Compute Parameters:** Solve for `θ` directly using the Normal Equation `θ = (XᵀX)⁻¹ Xᵀy`.',
+                    '**Predict:** For a new example `x_new = [1, x₁, x₂]`, compute `ŷ = x_new · θ`.',
+                    '**Evaluate:** Measure error using metrics like **MSE**, **RMSE**, **MAE**, and **R² Score**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Mathematical Formulation',
+                },
+                {
+                  type: 'formula',
+                  label: '1. General MLR Prediction Formula',
+                  expression: 'ŷ = θ_{0} + θ_{1}x_{1} + θ_{2}x_{2} + … + θ_{n}x_{n}',
+                },
+                {
+                  type: 'formula',
+                  label: '2. Matrix Form',
+                  expression: 'ŷ = Xθ',
+                },
+                {
+                  type: 'formula',
+                  label: '3. Normal Equation (Closed-Form Solution)',
+                  expression: 'θ = (X^{T}X)^{-1} X^{T}y',
+                },
+                {
+                  type: 'table',
+                  title: 'Notations & Glossary',
+                  headers: ['Notation', 'Meaning & Dimension'],
+                  rows: [
+                    ['ŷ', 'Predicted value (output)'],
+                    ['x₁, x₂, …, xₙ', 'Input features (independent variables)'],
+                    ['θ₀', 'Intercept (bias)'],
+                    ['θ₁, θ₂, …, θₙ', 'Coefficients (weights) of features'],
+                    ['X', 'Feature matrix (m × (n + 1)), including bias column'],
+                    ['θ', 'Parameter vector ((n + 1) × 1)'],
+                    ['ŷ (vector)', 'Predicted value vector (m × 1)'],
+                    ['y', 'Target value vector (m × 1)'],
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-mlr-example',
+              title: 'Worked Example & Key Characteristics',
+              summary:
+                'Complete 4-house numerical example solving X and y matrices for θ = [-15.5, 0.08, 5.0]ᵀ, predicting 127.5 lakhs, and core MLR characteristics.',
+              tags: ['Worked Example', 'Normal Equation', 'Key Characteristics'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Worked Example (House Price Prediction)',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/mlr-math-example.svg',
+                  alt: 'Multiple Linear Regression Matrix Worked Example',
+                  title: 'Multiple Linear Regression Matrix Worked Example',
+                  caption: 'Feature matrix X (with bias 1s) and target vector y yield θ ≈ [-15.5, 0.08, 5.0]ᵀ and predicted price = 127.5 lakhs.',
+                },
+                {
+                  type: 'table',
+                  title: 'Given Data (4 Houses)',
+                  headers: ['House', 'Size (x₁ in sq.ft)', 'Bedrooms (x₂)', 'Price (y in lakhs)'],
+                  rows: [
+                    ['1', '1000', '2', '50'],
+                    ['2', '1200', '3', '60'],
+                    ['3', '1500', '3', '75'],
+                    ['4', '1800', '4', '90'],
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'MLR Normal Equation Worked Example',
+                  question:
+                    'Form matrix `X` (with bias column `1`s) and target vector `y`, state the Normal Equation solution `θ`, write the final equation, and predict price for `Size = 1600 sq.ft, Bedrooms = 3`.',
+                  steps: [
+                    'Feature Matrix X (with bias): X = \\matrix{1 & 1000 & 2 ; 1 & 1200 & 3 ; 1 & 1500 & 3 ; 1 & 1800 & 4}',
+                    'Target Vector y: y = \\matrix{50 ; 60 ; 75 ; 90}',
+                    'Normal Equation Solution: θ = \\matrix{θ₀ ; θ₁ ; θ₂} ≈ \\matrix{-15.5 ; 0.08 ; 5.0}',
+                    'Final Model Equation: ŷ = -15.5 + 0.08(Size) + 5.0(Bedrooms)',
+                    'Prediction (Size = 1600, Bedrooms = 3): ŷ = -15.5 + 0.08(1600) + 5.0(3) = -15.5 + 128 + 15 = 127.5',
+                  ],
+                  answer: 'Predicted Price = 127.5 lakhs',
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Characteristics of Multiple Linear Regression',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Models the relationship using a **hyperplane**.',
+                    'More features allow the model to capture more complex relationships.',
+                    'Captures the **combined effect** of all features simultaneously.',
+                    'Requires assumptions such as **linearity**, **independence**, **homoscedasticity**, and **no multicollinearity**.',
+                    'Can be solved directly in closed form using the **Normal Equation** (no iterations required).',
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'ml-polynomial-regression',
@@ -4381,9 +4903,368 @@ plt.show()`,
         {
           id: 'ml-logistic-regression',
           title: '6. Logistic Regression',
-          description: 'Logistic Regression.',
-          tags: ['Logistic Regression'],
-          concepts: [],
+          description:
+            'Binary classification with Sigmoid probability mapping, Decision Boundary, Binary Cross-Entropy (BCE) loss, worked Gradient Descent example, Odds/Logit/Likelihood terminology, and Python implementation.',
+          tags: ['Logistic Regression', 'Sigmoid', 'BCE Loss', 'Odds', 'Logit', 'Likelihood'],
+          concepts: [
+            {
+              id: 'ml-logreg-overview',
+              title: 'Overview, Sigmoid Function, Decision Boundary & Assumptions',
+              summary:
+                'Supervised classification predicting class probabilities in [0, 1] using linear combination z = WX + b passed through the Sigmoid function, decision threshold rules, and assumptions.',
+              tags: ['Overview', 'Sigmoid', 'Decision Boundary', 'Assumptions'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Logistic Regression?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Logistic Regression** is a supervised Machine Learning algorithm used for **classification problems**.',
+                    'It predicts the **probability** of a data point belonging to a particular class.',
+                    'Output is a probability strictly bounded between **`0` and `1`**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Why "Regression" in the Name?',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'First, Logistic Regression computes a linear equation similar to Linear Regression:',
+                },
+                {
+                  type: 'formula',
+                  label: 'Linear Combination Step',
+                  expression: 'z = W_{1}X_{1} + W_{2}X_{2} + … + W_{n}X_{n} + b',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Next, it passes `z` through the **Sigmoid Function** to convert it into a probability (`0` to `1`).',
+                },
+                {
+                  type: 'table',
+                  title: 'Notations in Linear Combination',
+                  headers: ['Notation', 'Meaning'],
+                  rows: [
+                    ['W', 'Weights (coefficients learned during training)'],
+                    ['X', 'Input features'],
+                    ['b', 'Bias (intercept term)'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Sigmoid Function',
+                },
+                {
+                  type: 'formula',
+                  label: 'Sigmoid Formula (where e = 2.718)',
+                  expression: 'σ(z) = \\frac{1}{1 + e^{-z}}',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/logistic-sigmoid-curve.svg',
+                  alt: 'Sigmoid Activation Function Curve and Decision Boundary',
+                  title: 'Sigmoid Activation Function & Threshold',
+                  caption: 'Maps any real value z ∈ (-∞, +∞) smoothly onto probabilities σ(z) ∈ (0, 1), passing through (0, 0.5).',
+                },
+                {
+                  type: 'heading',
+                  text: 'Decision Boundary & Decision Rule',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'After applying the Sigmoid function, we obtain probability **`p`**. The model applies a **threshold** (default **`0.5`**, adjustable if needed) to assign class **`0`** or **`1`**:',
+                },
+                {
+                  type: 'list',
+                  title: 'Decision Rule (Threshold = 0.5)',
+                  items: [
+                    '**If `p ≥ 0.5`:** Predict **`Class = 1`**',
+                    '**If `p < 0.5`:** Predict **`Class = 0`**',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Assumptions of Logistic Regression',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Binary Outcome:** Target variable is categorical (typically `0` or `1`).',
+                    '**Independence:** Observations are independent of each other.',
+                    '**Linearity:** Linear relationship between input features and **log-odds** of the outcome.',
+                    '**No Multicollinearity:** Independent variables are not highly correlated with each other.',
+                    '**Large Sample Size:** Sufficient training data is required for reliable parameter estimation.',
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-logreg-math-example',
+              title: 'Training, Prediction, Math Equations & Worked Example',
+              summary:
+                'End-to-end training loop vs prediction workflow, BCE cost function, Gradient Descent weight updates, and complete step-by-step worked example (Hours Studied x = 5, Pass y = 1).',
+              tags: ['Training Flow', 'BCE Loss', 'Gradient Descent', 'Worked Example'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Training Process vs Prediction Process',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/logistic-training-prediction-flow.svg',
+                  alt: 'Logistic Regression Training vs Prediction Flowcharts',
+                  title: 'Training Process & Prediction Process',
+                  caption: 'Training iterates forward pass, BCE loss, gradients, and weight updates; Prediction runs forward pass plus Decision Boundary thresholding.',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Training Process Steps',
+                  items: [
+                    'Load Training Data and initialize **Weights (`W`) & Bias (`b`)**.',
+                    'Calculate linear score `z = w₁x₁ + w₂x₂ + … + b`.',
+                    'Apply Sigmoid `σ(z) = 1 / (1 + e^{-z})` to obtain predicted probability `ŷ`.',
+                    'Calculate **Binary Cross-Entropy (BCE) Loss**.',
+                    'Compute gradients (`∂L/∂w`, `∂L/∂b`) and update weights & bias using Gradient Descent.',
+                    'Repeat for many epochs until convergence.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Prediction Process Steps',
+                  items: [
+                    'Take input features `(x₁, x₂, …, xₙ)`.',
+                    'Compute linear score `z = w₁x₁ + w₂x₂ + … + b`.',
+                    'Apply Sigmoid to get probability `p = σ(z)`.',
+                    'Apply Decision Boundary (`Threshold = 0.5`) to output **Predicted Class (`0` or `1`)**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Mathematical Equations',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/logistic-math-equations.svg',
+                  alt: 'Mathematical Equations of Logistic Regression',
+                  title: 'Core Mathematical Equations Summary',
+                  caption: 'Linear Equation, Sigmoid Function, Predicted Probability, Binary Cross-Entropy (BCE) Loss, and Gradient Descent Update Rules.',
+                },
+                {
+                  type: 'formula',
+                  label: '1. Linear Equation',
+                  expression: 'z = w_{1}x_{1} + w_{2}x_{2} + … + w_{n}x_{n} + b',
+                },
+                {
+                  type: 'formula',
+                  label: '2. Sigmoid Function & 3. Predicted Probability',
+                  expression: 'ŷ = σ(z) = \\frac{1}{1 + e^{-z}}',
+                },
+                {
+                  type: 'formula',
+                  label: '4. Binary Cross-Entropy (BCE) Loss',
+                  expression: 'L = -\\frac{1}{m} ∑_{i=1}^{m} [ y_{i} log(ŷ_{i}) + (1 - y_{i}) log(1 - ŷ_{i}) ]',
+                },
+                {
+                  type: 'list',
+                  title: 'Loss Terms (Where)',
+                  items: [
+                    '**`m`:** Number of training samples',
+                    '**`yᵢ`:** Actual label (`0` or `1`)',
+                    '**`ŷᵢ`:** Predicted probability',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: '5. Gradient Descent Update (α = learning rate)',
+                  expression: 'w_{j} := w_{j} - α \\frac{∂L}{∂w_{j}}  ,    b := b - α \\frac{∂L}{∂b}',
+                },
+                {
+                  type: 'heading',
+                  text: 'Worked Numerical Example (Hours Studied vs Pass)',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/logistic-gd-example.svg',
+                  alt: 'Logistic Regression Numerical Example Steps S2 to S9',
+                  title: 'Step-by-Step Numerical Example (x = 5, y = 1)',
+                  caption: 'Complete Gradient Descent forward pass, BCE loss (0.693), gradient calculation (-2.5, -0.5), and weight update for α = 0.1.',
+                },
+                {
+                  type: 'table',
+                  title: 'Given Input Example',
+                  headers: ['Feature / Target', 'Value'],
+                  rows: [
+                    ['Input (Hours Studied)', 'x = 5'],
+                    ['Actual Output (Pass)', 'y = 1'],
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'Logistic Regression Gradient Descent Example (S2–S9)',
+                  question:
+                    'Given `Hours Studied x = 5` and `Actual Output y = 1`, starting weights `w = 0.2, b = -1`, and learning rate `α = 0.1`, perform one complete forward pass, BCE loss evaluation, gradient calculation, and parameter update.',
+                  steps: [
+                    'S2 (Initialize Weights): w = 0.2, b = -1',
+                    'S3 (Calculate z): z = 0.2(5) + (-1) = 1 - 1 = 0',
+                    'S4 (Apply Sigmoid): ŷ = \\frac{1}{1 + e^{0}} = \\frac{1}{2} = 0.5',
+                    'S5 (Compare Answer): Actual y = 1 vs Predicted ŷ = 0.5 (not yet confident)',
+                    'S6 (BCE Loss): L = -[1 · log(0.5) + (1 - 1) log(1 - 0.5)] = -log(0.5) = 0.693',
+                    'S7 (Compute Gradients): ŷ - y = 0.5 - 1 = -0.5; \\frac{∂L}{∂w} = -0.5 × 5 = -2.5; \\frac{∂L}{∂b} = -0.5',
+                    'S8 (Update Weights, α = 0.1): w_{new} = 0.2 - 0.1(-2.5) = 0.45; b_{new} = -1 - 0.1(-0.5) = -0.95',
+                    'S9 (Repeat): Repeat for remaining inputs and epochs until convergence',
+                  ],
+                  answer: 'w_new = 0.45, b_new = -0.95 (BCE Loss before update = 0.693)',
+                },
+              ],
+            },
+            {
+              id: 'ml-logreg-terminology-code',
+              title: 'Key Terminology (Odds, Logit, Likelihood) & Python Code',
+              summary:
+                'Odds, Log Odds (Logit), Likelihood Function, Log-Likelihood intuition and formulas, plus complete Scikit-Learn LogisticRegression implementation.',
+              tags: ['Odds', 'Log Odds', 'Logit', 'Likelihood', 'Log-Likelihood', 'Python'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Key Terminology in Logistic Regression',
+                },
+                {
+                  type: 'heading',
+                  text: '1. Odds',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Meaning:** Odds compare the probability of an event happening to the probability of it **not** happening.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Odds Formula',
+                  expression: 'Odds = \\frac{p}{1 - p}',
+                },
+                {
+                  type: 'problem',
+                  number: 'Odds Example (p = 0.8)',
+                  question: 'If event probability is `p = 0.8`, calculate the Odds and interpret the result.',
+                  steps: [
+                    'Substitute p = 0.8: Odds = \\frac{0.8}{1 - 0.8} = \\frac{0.8}{0.2} = 4',
+                  ],
+                  answer: 'Odds = 4 (The event is 4 times more likely to happen than not happen)',
+                },
+                {
+                  type: 'heading',
+                  text: '2. Log Odds (Logit)',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Meaning:** Log odds (also called the **Logit** function) is the logarithm of the odds.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Log Odds Formula & Logistic Linear Relationship',
+                  expression: 'LogOdds = log(\\frac{p}{1 - p}) = W^{T}X + b',
+                },
+                {
+                  type: 'list',
+                  title: 'Interpretation of Log Odds',
+                  items: [
+                    'Converts bounded probabilities (`0 ≤ p ≤ 1`) into unbounded odds scores ranging from **`-∞` to `+∞`**.',
+                    'Connects a linear combination `WᵀX + b` directly to probability `p`.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '3. Likelihood Function',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Meaning:** Measures how likely the model parameters `(w, b)` are to produce the observed training data.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Likelihood Function Formula',
+                  expression: 'L(w, b) = ∏_{i=1}^{n} p(x_{i})^{y_{i}} (1 - p(x_{i}))^{1 - y_{i}}',
+                },
+                {
+                  type: 'list',
+                  title: 'Terms & Interpretation',
+                  items: [
+                    '**`pᵢ`:** Predicted probability for sample `i`',
+                    '**`yᵢ`:** Actual class label (`0` or `1`)',
+                    '**`n`:** Number of training examples',
+                    '**Interpretation:** Higher likelihood means the model assigns higher probability to the actual observed labels.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '4. Log-Likelihood',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Meaning:** The logarithm of the likelihood function.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Log-Likelihood Formula',
+                  expression: 'log L(w, b) = ∑_{i=1}^{n} [ y_{i} log(p_{i}) + (1 - y_{i}) log(1 - p_{i}) ]',
+                },
+                {
+                  type: 'list',
+                  title: 'Why Log-Likelihood Is Useful?',
+                  items: [
+                    'Converts **multiplication (`∏`) into addition (`∑`)**.',
+                    'Makes gradient optimization mathematically simpler.',
+                    'Prevents **numerical underflow** caused by multiplying many very small probabilities.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Code Implementation (Scikit-Learn)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Binary Classification with StandardScaler and LogisticRegression',
+                  code: `import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# 1. Load sample dataset (binary classification)
+data = load_breast_cancer()
+X, y = data.data, data.target
+
+# 2. Split into training (80%) and testing (20%) sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 3. Scale features (important for gradient-based solvers)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# 4. Initialize and train the model
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+# 5. Make predictions and evaluate
+y_pred = model.predict(X_test)
+y_prob = model.predict_proba(X_test)[:, 1]  # Probability of class 1
+
+print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+print("\\nClassification Report:\\n", classification_report(y_test, y_pred))`,
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'ml-knn',
@@ -4409,9 +5290,435 @@ plt.show()`,
         {
           id: 'ml-svm',
           title: '10. Support Vector Machine',
-          description: 'Support Vector Machine (SVM).',
-          tags: ['SVM'],
-          concepts: [],
+          description:
+            'Hyperplane, Margin, Support Vectors, Kernel Trick, 4 Kernel Types, C & Gamma parameters, Hard vs Soft Margin, Training/Prediction workflows, Scikit-learn code, and Applications.',
+          tags: ['SVM', 'Hyperplane', 'Support Vectors', 'Kernel Trick', 'RBF', 'Hard & Soft Margin'],
+          concepts: [
+            {
+              id: 'ml-svm-overview-terminology',
+              title: 'SVM Overview, Why SVM & Key Terminologies',
+              summary:
+                'Supervised SVM definition, key points, why SVM works well, SVM Components diagram, and the 5 core terminologies (Hyperplane, Margin, Support Vectors, Classes, Kernel Function).',
+              difficulty: 'Intermediate',
+              estimatedMinutes: 5,
+              tags: ['SVM', 'Hyperplane', 'Margin', 'Support Vectors'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Support Vector Machine (SVM)',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Support Vector Machine (SVM)** is a supervised Machine Learning algorithm used for **classification** and **regression**. It finds the best boundary (**hyperplane**) that separates different classes with the **maximum margin**.',
+                },
+                {
+                  type: 'list',
+                  title: 'Key Points',
+                  items: [
+                    'Mainly used for **Classification**.',
+                    'Finds the **optimal hyperplane** to separate classes.',
+                    'Maximizes the **margin** between classes.',
+                    'Works well with **high-dimensional data**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Why SVM?',
+                },
+                {
+                  type: 'table',
+                  title: 'Advantages of SVM',
+                  headers: ['Strength', 'Explanation'],
+                  rows: [
+                    ['**1. High Accuracy**', 'Creates an optimal decision boundary for better classification.'],
+                    ['**2. Effective in High Dimensions**', 'Works well even when the number of features is large.'],
+                    ['**3. Handles Non-Linear Data**', 'Uses kernel functions to separate complex non-linear data.'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'SVM Components',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/svm-components.svg',
+                  alt: 'SVM Components showing Hyperplane (Decision Boundary), Margin band, Support Vectors, and X1/X2 classes',
+                  title: 'SVM Components: Hyperplane, Margin & Support Vectors',
+                  caption:
+                    'Optimal hyperplane maximizes the margin between the nearest data points (Support Vectors) of both classes.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Terminologies – SVM',
+                },
+                {
+                  type: 'table',
+                  title: 'SVM Core Terminologies',
+                  headers: ['Terminology', 'Meaning'],
+                  rows: [
+                    ['**1. Hyperplane**', 'Boundary used to separate different classes (a line in 2D and a hyperplane in higher dimensions).'],
+                    ['**2. Margin**', 'Distance between the hyperplane and the nearest data points. SVM tries to maximize this distance.'],
+                    ['**3. Support Vectors**', 'Data points closest to the hyperplane; they directly determine the position of the decision boundary.'],
+                    ['**4. Classes**', 'Different groups or categories in the dataset that SVM separates.'],
+                    ['**5. Kernel Function**', 'Maps data into a higher-dimensional space to separate data that cannot be divided by a straight boundary.'],
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-svm-kernels',
+              title: 'Kernel Trick & Types of Kernels',
+              summary:
+                'What a Kernel is, why it is needed, Kernel Trick concept diagram, and the 4 kernel types (Linear, Polynomial, RBF/Gaussian, Sigmoid) with dataset examples.',
+              difficulty: 'Intermediate',
+              estimatedMinutes: 6,
+              tags: ['Kernel Trick', 'Linear', 'Polynomial', 'RBF', 'Sigmoid'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Kernel Trick',
+                },
+                {
+                  type: 'list',
+                  title: 'What Is a Kernel?',
+                  items: [
+                    'Measures similarity between data points.',
+                    'Helps SVM work with data in higher-dimensional spaces **without explicitly transforming it**.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Why Is Kernel Needed?',
+                  items: [
+                    'Real-world data may not be linearly separable.',
+                    'Higher-dimensional mapping can make complex data separable.',
+                    'Helps create **non-linear decision boundaries**.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Kernel Trick Concept',
+                  items: [
+                    '**Original Data**: Not linearly separable in 2D.',
+                    '**Kernel Trick**: Computes similarity as if data were mapped to higher dimensions.',
+                    '**Result**: Data becomes separable using a linear hyperplane in that higher-dimensional space.',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/svm-kernel-trick.svg',
+                  alt: 'Kernel Trick transforming non-linearly separable 2D data into linearly separable 3D feature space with a hyperplane',
+                  title: 'Kernel Trick Mapping (2D to 3D)',
+                  caption:
+                    'Non-linear 2D data becomes linearly separable by a plane once mapped into higher dimensions.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Types of Kernels',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/svm-kernel-types.svg',
+                  alt: 'Four types of SVM kernels: 1. Linear Kernel, 2. Polynomial Kernel, 3. RBF (Gaussian) Kernel, 4. Sigmoid Kernel',
+                  title: 'Types of SVM Kernels',
+                  caption:
+                    'Comparison of Linear, Polynomial, RBF (Gaussian), and Sigmoid decision boundaries.',
+                },
+                {
+                  type: 'table',
+                  title: 'SVM Kernel Types & Use-Case Datasets',
+                  headers: ['Kernel', 'How It Separates', 'Example Datasets'],
+                  rows: [
+                    [
+                      '**1. Linear Kernel**',
+                      'Uses a straight decision boundary to separate classes.',
+                      'Spam and Ham email classification.',
+                    ],
+                    [
+                      '**2. Polynomial Kernel**',
+                      'Uses curved boundaries to classify data with polynomial patterns.',
+                      'Student Pass/Fail based on study hours and attendance.',
+                    ],
+                    [
+                      '**3. RBF (Gaussian) Kernel**',
+                      'Handles complex, non-linear patterns where a straight boundary cannot separate classes.',
+                      '**Dataset 1 (Handwritten Digits)**: Pixel values to classify digits (`0–9`). **Dataset 2 (Breast Cancer)**: Tumor radius, texture, area to predict Benign vs Malignant.',
+                    ],
+                    [
+                      '**4. Sigmoid Kernel**',
+                      'Uses a decision boundary inspired by neural network activation.',
+                      '**Dataset 1 (Loan Approval)**: Income, credit score, loan amount (Approved/Rejected). **Dataset 2 (Customer Churn)**: Age, usage, monthly charges (Stay/Leave).',
+                    ],
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Which Kernel Is Used Most?',
+                  text: '**RBF (Gaussian) Kernel** is the most commonly used kernel because it handles a wide variety of complex, non-linear datasets and works well in many real-world SVM applications.',
+                },
+              ],
+            },
+            {
+              id: 'ml-svm-c-gamma',
+              title: 'C Parameter & Gamma (γ) Parameter in SVM',
+              summary:
+                'Regularization parameter C and RBF Gamma (γ) tradeoffs on margin, bias, variance, overfitting/underfitting, with Scikit-learn code.',
+              difficulty: 'Intermediate',
+              estimatedMinutes: 5,
+              tags: ['C Parameter', 'Gamma', 'Overfitting', 'Underfitting', 'Bias-Variance'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'C Parameter in SVM',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**C** is a **regularization parameter** that controls how much penalty SVM gives for misclassification.',
+                },
+                {
+                  type: 'list',
+                  title: 'High C (Large Value) vs Low C (Small Value)',
+                  items: [
+                    '**High C (Large Value)**: Tries to avoid misclassification as much as possible → creates a **smaller margin**, may memorize training data → **Result: Overfitting**.',
+                    '**Low C (Small Value)**: Allows some misclassification → creates a **wider margin**, may fail to capture important patterns → **Result: Underfitting**.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Effect of C on Model',
+                  headers: ['C Value', 'Margin', 'Bias', 'Variance', 'Result'],
+                  rows: [
+                    ['**High C**', 'Smaller margin', 'Low', 'High', 'Overfitting'],
+                    ['**Low C**', 'Wider margin', 'High', 'Low', 'Underfitting'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Gamma (γ) Parameter in SVM',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Gamma (`γ`)** is a parameter used in the **RBF Kernel** that controls the shape or complexity of the decision boundary.',
+                },
+                {
+                  type: 'list',
+                  title: 'High Gamma vs Low Gamma',
+                  items: [
+                    '**High Gamma (Large Value)**: Each point influences only nearby points → creates a **complex decision boundary** → **Result: Overfitting**.',
+                    '**Low Gamma (Small Value)**: Each point influences a larger area → creates a **smoother decision boundary** → **Result: Underfitting**.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Effect of Gamma on Model',
+                  headers: ['Gamma Value', 'Bias', 'Variance', 'Result'],
+                  rows: [
+                    ['**High**', 'Low', 'High', 'Overfitting'],
+                    ['**Low**', 'High', 'Low', 'Underfitting'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How Gamma and C Are Used in Python (Scikit-learn)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  filename: 'svm_gamma_c.py',
+                  code: `from sklearn.svm import SVC
+
+# High Gamma - Complex boundary
+model_high = SVC(kernel='rbf', gamma=10, C=1)
+
+# Low Gamma - Smooth boundary
+model_low = SVC(kernel='rbf', gamma=0.01, C=1)
+
+# Train both models
+model_high.fit(X_train, y_train)
+model_low.fit(X_train, y_train)`,
+                },
+              ],
+            },
+            {
+              id: 'ml-svm-hard-soft-margin',
+              title: 'Hard Margin vs Soft Margin in SVM',
+              summary:
+                'Difference between Hard Margin and Soft Margin with visual margin diagrams, Python examples, and the role of C & GridSearchCV.',
+              difficulty: 'Intermediate',
+              estimatedMinutes: 5,
+              tags: ['Hard Margin', 'Soft Margin', 'Outliers', 'GridSearchCV'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Hard Margin vs Soft Margin in SVM',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'SVM finds the best hyperplane to separate classes with the maximum margin. The main difference between **Hard Margin** and **Soft Margin** is **how they handle misclassified points**.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Hard Margin',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Does **not** allow misclassification.',
+                    'Requires **perfectly separable data**.',
+                    'Highly **sensitive to outliers**.',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/svm-hard-margin.svg',
+                  alt: 'Hard Margin SVM showing strict separation between Class +1 and Class -1 with no points inside the margin',
+                  title: 'Hard Margin in SVM',
+                  caption:
+                    'Strict linear separation where zero points are permitted inside the margin or on the wrong side.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Soft Margin',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Allows some misclassification**.',
+                    'Works with **overlapping data**.',
+                    '**Less sensitive to outliers**.',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/svm-soft-margin.svg',
+                  alt: 'Soft Margin SVM showing Class +1 and Class -1 with circled misclassified points allowed inside the margin',
+                  title: 'Soft Margin in SVM',
+                  caption:
+                    'Permits selected points inside the margin or misclassified to maintain a wider, more generalizable boundary.',
+                },
+                {
+                  type: 'heading',
+                  text: 'How to Use Hard and Soft Margin in Python',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  filename: 'svm_margins.py',
+                  code: `from sklearn import svm
+
+# 1. Hard Margin SVM (Very high C - avoids misclassification)
+model_hard = svm.SVC(kernel='linear', C=1e10)
+model_hard.fit(X_train, y_train)
+y_pred = model_hard.predict(X_test)
+
+# 2. Soft Margin SVM (Moderate C - allows some misclassification)
+model_soft = svm.SVC(kernel='linear', C=1.0)
+model_soft.fit(X_train, y_train)
+y_pred = model_soft.predict(X_test)`,
+                },
+                {
+                  type: 'list',
+                  title: 'Role of C in Soft Margin',
+                  items: [
+                    '**High C (`1000`)**: Less error allowed, smaller margin.',
+                    '**Low C (`0.1`)**: More errors allowed, larger margin.',
+                    '**Tuning**: `C` can be tuned using `GridSearchCV` with cross-validation.',
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-svm-working-code-apps',
+              title: 'SVM Working, Scikit-Learn Code & Applications',
+              summary:
+                'Step-by-step SVM Training & Prediction workflows, complete Iris Scikit-learn implementation with support vectors inspection, and SVM applications.',
+              difficulty: 'Beginner',
+              estimatedMinutes: 5,
+              tags: ['Training Workflow', 'Prediction Workflow', 'Scikit-learn', 'Applications'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'SVM – Training Workflow',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Goal**: Find the best hyperplane with maximum margin.',
+                },
+                {
+                  type: 'list',
+                  title: 'Training Steps (1 to 7)',
+                  items: [
+                    '**1. Input Data**: Takes training features (`X`) and labels (`y`).',
+                    '**2. Choose Kernel**: Selects Linear, Polynomial, RBF, or Sigmoid.',
+                    '**3. Optimization**: Finds the best hyperplane with maximum margin.',
+                    '**4. Find Support Vectors**: Identifies points closest to the boundary.',
+                    '**5. Calculate Parameters**: Determines weights (`w`), bias (`b`), and coefficients (`α`).',
+                    '**6. Store Model**: Stores parameters such as support vectors, coefficients, bias, and kernel type.',
+                    '**7. Training Complete**: Model is ready to predict new data.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'SVM – Prediction Workflow',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Goal**: Predict the class of a new unseen data point.',
+                },
+                {
+                  type: 'list',
+                  title: 'Prediction Steps (1 to 5)',
+                  items: [
+                    '**1. Input New Data**: Takes a new sample (`X_new`).',
+                    '**2. Compute Decision Function**: Calculates the score using the trained model.',
+                    '**3. Determine Class**: Positive score → `+1`; Negative score → `−1`.',
+                    '**4. Prediction Output**: Returns the predicted class label.',
+                    '**5. Visualization (Optional)**: Shows the new point relative to the decision boundary.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'SVM Code (Python – Scikit-learn)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  filename: 'svm_iris.py',
+                  code: `from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# Load and split data
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create and train model
+model = SVC(kernel='rbf', C=1, gamma='scale')
+model.fit(X_train, y_train)
+
+# Predict and evaluate
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+# View support vectors
+print("Support Vectors:", model.support_vectors_)`,
+                },
+                {
+                  type: 'list',
+                  title: 'Applications of SVM',
+                  items: [
+                    '**1. Spam Detection**: Classifies emails as Spam or Ham.',
+                    '**2. Image Classification**: Classifies images such as Cat or Dog.',
+                    '**3. Medical Diagnosis**: Predicts diseases using patient data, such as cancer diagnosis.',
+                  ],
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'ml-naive-bayes',
@@ -4421,71 +5728,1323 @@ plt.show()`,
           concepts: [],
         },
         {
-          id: 'ml-gradient-boosting',
-          title: '12. Gradient Boosting',
-          description: 'Gradient Boosting.',
-          tags: ['Gradient Boosting'],
-          concepts: [],
-        },
-        {
-          id: 'ml-xgboost',
-          title: '13. XGBoost',
-          description: 'XGBoost.',
-          tags: ['XGBoost'],
-          concepts: [],
-        },
-        {
-          id: 'ml-adaboost',
-          title: '14. AdaBoost',
-          description: 'AdaBoost.',
-          tags: ['AdaBoost'],
-          concepts: [],
+          id: 'ml-ensemble-learning',
+          title: '12. Ensemble Learning',
+          description:
+            'Overview, Bagging, Boosting, AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost, and Stacking.',
+          tags: [
+            'Ensemble Learning',
+            'Bagging',
+            'Boosting',
+            'AdaBoost',
+            'Gradient Boosting',
+            'XGBoost',
+            'LightGBM',
+            'CatBoost',
+            'Stacking',
+          ],
+          concepts: [
+            {
+              id: 'ml-ensemble-overview',
+              title: 'Ensemble Learning Overview',
+              summary:
+                'Combining predictions from multiple models to achieve higher accuracy, robustness, and generalization through Bagging, Boosting, and Stacking.',
+              tags: ['Overview', 'Bagging', 'Boosting', 'Stacking'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Ensemble Learning?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Ensemble Learning** is a machine learning technique that combines predictions from **multiple models** to make a better, more accurate, and more robust final prediction.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why Ensemble Learning Came?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'A single model may suffer from **underfitting** or **overfitting**.',
+                    'Different models make different errors on different regions of the data.',
+                    'Combining predictions from multiple models reduces overall errors and improves **generalization** on unseen data.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How Does Ensemble Learning Work?',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-how-it-works.svg',
+                  alt: 'How Ensemble Learning Works',
+                  title: 'How Ensemble Learning Works',
+                  caption: 'Training Data is used to train multiple base models whose individual predictions are combined via Voting or Averaging into the Final Prediction.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Points',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Improved Accuracy:** Combining predictions produces higher accuracy than an individual model alone.',
+                    '**More Robust:** Reduces variance and minimizes the impact of noisy predictions from any single model.',
+                    '**Leverages Diversity:** Different models (or models trained on different subsets of data) capture complementary patterns.',
+                    '**Better Generalization:** Performs reliably on unseen test datasets rather than memorizing training noise.',
+                    '**Flexible:** Applicable to both **Classification** (voting) and **Regression** (averaging).',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Common Ensemble Methods',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-methods.svg',
+                  alt: 'Three Core Ensemble Methods: Bagging, Boosting, and Stacking',
+                  title: 'Three Core Ensemble Methods: Bagging, Boosting, and Stacking',
+                  caption: 'Bagging trains models in parallel, Boosting trains weak learners sequentially to fix errors, and Stacking uses a meta-model to combine diverse base learners.',
+                },
+                {
+                  type: 'table',
+                  title: 'Comparison of Common Ensemble Methods',
+                  headers: ['Method', 'How Models Are Trained', 'Primary Goal', 'Popular Examples'],
+                  rows: [
+                    ['1. Bagging (Bootstrap Aggregating)', 'Multiple models trained independently in parallel on random bootstrap subsets', 'Reduce variance and prevent overfitting', 'Random Forest, BaggingClassifier'],
+                    ['2. Boosting', 'Models trained sequentially, each correcting the errors of previous models', 'Reduce bias and turn weak learners into a strong learner', 'AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost'],
+                    ['3. Stacking', 'Multiple diverse base models (Level-0) feed predictions into a Meta-Model (Level-1)', 'Leverage strengths of heterogeneous model families', 'StackingClassifier, StackingRegressor'],
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-bagging',
+              title: 'Bagging (Bootstrap Aggregating)',
+              summary:
+                'Parallel ensemble technique using bootstrap sampling with replacement and aggregation (voting or averaging) to reduce variance and stabilize high-variance models.',
+              tags: ['Bagging', 'Bootstrap Sampling', 'OOB', 'Variance Reduction'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Meaning of Bagging',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Bootstrap:** Creating multiple random datasets from the original dataset using **sampling with replacement**.',
+                    '**Aggregating:** Combining predictions from multiple models to get the final prediction.',
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Bagging (Bootstrap Aggregating)** is an ensemble technique where multiple models are trained independently in **parallel** on different random bootstrap samples of the training data, and their predictions are combined.',
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Goal of Bagging',
+                  text: 'Reduce **overfitting (high variance)** and improve model stability on unseen data.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Working of Bagging',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-bagging-working.svg',
+                  alt: 'Working of Bagging',
+                  title: 'Working of Bagging',
+                  caption: 'Original Training Data goes through Bootstrap Sampling (with replacement) to train multiple models in parallel, followed by Voting/Averaging.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why Bagging Was Introduced',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Many machine learning models (especially **unpruned Decision Trees**) suffer from **high variance**, meaning small changes in the training set produce very different models.',
+                },
+                {
+                  type: 'list',
+                  title: 'Problems with High Variance Models',
+                  items: [
+                    'Model overfits the training data (including noise).',
+                    'Performs poorly on unseen test data.',
+                    'Small changes in training data create completely different models.',
+                    'Predictions become unstable and unreliable.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Concepts in Bagging',
+                },
+                {
+                  type: 'heading',
+                  text: '1. Bootstrap Sampling',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Bootstrap sampling** is a technique to create new training datasets by sampling from the original dataset **with replacement**.',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-bootstrap-sampling.svg',
+                  alt: 'Bootstrap Sampling with Replacement',
+                  title: 'Bootstrap Sampling with Replacement',
+                  caption: 'Drawing N samples with replacement produces a new dataset of size N where some samples appear multiple times and others are omitted.',
+                },
+                {
+                  type: 'list',
+                  title: 'Bootstrap Sampling Example (Original Dataset: {1, 2, 3, 4, 5})',
+                  items: [
+                    '**Bootstrap Sample 1 (Model 1):** `{1, 2, 2, 4, 5}`',
+                    '**Bootstrap Sample 2 (Model 2):** `{1, 3, 3, 4, 5}`',
+                    '**Bootstrap Sample 3 (Model 3):** `{2, 2, 3, 4, 4}`',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Important Observations',
+                  items: [
+                    'Each bootstrap sample has the same size `N` as the original dataset.',
+                    'Some observations appear **multiple times** due to replacement.',
+                    'Some observations may **not appear at all** in a given sample.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '2. Sampling with Replacement',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'After picking a sample from the original pool, it is **put back** before drawing the next sample.',
+                    'The same sample can be selected multiple times within one bootstrap dataset, so duplicates are normal.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '3. Out-of-Bag (OOB) Samples',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Out-of-Bag (OOB) samples** are the data points from the original dataset that were **not selected** in a particular bootstrap sample (~36.8% on average). They are useful for testing model performance without needing a separate validation dataset.',
+                },
+                {
+                  type: 'list',
+                  title: 'OOB Example',
+                  items: [
+                    '**Original Dataset:** `{1, 2, 3, 4, 5}`',
+                    '**Model 1 Bootstrap Sample:** `{1, 2, 2, 4, 5}`',
+                    '**OOB Sample for Model 1:** `{3}`',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Training in Bagging (Parallel Execution)',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-bagging-training.svg',
+                  alt: 'Training Multiple Decision Trees in Parallel',
+                  title: 'Training Multiple Decision Trees in Parallel',
+                  caption: 'Each bootstrap sample trains an independent Decision Tree concurrently; final outputs are aggregated across all trees.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Combining Predictions in Bagging',
+                },
+                {
+                  type: 'list',
+                  title: '1. Majority Voting (Classification)',
+                  items: [
+                    'Each model votes for one class label, and the most frequent class wins.',
+                    '**Model 1 Prediction:** Cat',
+                    '**Model 2 Prediction:** Dog',
+                    '**Model 3 Prediction:** Dog',
+                    '**Final Prediction:** **Dog**',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: '2. Averaging (Regression)',
+                  items: [
+                    'Take the arithmetic mean of predictions across all models.',
+                    '**Model 1 Prediction:** `100`',
+                    '**Model 2 Prediction:** `120`',
+                    '**Model 3 Prediction:** `110`',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Regression Averaging Calculation',
+                  expression: 'Final Prediction = \\frac{100 + 120 + 110}{3} = 110',
+                },
+                {
+                  type: 'heading',
+                  text: 'Bagging Code (Classification & Regression)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Scikit-Learn BaggingClassifier and BaggingRegressor',
+                  code: `from sklearn.datasets import load_iris, load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import BaggingClassifier, BaggingRegressor
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+from sklearn.metrics import accuracy_score, mean_squared_error
+
+# 1. Classification
+data = load_iris()
+X, y = data.data, data.target
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Define Bagging Model
+model = BaggingClassifier(
+    estimator=DecisionTreeClassifier(),
+    n_estimators=10,
+    oob_score=True,
+    random_state=42,
+)
+
+# Train
+model.fit(X_train, y_train)
+
+# Predict and Evaluate
+y_pred = model.predict(X_test)
+print("Bagging Classification Accuracy:", accuracy_score(y_test, y_pred))
+print("OOB Score:", model.oob_score_)
+
+# 2. Regression
+reg_data = load_diabetes()
+X_r, y_r = reg_data.data, reg_data.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg_model = BaggingRegressor(
+    estimator=DecisionTreeRegressor(),
+    n_estimators=10,
+    random_state=42,
+)
+reg_model.fit(Xr_train, yr_train)
+yr_pred = reg_model.predict(Xr_test)
+print("Bagging Regression MSE:", mean_squared_error(yr_test, yr_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-boosting',
+              title: 'Boosting',
+              summary:
+                'Sequential ensemble technique where each weak learner focuses on samples misclassified by earlier models, minimizing bias through weighted errors and learning rates.',
+              tags: ['Boosting', 'Weak Learners', 'Sequential Learning', 'Learning Rate'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Boosting?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Boosting** is an ensemble learning technique where multiple **weak learners** are trained **sequentially**, and each new model focuses on correcting the errors made by previous models.',
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Goal of Boosting',
+                  text: 'Improve prediction accuracy by reducing **errors (bias)** and turning weak learners into a strong learner.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Sequential Learning',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Unlike Bagging (where models are trained in parallel), models in Boosting are trained **one after another** because each model depends on the mistakes made by the previous one.',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-boosting-sequential.svg',
+                  alt: 'Sequential Learning in Boosting',
+                  title: 'Sequential Learning in Boosting',
+                  caption: 'Errors from Model 1 guide Model 2, whose remaining errors guide Model 3, sequentially combining into a strong final prediction.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Step-by-Step Boosting Process',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Assign **equal weights** to all training data points.',
+                    'Train the first **weak learner** on the weighted dataset.',
+                    'Evaluate predictions and identify misclassified data points.',
+                    'Increase weights of misclassified points and decrease weights of correctly classified points.',
+                    'Train the next weak learner on the updated weights, repeat, and combine all models via **weighted voting / weighted sum**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Core Concepts in Boosting',
+                },
+                {
+                  type: 'heading',
+                  text: '1. Weak Learners',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'A **weak learner** performs only slightly better than random guessing (e.g., >50% accuracy in binary classification).',
+                    'Usually simple models with high bias and low variance.',
+                    'Individually weak, but together they form a **strong learner**.',
+                    'Common example: **Decision Stump** (Decision Tree with `depth = 1`).',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '2. Sample Weight Update',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Incorrectly classified samples:** Weight **increases** so the next model gives them higher importance.',
+                    '**Correctly classified samples:** Weight **decreases** because they are already classified properly.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Sample Weight Update Example (Model 2 focuses on B and D)',
+                  headers: ['Sample', 'Actual', 'Predicted (Model 1)', 'Result', 'New Weight'],
+                  rows: [
+                    ['A', 'Yes', 'Yes', 'Correct', '↓ Decrease'],
+                    ['B', 'No', 'Yes', 'Wrong', '↑ Increase'],
+                    ['C', 'Yes', 'Yes', 'Correct', '↓ Decrease'],
+                    ['D', 'No', 'Yes', 'Wrong', '↑ Increase'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: '3. Weighted Error (Error Rate)',
+                },
+                {
+                  type: 'formula',
+                  label: 'Weighted Error Rate Formula',
+                  expression: 'Weighted Error = \\frac{Sum of weights of misclassified samples}{Total sum of sample weights}',
+                },
+                {
+                  type: 'heading',
+                  text: '4. Learning Rate',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'The **learning rate (`η`)** controls how much each newly trained tree contributes to the final prediction.',
+                    '**Small learning rate** (`0.01`, `0.05`): Smaller contribution per tree, slower training, requires more trees, lower risk of overfitting.',
+                    '**Large learning rate** (`0.5`, `1.0`): Larger contribution per tree, faster training, higher risk of overfitting.',
+                    'Common practical values: `0.01`, `0.05`, `0.1`.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Working of Boosting (7-Step Visual)',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-boosting-working.svg',
+                  alt: '7-Step Working of Boosting',
+                  title: '7-Step Working of Boosting',
+                  caption: 'From equal initial weights to error calculation, weight inflation, sequential learners, weighted voting, and a strong final boundary.',
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-adaboost',
+              title: 'AdaBoost (Adaptive Boosting)',
+              summary:
+                'Adaptive Boosting algorithm with sample reweighting, learner weight αₜ calculation, worked classification and regression examples, and Scikit-Learn code.',
+              tags: ['AdaBoost', 'Sample Weights', 'Decision Stump', 'Classification', 'Regression'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is AdaBoost?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**AdaBoost (Adaptive Boosting)** is a boosting algorithm that combines multiple **weak learners** (usually **Decision Stumps**, depth-1 trees) by sequentially adjusting **sample weights** so later learners focus on previously misclassified samples.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Important Concepts in AdaBoost',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Weak Learner:** Simple base model (typically a Decision Stump with `max_depth = 1`).',
+                    '**Sample Weights (`wᵢ`):** Importance assigned to each training instance; initially `wᵢ = 1 / N`.',
+                    '**Weighted Error (`εₜ`):** Total weight of misclassified points at iteration `t`.',
+                    '**Learner Weight (`αₜ`):** Weight/trust given to weak learner `hₜ` based on its accuracy.',
+                    '**Weighted Voting / Sum:** Final prediction combines all learners weighted by their `αₜ`.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Why AdaBoost?',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Converts multiple weak learners into one **strong learner**.',
+                    'Automatically concentrates on **hard-to-predict samples**.',
+                    'Simple and effective with very few hyperparameters.',
+                    'Reduces bias while maintaining good generalization on clean data.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'AdaBoost – Working Steps',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Assign equal initial weight `wᵢ = 1 / N` to all `N` training samples.',
+                    'Train weak learner `hₜ` on the weighted training data.',
+                    'Compute the weighted error rate `εₜ` of learner `hₜ`.',
+                    'Compute learner weight `αₜ` from `εₜ`.',
+                    'Update sample weights `wᵢ`: increase weights for misclassified points and decrease weights for correctly classified points.',
+                    'Normalize weights so their total sum equals `1`.',
+                    'Repeat steps 2–6 for `T` boosting rounds.',
+                    'Combine all learners using weighted voting (classification) or weighted sum (regression).',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Formulas Used in AdaBoost Classification',
+                },
+                {
+                  type: 'formula',
+                  label: '1. Weighted Error Rate (Classification)',
+                  expression: 'ε_{t} = ∑_{i=1}^{N} w_{i} · 1(h_{t}(x_{i}) ≠ y_{i})',
+                },
+                {
+                  type: 'formula',
+                  label: '2. Learner Weight (Amount of Say)',
+                  expression: 'α_{t} = \\frac{1}{2} ln(\\frac{1 - ε_{t}}{ε_{t}})',
+                },
+                {
+                  type: 'formula',
+                  label: '3. Update Sample Weights',
+                  expression: 'w_{i}^{(new)} = w_{i}^{(old)} × e^{ -α_{t} · y_{i} · h_{t}(x_{i}) }',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**If prediction is correct (`hₜ(xᵢ) = yᵢ`):** `wᵢ^{(new)} = wᵢ^{(old)} × e^{-αₜ}` (weight decreases).',
+                    '**If prediction is wrong (`hₜ(xᵢ) ≠ yᵢ`):** `wᵢ^{(new)} = wᵢ^{(old)} × e^{+αₜ}` (weight increases).',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: '4. Normalize Weights',
+                  expression: 'w_{i}^{(norm)} = \\frac{w_{i}^{(new)}}{∑_{j=1}^{N} w_{j}^{(new)}}',
+                },
+                {
+                  type: 'formula',
+                  label: '5. Final Strong Classifier',
+                  expression: 'H(x) = sign( ∑_{t=1}^{T} α_{t} · h_{t}(x) )',
+                },
+                {
+                  type: 'heading',
+                  text: 'Worked Example: AdaBoost Classification',
+                },
+                {
+                  type: 'problem',
+                  number: 'Example 1 (AdaBoost Classification, Steps 1–6)',
+                  question:
+                    'Given `N = 5` samples `(A, B, C, D, E)` with actual labels `y = [+1, +1, -1, +1, +1]` and initial weights `wᵢ = 1/5 = 0.20`, suppose weak learner `h₁` predicts `[+1, +1, +1, +1, +1]`. Compute `ε₁`, `α₁`, and the normalized weights for Round 2.',
+                  steps: [
+                    'Step 1 (Initial Weights): wᵢ = 1/5 = 0.20 for samples A, B, C, D, E',
+                    'Step 2 (Identify Mistakes): Sample C (y = -1, h₁ = +1) is wrong; A, B, D, E are correct',
+                    'Step 3 (Weighted Error): ε₁ = w_C = 0.20',
+                    'Step 4 (Learner Weight): α₁ = \\frac{1}{2} ln(\\frac{1 - 0.20}{0.20}) = \\frac{1}{2} ln(4) = 0.693',
+                    'Step 5 (Update Weights): Correct = 0.20 × e^{-0.693} = 0.10; Wrong (C) = 0.20 × e^{0.693} = 0.40; Total = 0.80',
+                    'Step 6 (Normalize): A, B, D, E = \\frac{0.10}{0.80} = 0.125; C = \\frac{0.40}{0.80} = 0.500 (Sum = 1.000)',
+                  ],
+                  answer: 'ε₁ = 0.20, α₁ = 0.693; Normalized weights = [0.125, 0.125, 0.500, 0.125, 0.125]',
+                },
+                {
+                  type: 'table',
+                  title: 'AdaBoost Classification Round 1 Weight Update Table (C rises to 50% weight)',
+                  headers: ['Sample', 'Actual (y)', 'Pred (h₁)', 'Status', 'Initial w', 'New w', 'Normalized w'],
+                  rows: [
+                    ['A', '+1', '+1', 'Correct', '0.20', '0.10', '0.125'],
+                    ['B', '+1', '+1', 'Correct', '0.20', '0.10', '0.125'],
+                    ['C', '-1', '+1', 'Wrong', '0.20', '0.40', '0.500'],
+                    ['D', '+1', '+1', 'Correct', '0.20', '0.10', '0.125'],
+                    ['E', '+1', '+1', 'Correct', '0.20', '0.10', '0.125'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Formulas Used in AdaBoost Regression',
+                },
+                {
+                  type: 'formula',
+                  label: '1. Weighted Error (MSE)',
+                  expression: 'ε_{t} = \\frac{∑_{i=1}^{N} w_{i} · (y_{i} - h_{t}(x_{i}))^{2}}{∑_{i=1}^{N} w_{i}}',
+                },
+                {
+                  type: 'formula',
+                  label: '2. Learner Weight (αₜ)',
+                  expression: 'α_{t} = \\frac{1}{2} ln(\\frac{1 - ε_{t}}{ε_{t}})',
+                },
+                {
+                  type: 'formula',
+                  label: '3. Update Rule',
+                  expression: 'w_{i}^{(new)} = w_{i}^{(old)} × exp( α_{t} · (y_{i} - h_{t}(x_{i}))^{2} )',
+                },
+                {
+                  type: 'formula',
+                  label: '4. Normalize Weights',
+                  expression: 'w_{i}^{(norm)} = \\frac{w_{i}^{(new)}}{∑_{j=1}^{N} w_{j}^{(new)}}',
+                },
+                {
+                  type: 'formula',
+                  label: '5. Final Strong Regressor',
+                  expression: 'F_{T}(x) = ∑_{t=1}^{T} α_{t} · h_{t}(x)',
+                },
+                {
+                  type: 'heading',
+                  text: 'Worked Example: AdaBoost Regression',
+                },
+                {
+                  type: 'table',
+                  title: 'Sample Dataset for AdaBoost Regression Example',
+                  headers: ['x', 'y (Actual)', 'Initial Weight (w = 1/N)', 'Round 1 Pred h₁(x) = 4', 'Squared Error (y - h₁)²'],
+                  rows: [
+                    ['1', '2', '0.20', '4', '4'],
+                    ['2', '3', '0.20', '4', '1'],
+                    ['3', '5', '0.20', '4', '1'],
+                    ['4', '4', '0.20', '4', '0'],
+                    ['5', '6', '0.20', '4', '4'],
+                  ],
+                },
+                {
+                  type: 'problem',
+                  number: 'Example 2 (AdaBoost Regression Rounds 1–3)',
+                  question:
+                    'Using the 5 data points `(1, 2), (2, 3), (3, 5), (4, 4), (5, 6)` with initial weights `wᵢ = 0.20` and weak learners `h₁(x) = 4`, `h₂(x) = 5`, `h₃(x) = 3`, trace the weighted MSE across rounds and compute `F(2.5)`.',
+                  steps: [
+                    'Round 1 (h₁ = 4): ε₁ = 0.20 × (4 + 1 + 1 + 0 + 4) = 2.00',
+                    'Round 2 (h₂ = 5): Weights shift toward largest Round-1 errors (x = 1 and x = 5) and compute new α₂',
+                    'Round 3 (h₃ = 3): Weighted MSE reduces to ε₃ = 0.880 across the updated weights',
+                    'Final Prediction at x = 2.5: F(2.5) = α₁ · h₁(2.5) + α₂ · h₂(2.5) + α₃ · h₃(2.5)',
+                  ],
+                  answer: 'Round 3 MSE = 0.880; raw unscaled log-odds formula yields F(2.5) = -10.227',
+                },
+                {
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Note on Regression Loss Scaling (AdaBoost.R2)',
+                  text: 'In `sklearn.ensemble.AdaBoostRegressor` (AdaBoost.R2), individual errors are normalized to `[0, 1]` by dividing by the maximum residual `D` so that `εₜ < 0.5` always keeps `αₜ` positive.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Sample Code (AdaBoost Classification & Regression)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Scikit-Learn AdaBoostClassifier and AdaBoostRegressor',
+                  code: `from sklearn.datasets import load_breast_cancer, load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import AdaBoostClassifier, AdaBoostRegressor
+from sklearn.metrics import accuracy_score, mean_squared_error
+
+# 1. Classification
+data = load_breast_cancer()
+X, y = data.data, data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+clf = AdaBoostClassifier(n_estimators=50, learning_rate=1.0, random_state=42)
+clf.fit(X_train, y_train)
+y_pred = clf.predict(X_test)
+print("AdaBoost Classification Accuracy:", accuracy_score(y_test, y_pred))
+
+# 2. Regression
+reg_data = load_diabetes()
+X_r, y_r = reg_data.data, reg_data.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg = AdaBoostRegressor(n_estimators=50, learning_rate=1.0, random_state=42)
+reg.fit(Xr_train, yr_train)
+yr_pred = reg.predict(Xr_test)
+print("AdaBoost Regression MSE:", mean_squared_error(yr_test, yr_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-gradient-boosting',
+              title: 'Gradient Boosting',
+              summary:
+                'Sequential boosting framework that trains each new tree on the residual errors (negative gradients of the loss function) left by previous trees.',
+              tags: ['Gradient Boosting', 'Residuals', 'Gradient Descent', 'Loss Function'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Gradient Boosting?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Gradient Boosting** is a sequential ensemble learning algorithm where each new weak learner (Decision Tree) is trained to predict and correct the **residual errors** made by previous models.',
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Goal of Gradient Boosting',
+                  text: 'Minimize prediction errors iteratively using **Gradient Descent**.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Points',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Models are built **sequentially** (Tree 1, then Tree 2, then Tree 3...).',
+                    'Each new tree learns from the **residuals (errors)** of the previous ensemble.',
+                    'Each tree makes a small correction controlled by the **learning rate (`η`)**.',
+                    'Works with any differentiable loss function (MSE for regression, Log Loss for classification).',
+                    'Combines all trees into a single additive model.',
+                    '**Popular variants:** XGBoost, LightGBM, and CatBoost.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Gradient Boosting Training Flow',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-gradient-boosting-flow.svg',
+                  alt: 'Gradient Boosting Sequential Training Flow',
+                  title: 'Gradient Boosting Sequential Training Flow',
+                  caption: 'Tree 1 predicts initial values; Tree 2 fits errors from Tree 1; Tree 3 fits remaining errors, repeating for M trees.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Gradient Boosting Prediction Flow',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-gradient-prediction.svg',
+                  alt: 'Gradient Boosting Prediction Flow',
+                  title: 'Gradient Boosting Prediction Flow',
+                  caption: 'A new sample x_new passes through all weak learners, and their outputs are multiplied by learning rate η and added.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Final Gradient Boosting Model Equation',
+                  expression: 'F_{M}(x_{new}) = ∑_{m=1}^{M} η · h_{m}(x_{new})',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Final Model:** Stores all trained trees (`h₁, h₂, ..., h_M`) and adds their scaled outputs together during prediction.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Gradient Boosting Code (Classification & Regression)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Scikit-Learn GradientBoostingClassifier & GradientBoostingRegressor',
+                  code: `from sklearn.datasets import load_breast_cancer, fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor
+from sklearn.metrics import accuracy_score, mean_squared_error
+
+# 1. Regression
+housing = fetch_california_housing()
+X_r, y_r = housing.data, housing.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg_model = GradientBoostingRegressor(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42,
+)
+reg_model.fit(Xr_train, yr_train)
+yr_pred = reg_model.predict(Xr_test)
+print("MSE:", mean_squared_error(yr_test, yr_pred))
+
+# 2. Classification
+cancer = load_breast_cancer()
+X_c, y_c = cancer.data, cancer.target
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    X_c, y_c, test_size=0.2, random_state=42
+)
+
+clf_model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42,
+)
+clf_model.fit(Xc_train, yc_train)
+yc_pred = clf_model.predict(Xc_test)
+print("Accuracy:", accuracy_score(yc_test, yc_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-xgboost',
+              title: 'XGBoost (eXtreme Gradient Boosting)',
+              summary:
+                'Regularized, parallelized, and sparsity-aware gradient boosting library engineered for high speed and accuracy on structured data.',
+              tags: ['XGBoost', 'Regularization', 'Parallel Split', 'Missing Values'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is XGBoost?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**XGBoost (eXtreme Gradient Boosting)** is an optimized, scalable implementation of Gradient Boosting designed for **speed, built-in regularization, automatic missing-value handling, and high accuracy**.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Key Points',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Sequential Learning:** Builds trees one after another to minimize residuals and regularized loss.',
+                    '**High Performance:** Uses second-order gradients (first and second derivatives) for faster, more accurate split finding.',
+                    '**Regularization (L1 & L2):** Built-in `reg_alpha` (L1) and `reg_lambda` (L2) penalties reduce overfitting.',
+                    '**Handles Missing Values Automatically:** Learns the best default split direction for missing values during training.',
+                    '**Parallel Processing:** Parallelizes split finding across CPU cores and cache blocks.',
+                    '**High Accuracy:** Widely used in tabular machine learning competitions and production systems.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Why XGBoost Came?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Faster training compared to standard Gradient Boosting.',
+                    'Lower memory usage via compressed cache-aware column blocks.',
+                    'Better performance and scalability on large datasets.',
+                    'Reduced overfitting using explicit L1/L2 tree regularization.',
+                    'Improved prediction accuracy through post-pruning and weighted quantile sketch.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'XGBoost vs Standard Gradient Boosting',
+                  headers: ['Feature', 'Standard Gradient Boosting', 'XGBoost'],
+                  rows: [
+                    ['Algorithm Basis', 'First-order gradient descent on residuals', 'Second-order (Gradient + Hessian)'],
+                    ['Regularization', 'No built-in L1/L2 leaf penalties', 'Built-in L1 (Lasso) and L2 (Ridge) regularization'],
+                    ['Training Speed', 'Slower (sequential split scans)', 'Very fast (parallel split finding)'],
+                    ['Missing Values', 'Requires manual imputation beforehand', 'Handled automatically (sparsity-aware splitting)'],
+                    ['Tree Pruning', 'Pre-pruning (greedy stopping)', 'Grows deep then prunes backward using γ'],
+                    ['Performance', 'Good baseline accuracy', 'Higher accuracy and scalability'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'XGBoost – Classification & Regression Code',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'XGBClassifier and XGBRegressor Examples',
+                  code: `from sklearn.datasets import load_breast_cancer, fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, mean_squared_error
+from xgboost import XGBClassifier, XGBRegressor
+
+# 1. Classification
+data = load_breast_cancer()
+X_c, y_c = data.data, data.target
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    X_c, y_c, test_size=0.2, random_state=42
+)
+
+clf = XGBClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    eval_metric="mlogloss",
+    random_state=42,
+)
+clf.fit(Xc_train, yc_train)
+yc_pred = clf.predict(Xc_test)
+print("XGBoost Accuracy:", accuracy_score(yc_test, yc_pred))
+
+# 2. Regression
+housing = fetch_california_housing()
+X_r, y_r = housing.data, housing.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg = XGBRegressor(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42,
+)
+reg.fit(Xr_train, yr_train)
+yr_pred = reg.predict(Xr_test)
+print("XGBoost MSE:", mean_squared_error(yr_test, yr_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-lightgbm',
+              title: 'LightGBM',
+              summary:
+                'Fast, memory-efficient gradient boosting framework by Microsoft using leaf-wise tree growth, histogram binning, GOSS, and EFB.',
+              tags: ['LightGBM', 'Leaf-wise Growth', 'Histogram', 'GOSS', 'EFB'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is LightGBM?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**LightGBM (Light Gradient Boosting Machine)** is a fast, memory-efficient gradient boosting framework developed by **Microsoft**, designed for high speed on large and high-dimensional datasets.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why LightGBM Came?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Very large datasets:** Level-wise trees spend too much time scanning every data point and feature split.',
+                    '**High-dimensional data:** Large feature spaces create computational bottlenecks.',
+                    '**Limited computational resources:** Need faster training with significantly lower memory consumption.',
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Goal of LightGBM',
+                  text: 'Achieve **faster training speed with lower memory usage** while maintaining high predictive accuracy.',
+                },
+                {
+                  type: 'heading',
+                  text: 'How LightGBM Overcomes These Problems',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Leaf-wise Tree Growth & Histogram-Based Algorithms:** Buckets continuous features into histogram bins and grows whichever leaf minimizes loss most (`Best-first`).',
+                    '**GOSS (Gradient-based One-Side Sampling):** Retains all large-gradient instances (big errors) and randomly downsamples small-gradient instances.',
+                    '**EFB (Exclusive Feature Bundling):** Combines mutually exclusive sparse features into fewer dense features.',
+                    '**Parallel & Distributed Training:** Scales efficiently across multiple CPU cores and machines.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Main Difference: Gradient Boosting vs XGBoost vs LightGBM',
+                  headers: ['Aspect', 'Gradient Boosting', 'XGBoost', 'LightGBM'],
+                  rows: [
+                    ['Tree Growth Strategy', 'Level-wise', 'Level-wise', 'Leaf-wise (best-first split)'],
+                    ['Split Finding', 'Exact greedy scan', 'Exact or quantile sketch', 'Histogram binning + GOSS'],
+                    ['High-Dim Sparse Data', 'Slow', 'Moderate', 'Very Fast (EFB bundling)'],
+                    ['Memory Usage', 'High', 'Moderate', 'Lowest'],
+                    ['Training Speed on Big Data', 'Slow', 'Fast', 'Fastest'],
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Why Is LightGBM More Optimized?',
+                  items: [
+                    '**Leaf-wise growth** achieves lower error with fewer total leaves (tune `num_leaves` on small datasets to avoid overfitting).',
+                    '**Histogram-based splitting** turns expensive data scans into fast bin lookups.',
+                    '**GOSS & EFB** shrink effective sample counts and sparse feature dimensions without sacrificing accuracy.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'LightGBM – Classification & Regression Code',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'LGBMClassifier and LGBMRegressor Examples',
+                  code: `from sklearn.datasets import load_breast_cancer, fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, mean_squared_error
+from lightgbm import LGBMClassifier, LGBMRegressor
+
+# 1. Classification
+data = load_breast_cancer()
+X_c, y_c = data.data, data.target
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    X_c, y_c, test_size=0.2, random_state=42
+)
+
+clf = LGBMClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    num_leaves=31,
+    random_state=42,
+    verbose=-1,
+)
+clf.fit(Xc_train, yc_train)
+yc_pred = clf.predict(Xc_test)
+print("LightGBM Accuracy:", accuracy_score(yc_test, yc_pred))
+
+# 2. Regression
+housing = fetch_california_housing()
+X_r, y_r = housing.data, housing.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg = LGBMRegressor(
+    n_estimators=100,
+    learning_rate=0.1,
+    num_leaves=31,
+    random_state=42,
+    verbose=-1,
+)
+reg.fit(Xr_train, yr_train)
+yr_pred = reg.predict(Xr_test)
+print("LightGBM MSE:", mean_squared_error(yr_test, yr_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-catboost',
+              title: 'CatBoost',
+              summary:
+                'Yandex gradient boosting library built for categorical features, preventing target leakage via Ordered Target Statistics and Ordered Boosting.',
+              tags: ['CatBoost', 'Categorical Features', 'Ordered Boosting', 'Target Statistics'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is CatBoost?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**CatBoost (Categorical Boosting)** is a gradient boosting algorithm developed by **Yandex** that handles **categorical features natively** without manual encoding and reduces overfitting through **Ordered Boosting**.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why CatBoost Came?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    '**Handling categorical data:** Most boosting algorithms require manual One-Hot Encoding or Target Encoding.',
+                    '**Target leakage & overfitting:** Naive target encoding leaks the target label into training features.',
+                    '**Slow training on large datasets:** High-cardinality one-hot columns slow down split finding.',
+                    '**Manual encoding & heavy tuning:** Other frameworks often demand extensive preprocessing before training.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How CatBoost Overcomes These Problems',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Ordered Target Statistics:** Converts categorical values to numbers using random permutations and only **preceding rows**, preventing target leakage.',
+                    '**Ordered Boosting:** Computes gradients for each sample using models trained without seeing that sample, reducing prediction shift.',
+                    '**Optimized CPU / GPU Training:** Symmetric (oblivious) trees evaluate the same feature split across an entire tree level for very fast prediction.',
+                    '**Better Accuracy with Minimal Tuning:** Strong default hyperparameters work well without heavy tuning.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'CatBoost – Classification & Regression Code',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'CatBoostClassifier and CatBoostRegressor Examples',
+                  code: `from sklearn.datasets import load_breast_cancer, fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, mean_squared_error
+from catboost import CatBoostClassifier, CatBoostRegressor
+
+# 1. Classification
+data = load_breast_cancer()
+X_c, y_c = data.data, data.target
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    X_c, y_c, test_size=0.2, random_state=42
+)
+
+clf = CatBoostClassifier(
+    iterations=100,
+    learning_rate=0.1,
+    depth=6,
+    verbose=0,
+    random_seed=42,
+)
+clf.fit(Xc_train, yc_train)
+yc_pred = clf.predict(Xc_test).ravel()
+print("CatBoost Accuracy:", accuracy_score(yc_test, yc_pred))
+
+# 2. Regression
+housing = fetch_california_housing()
+X_r, y_r = housing.data, housing.target
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(
+    X_r, y_r, test_size=0.2, random_state=42
+)
+
+reg = CatBoostRegressor(
+    iterations=100,
+    learning_rate=0.1,
+    depth=6,
+    verbose=0,
+    random_seed=42,
+)
+reg.fit(Xr_train, yr_train)
+yr_pred = reg.predict(Xr_test)
+print("CatBoost MSE:", mean_squared_error(yr_test, yr_pred))`,
+                },
+              ],
+            },
+            {
+              id: 'ml-ensemble-stacking',
+              title: 'Stacking (Stacked Generalization)',
+              summary:
+                'Two-level ensemble architecture combining heterogeneous Level-0 base models via Out-of-Fold (OOF) predictions trained by a Level-1 Meta-Model.',
+              tags: ['Stacking', 'Meta-Model', 'Level-0', 'Level-1', 'OOF Predictions'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is Stacking?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Stacking (Stacked Generalization)** is an ensemble technique that trains multiple **diverse base models (Level-0)** on the same dataset and uses a **Meta-Model (Level-1)** to combine their predictions into the final prediction.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Stacking Equation',
+                  expression: 'Stacking = Base Models (Level-0) + Meta-Model (Level-1) -> Final Prediction',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why Stacking?',
+                },
+                {
+                  type: 'list',
+                  items: [
+                    'Combines genuinely **different algorithms** (e.g., Neural Network + Decision Tree + SVM).',
+                    'A **Meta-Model** learns the optimal way to weight and combine base model outputs.',
+                    'Captures strengths of diverse models while compensating for individual weaknesses.',
+                    'Often delivers higher predictive performance than any individual base model.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How Stacking Works',
+                },
+                {
+                  type: 'image',
+                  src: '/images/ml/ensemble-stacking-working.svg',
+                  alt: 'Working of Stacking (Level-0 Base Models + Level-1 Meta-Model)',
+                  title: 'Working of Stacking (Level-0 Base Models + Level-1 Meta-Model)',
+                  caption: 'Diverse Level-0 models produce predictions (Pred 1, Pred 2, Pred 3) that become input features for the Level-1 Meta-Model.',
+                },
+                {
+                  type: 'table',
+                  title: 'Key Components of Stacking',
+                  headers: ['Component', 'Role in Stacking', 'Typical Examples'],
+                  rows: [
+                    ['Level-0 Models (Base Models)', 'Diverse models trained directly on the original features', 'Decision Tree, SVM, KNN, Random Forest, MLP'],
+                    ['Level-1 Model (Meta-Model)', 'Trained on Out-of-Fold (OOF) predictions from base models', 'Logistic Regression, Ridge Regression, Gradient Boosting'],
+                    ['Final Output', 'Prediction produced by passing base outputs into the Meta-Model', 'Final class label or numeric prediction'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Training Flow (Using Out-of-Fold Predictions)',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Split training data into `K` cross-validation folds.',
+                    'Train each base model on `K - 1` folds and predict on the remaining held-out fold.',
+                    'Combine held-out predictions across all `K` folds to form **Out-of-Fold (OOF) predictions**.',
+                    'Use OOF predictions from all base models as inputs to train the **Level-1 Meta-Model**.',
+                    'Retrain all Level-0 base models on the full training dataset for test-time inference.',
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Why OOF (Out-of-Fold) Predictions?',
+                  text: 'OOF predictions **prevent data leakage** when training the Meta-Model because every base prediction comes from data the base model did not see during fold training.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Prediction Flow (At Test Time)',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Take a new unseen test sample `x_new`.',
+                    'Pass `x_new` through every trained Level-0 base model (`Pred 1, Pred 2, ..., Pred N`).',
+                    'Feed those base predictions into the trained Level-1 Meta-Model.',
+                    'Output the **Final Prediction**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Advantages & Limitations',
+                },
+                {
+                  type: 'table',
+                  title: 'Advantages and Limitations of Stacking',
+                  headers: ['Advantages', 'Limitations'],
+                  rows: [
+                    ['1. Usually achieves higher accuracy than any single base model.', '1. Higher training time & complexity (requires K-fold cross-validation + meta-model).'],
+                    ['2. Combines heterogeneous algorithms smoothly (linear, tree, kernel, neural).', '2. Harder to interpret and debug than a single model.'],
+                    ['3. Learns optimal combination weights automatically.', ''],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Stacking Code (Scikit-Learn)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Scikit-Learn StackingClassifier Example',
+                  code: `from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import StackingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+data = load_breast_cancer()
+X, y = data.data, data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Level-0 diverse base models
+base_models = [
+    ("rf", RandomForestClassifier(n_estimators=50, random_state=42)),
+    ("dt", DecisionTreeClassifier(max_depth=4, random_state=42)),
+    ("svm", SVC(probability=True, random_state=42)),
+]
+
+# Level-1 meta-model
+meta_model = LogisticRegression(max_iter=1000)
+
+stack_clf = StackingClassifier(
+    estimators=base_models,
+    final_estimator=meta_model,
+    cv=5,
+)
+
+stack_clf.fit(X_train, y_train)
+y_pred = stack_clf.predict(X_test)
+print("Stacking Accuracy:", accuracy_score(y_test, y_pred))`,
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'ml-kmeans',
-          title: '15. K-Means Clustering',
+          title: '13. K-Means Clustering',
           description: 'K-Means Clustering.',
           tags: ['K-Means Clustering'],
           concepts: [],
         },
         {
           id: 'ml-hierarchical-clustering',
-          title: '16. Hierarchical Clustering',
+          title: '14. Hierarchical Clustering',
           description: 'Hierarchical Clustering.',
           tags: ['Hierarchical Clustering'],
           concepts: [],
         },
         {
           id: 'ml-dbscan',
-          title: '17. DBSCAN',
+          title: '15. DBSCAN',
           description: 'DBSCAN.',
           tags: ['DBSCAN'],
           concepts: [],
         },
         {
           id: 'ml-dimensionality-reduction',
-          title: '18. Dimensionality Reduction',
+          title: '16. Dimensionality Reduction',
           description: 'Principal Component Analysis (PCA) and Linear Discriminant Analysis (LDA).',
           tags: ['PCA', 'LDA'],
           concepts: [],
         },
         {
           id: 'ml-association-rules',
-          title: '19. Association Rule Learning',
+          title: '17. Association Rule Learning',
           description: 'Association Rule Learning.',
           tags: ['Association Rule Learning'],
           concepts: [],
         },
         {
           id: 'ml-model-optimization',
-          title: '20. Model Optimization',
-          description: 'Overfitting, Underfitting, Bias-Variance Tradeoff, Regularization (L1 Lasso, L2 Ridge), Cross-Validation, Hyperparameter Tuning (Grid Search, Random Search), and Ensemble Learning (Bagging, Boosting, Stacking).',
-          tags: ['Overfitting', 'Underfitting', 'Bias-Variance Tradeoff', 'L1 Lasso', 'L2 Ridge', 'Cross-Validation', 'Grid Search', 'Random Search', 'Bagging', 'Boosting', 'Stacking'],
+          title: '18. Model Optimization',
+          description: 'Overfitting, Underfitting, Bias-Variance Tradeoff, Regularization (L1 Lasso, L2 Ridge), Cross-Validation, and Hyperparameter Tuning (Grid Search, Random Search).',
+          tags: ['Overfitting', 'Underfitting', 'Bias-Variance Tradeoff', 'L1 Lasso', 'L2 Ridge', 'Cross-Validation', 'Grid Search', 'Random Search'],
           concepts: [],
         },
         {
           id: 'ml-model-evaluation',
-          title: '21. Model Evaluation',
+          title: '19. Model Evaluation',
           description: 'A. Regression Metrics (MAE, MSE, RMSE, R² Score), B. Classification Metrics (Confusion Matrix, Accuracy, Precision, Recall, F1 Score, ROC Curve, AUC), and C. Clustering Evaluation (Elbow Method, Silhouette Score).',
           tags: ['MAE', 'MSE', 'RMSE', 'R2 Score', 'Confusion Matrix', 'Precision', 'Recall', 'F1 Score', 'ROC AUC', 'Elbow Method', 'Silhouette Score'],
           concepts: [],
@@ -5395,9 +7954,762 @@ plt.show()`,
         {
           id: 'dl-transformers',
           title: '9. Transformers',
-          description: 'Transformers.',
-          tags: ['Transformers'],
-          concepts: [],
+          description:
+            'Attention Mechanism, Self-Attention, Multi-Head Attention, Masked Self-Attention, Cross-Attention, Encoder–Decoder Step-by-Step Architecture, Numerical Examples, PyTorch/HuggingFace Code, and Encoder-Only vs Decoder-Only Variants.',
+          tags: [
+            'Transformers',
+            'Self-Attention',
+            'Multi-Head Attention',
+            'Masked Attention',
+            'Cross-Attention',
+            'Encoder-Decoder',
+            'BERT',
+            'GPT',
+            'PyTorch',
+          ],
+          concepts: [
+            {
+              id: 'dl-transformer-overview',
+              title: 'Overview, Attention Mechanism & Worked Example',
+              summary:
+                'Why Transformers replaced RNNs/LSTMs, Attention mechanism (Q, K, V), Scaled Dot-Product formula, worked numerical example on "The cat is hungry.", and the 4 types of attention.',
+              tags: ['Overview', 'Attention Mechanism', 'Q K V', 'RNN vs Transformer'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'What is a Transformer?',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: 'A **Transformer** is a deep learning architecture that uses **attention mechanisms** to understand relationships between tokens in a sequence and perform tasks such as text generation, translation, and summarization.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Why Transformers? (Limitations of RNN & LSTM)',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Transformers were introduced to overcome the limitations of RNNs and LSTMs:',
+                },
+                {
+                  type: 'table',
+                  title: 'RNN & LSTM vs Transformer',
+                  headers: ['Limitation', 'RNN & LSTM', 'How Transformer Solves It'],
+                  rows: [
+                    ['Sequential Processing', 'Processes tokens one by one.', 'Processes tokens in parallel during training.'],
+                    ['Long-Range Dependencies', 'Struggles to understand relationships between distant words.', 'Uses Self-Attention to connect distant words directly.'],
+                    ['Information Loss', 'Information is passed from one hidden state to another; earlier information may be lost.', 'Uses attention to directly access relevant information from other tokens instead of passing through successive hidden states.'],
+                    ['Slow Training', 'Processing tokens one by one takes more time.', 'Parallel processing reduces training time.'],
+                  ],
+                },
+                {
+                  type: 'callout',
+                  variant: 'tip',
+                  title: 'Main Reason',
+                  text: 'Transformers replace recurrence with **attention mechanisms** to achieve better context understanding, parallel processing, and improved long-range dependency learning.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Attention Mechanism',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Attention Mechanism** is a technique that helps a model focus on relevant information by assigning different **importance weights** to tokens in a sequence.',
+                },
+                {
+                  type: 'list',
+                  title: 'Why Attention?',
+                  items: [
+                    'Identifies important information in a sequence.',
+                    'Captures relationships between distant tokens.',
+                    'Reduces dependence on a single hidden state.',
+                    'Improves contextual understanding.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Key Components (Q, K, V)',
+                  headers: ['Component', 'Purpose'],
+                  rows: [
+                    ['Query (Q)', 'What information am I looking for?'],
+                    ['Key (K)', 'What information can I match with the query?'],
+                    ['Value (V)', 'What information can I provide?'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'How Attention Works',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    'Generate **Query**, **Key**, and **Value** vectors.',
+                    'Compare Query with Keys to calculate attention scores.',
+                    'Scale the attention scores.',
+                    'Apply **Softmax** to obtain attention weights.',
+                    'Multiply attention weights with corresponding Value vectors.',
+                    'Sum the weighted Values to produce the attention output.',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Attention Formula',
+                  expression: 'Attention(Q, K, V) = softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}}) V',
+                },
+                {
+                  type: 'list',
+                  title: 'Where',
+                  items: [
+                    '**`Q`:** Query matrix',
+                    '**`K`:** Key matrix',
+                    '**`V`:** Value matrix',
+                    '**`d_k`:** Dimension of Key vectors',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Example: "The cat is hungry."',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-1.png',
+                  alt: 'Attention worked example for The cat is hungry showing Q, K, V, scores, softmax weights, and final output',
+                  title: 'Attention Worked Example: "The cat is hungry."',
+                  caption: 'Original step-by-step calculation showing how the word "cat" contributes most (weight 0.610) to the representation of "hungry", yielding Z = [2.361, 1.527].',
+                },
+                {
+                  type: 'table',
+                  title: 'Types of Attention in Transformers',
+                  headers: ['Type', 'Purpose'],
+                  rows: [
+                    ['Self-Attention', 'Captures relationships within the same sequence.'],
+                    ['Multi-Head Attention', 'Captures multiple relationships using parallel attention heads.'],
+                    ['Masked Self-Attention', 'Prevents access to future tokens.'],
+                    ['Cross-Attention', 'Captures relationships between two different sequences.'],
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'dl-transformer-self-multihead',
+              title: 'A. Self-Attention & B. Multi-Head Attention',
+              summary:
+                'How every token computes contextualized Q/K/V representations in Self-Attention ("Cats drink milk") plus parallel Multi-Head projection and concatenation (head₁..headₕ).',
+              tags: ['Self-Attention', 'Multi-Head Attention', 'Scaled Dot-Product', 'Concat'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'A. Self-Attention',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Self-Attention** is a mechanism that helps each token understand its context by focusing on relevant tokens **within the same sequence**.',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Working',
+                  items: [
+                    '**Generate Q, K, V:** Convert each input embedding into Query, Key, and Value vectors.',
+                    '**Calculate Attention Scores:** Compare each Query with all Keys using the dot product.',
+                    '**Scaling:** Divide the scores by `√d_k` to stabilize calculations.',
+                    '**Softmax:** Convert scaled scores into attention weights.',
+                    '**Weighted Values:** Multiply attention weights with corresponding Value vectors.',
+                    '**Final Output:** Sum the weighted Values to obtain a contextual representation.',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Self-Attention Formula',
+                  expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}}) V',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-2.png',
+                  alt: 'Self-Attention numerical example for Cats drink milk and Why for Every Token diagram',
+                  title: 'Self-Attention Numerical Example: "Cats drink milk"',
+                  caption: 'Original step-by-step Self-Attention example computing Z = [2.144, 2.868] for "drink" and illustrating why every token receives its own contextual vector.',
+                },
+                {
+                  type: 'heading',
+                  text: 'B. Multi-Head Attention',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Multi-Head Attention** is a mechanism that uses multiple attention heads in parallel, where each head can focus on different relationships and contextual information in the same input sequence.',
+                },
+                {
+                  type: 'list',
+                  title: 'Different Heads May Focus On',
+                  items: [
+                    '**Head 1:** Subject information.',
+                    '**Head 2:** Action or verb information.',
+                    '**Head 3:** Object information.',
+                    '**Head 4:** Grammatical relationships.',
+                    '**Head 5:** Semantic relationships.',
+                    '**Head 6:** Long-distance dependencies.',
+                    '**Head 7:** Pronoun references.',
+                    '**Head 8:** Contextual relationships.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  title: 'Example: "The cat drinks milk because it is hungry."',
+                  items: [
+                    '**Head 1 – Subject:** Focuses on who performs the action (`cat`).',
+                    '**Head 2 – Action:** Focuses on what action is performed (`drinks`).',
+                    '**Head 3 – Object:** Focuses on what is being consumed (`milk`).',
+                    '**Head 4 – Reference:** Focuses on what `it` refers to (`cat`).',
+                    '**Head 5 – Reason:** Focuses on why the action occurs (`hungry`).',
+                  ],
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Working',
+                  items: [
+                    'Generate `Q, K, V` for each head: `Q_i = X W_{Q_i}`, `K_i = X W_{K_i}`, `V_i = X W_{V_i}`.',
+                    'Compute scaled dot-product attention for each head.',
+                    'Get output from each head `Z_i`.',
+                    'Concatenate all head outputs.',
+                    'Apply final linear transformation `W_O`.',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Individual Head Formula',
+                  expression: 'head_{i} = Softmax(\\frac{Q_{i} K_{i}^{T}}{\\sqrt{d_{k}}}) V_{i}',
+                },
+                {
+                  type: 'formula',
+                  label: 'Multi-Head Attention Formula',
+                  expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-3.png',
+                  alt: 'Multi-Head Attention Visual Flow h=2 and Numerical Example with Z1 and Z2',
+                  title: 'Multi-Head Attention Visual Flow (h = 2) & Numerical Example',
+                  caption: 'Original visual flow and 2-head concatenation numerical example showing Z₁, Z₂, Concat(Z₁, Z₂), and final output O = [2.144, 2.868, 1.250, 3.420].',
+                },
+              ],
+            },
+            {
+              id: 'dl-transformer-masked-cross',
+              title: 'C. Masked Self-Attention & D. Cross-Attention',
+              summary:
+                'Causal upper-triangular masking (-∞) for autoregressive decoders ("The cat is") plus Cross-Attention linking Encoder keys/values with Decoder queries.',
+              tags: ['Masked Self-Attention', 'Causal Mask', 'Cross-Attention', 'Decoder'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'C. Masked Self-Attention',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Masked Self-Attention** is the variant of self-attention that allows each token to attend only to **itself and previous tokens** while preventing it from accessing future tokens.',
+                },
+                {
+                  type: 'list',
+                  title: 'Why Masking?',
+                  items: [
+                    'Used in the decoder for **sequence generation** (e.g., text generation).',
+                    'Prevents the model from seeing future words and keeps generation **causal (left-to-right)**.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Example: Statement "The cat is hungry"',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-4.png',
+                  alt: 'Token attendance table for The cat is hungry under causal masking',
+                  title: 'Causal Attendance Table: "The cat is hungry"',
+                  caption: 'Each token can only attend to itself and earlier tokens.',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Working of Masked Self-Attention',
+                  items: [
+                    '**Generate Q, K, V:** Generate Query, Key, and Value vectors from the same input sequence (`Q = XW_Q, K = XW_K, V = XW_V`).',
+                    '**Calculate Attention Scores:** Compare Queries with Keys using dot product (`S = Q Kᵀ`).',
+                    '**Scale the Scores:** Divide attention scores by the square root of the key dimension (`S\' = S / √d_k`).',
+                    '**Apply Mask:** Add causal mask matrix `M` to block future tokens (`S_masked = S\' + M`).',
+                    '**Apply Softmax:** Convert masked scores into attention weights (`A = Softmax(S_masked)`). Future tokens receive zero attention weight.',
+                    '**Generate Final Output:** Multiply attention weights with Value vectors (`Z = A V`).',
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Masked Self-Attention Formula',
+                  expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}} + M) V',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-5.png',
+                  alt: 'Masked Self-Attention Example for The cat is and Causal Mask Matrices M3 and M4',
+                  title: 'Masked Self-Attention — Example & Mask Structure',
+                  caption: 'Original mask structure (M₃, M₄, General Rule) and complete step-by-step solution for token "is" yielding Z_is = [1.211, 1.578].',
+                },
+                {
+                  type: 'heading',
+                  text: 'D. Cross-Attention',
+                },
+                {
+                  type: 'callout',
+                  variant: 'important',
+                  title: 'Definition',
+                  text: '**Cross-Attention** is a mechanism that allows tokens from one sequence to attend to tokens from another sequence to obtain relevant contextual information.',
+                },
+                {
+                  type: 'list',
+                  title: 'In an Encoder–Decoder Transformer',
+                  items: [
+                    '**Query (`Q`):** Comes from the **decoder**.',
+                    '**Key (`K`):** Comes from the **encoder output**.',
+                    '**Value (`V`):** Comes from the **encoder output**.',
+                  ],
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Working of Cross-Attention',
+                  items: [
+                    '**Generate Query:** `Q = X_decoder W_Q`.',
+                    '**Generate Key and Value:** `K = X_encoder W_K`, `V = X_encoder W_V`.',
+                    '**Calculate Attention Scores:** `S = Q Kᵀ`.',
+                    '**Scale the Scores:** `S\' = S / √d_k`.',
+                    '**Apply Softmax:** `A = Softmax(S\')`.',
+                    '**Generate Final Output:** `Z = A V`.',
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-6.png',
+                  alt: 'Cross-Attention block connecting Encoder Output K, V and Decoder Input Q',
+                  title: 'Cross-Attention Block Diagram',
+                  caption: 'Encoder output provides K and V while Decoder input provides Q into the Cross-Attention layer.',
+                },
+              ],
+            },
+            {
+              id: 'dl-transformer-encoder',
+              title: 'Phase I (Input Processing) & Phase II (Encoder + Matrix Example)',
+              summary:
+                'Full Transformer diagram, Tokenization, Embeddings, Positional Encoding, 6 Encoder blocks (Multi-Head Attention, Add & LayerNorm, FFN), and complete 2×2 matrix example.',
+              tags: ['Input Processing', 'Positional Encoding', 'Encoder', 'LayerNorm', 'FFN'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Transformer Working Step-by-Step',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-7.png',
+                  alt: 'Complete Transformer Encoder-Decoder Architecture Diagram',
+                  title: 'Full Transformer Architecture (Encoder–Decoder)',
+                  caption: 'End-to-end architecture showing Input/Output Embeddings, Positional Encodings, N× Encoder Layers, N× Decoder Layers, Linear, and Softmax.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Phase I: Input Processing',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Input processing converts raw text into numerical representations that the Transformer can understand. It consists of three steps:',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**Tokenization:** Splitting input text into smaller units called tokens and converting them into token IDs using a vocabulary.',
+                    '**Token Embedding:** Converting each token ID into a dense numerical vector that represents learned information about the token.',
+                    '**Positional Encoding:** Adding information about the position of each token in the input sequence.',
+                  ],
+                },
+                {
+                  type: 'table',
+                  title: 'Token Embedding Example (Assume Embedding Dimension = 4)',
+                  headers: ['Token', 'Token ID', 'Embedding'],
+                  rows: [
+                    ['Cats', '105', '[0.2, 0.5, 0.1, 0.3]'],
+                    ['drink', '210', '[0.4, 0.1, 0.6, 0.2]'],
+                    ['milk', '320', '[0.3, 0.7, 0.2, 0.5]'],
+                  ],
+                },
+                {
+                  type: 'paragraph',
+                  text: 'These embedding vectors are learned during training.',
+                },
+                {
+                  type: 'callout',
+                  variant: 'note',
+                  title: 'Why Positional Encoding Is Required',
+                  text: 'Transformers process tokens in parallel, and self-attention alone does not inherently understand word order. **"Cats chase dogs."** and **"Dogs chase cats."** contain the same words but have different meanings because of their positions.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Final Input Representation',
+                  expression: 'X = TokenEmbedding + PositionalEncoding',
+                },
+                {
+                  type: 'heading',
+                  text: 'Phase II: Encoder (6 Stacked Encoder Blocks)',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'The Encoder processes the input sequence and generates contextual representations of each token by understanding its relationships with other tokens. The original Transformer contains **6 encoder blocks** (`Encoder 1 → Encoder 2 → Encoder 3 → Encoder 4 → Encoder 5 → Encoder 6`).',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-8.png',
+                  alt: 'Encoder Block step-by-step component flowchart',
+                  title: 'Encoder Block Step-by-Step Flow',
+                  caption: 'Input Embeddings + Positional Encoding -> Multi-Head Self-Attention -> Add & Norm -> Feed Forward -> Add & Norm -> Encoder Output.',
+                },
+                {
+                  type: 'heading',
+                  text: '2.1 Multi-Head Self-Attention',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Allows each token to attend to all tokens in the input sequence using multiple attention heads to capture different contextual relationships (`Q = XW_Q, K = XW_K, V = XW_V`). Output: Context-aware representations of all input tokens.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Multi-Head Self-Attention Output',
+                  expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
+                },
+                {
+                  type: 'heading',
+                  text: '2.2 Add & Layer Normalization',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**Add & Layer Normalization** consists of two operations performed after Multi-Head Self-Attention and after the Feed Forward Neural Network:',
+                },
+                {
+                  type: 'formula',
+                  label: '1. Add (Residual Connection) — preserves original info & helps train deeper networks',
+                  expression: 'R = X + F(X)',
+                },
+                {
+                  type: 'formula',
+                  label: '2. Layer Normalization — maintains stable values & improves training stability',
+                  expression: 'LayerNorm(R) = γ \\frac{R - μ}{\\sqrt{σ^{2} + ε}} + β',
+                },
+                {
+                  type: 'formula',
+                  label: 'Combined Add & Norm Formula',
+                  expression: 'Output = LayerNorm(X + F(X))',
+                },
+                {
+                  type: 'heading',
+                  text: '2.3 Feed Forward Neural Network (FFNN)',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'A Feed Forward Neural Network processes each token\'s contextual representation independently (`Input (512) -> Linear (2048) -> ReLU -> Linear (512) -> Output (512)`) to learn complex, nonlinear features.',
+                },
+                {
+                  type: 'formula',
+                  label: 'Feed Forward Formula',
+                  expression: 'FFN(x) = ReLU(x W_{1} + b_{1}) W_{2} + b_{2}',
+                },
+                {
+                  type: 'paragraph',
+                  text: '**2.4 Add & Layer Normalization:** Again, add the FFNN input to its output and apply Layer Normalization. **2.5 Encoder Output:** Passes through 6 Encoder blocks; final output provides Keys and Values for Cross-Attention.',
+                },
+                {
+                  type: 'heading',
+                  text: 'Encoder Worked Numerical Example',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-9.png',
+                  alt: 'Encoder worked matrix example steps 1 to 8 from Given matrices to Final X_out',
+                  title: 'Encoder Numerical Example (Steps 1–8)',
+                  caption: 'Original complete matrix calculation covering Q/K/V, Attention, Add & Norm (R₁, LN), Feed Forward Network (H, ReLU, F), and final X_out.',
+                },
+              ],
+            },
+            {
+              id: 'dl-transformer-decoder-output',
+              title: 'Phase III (Decoder Input), Phase IV (Decoder) & Output Processing',
+              summary:
+                'Shifted-right [BOS] target alignment, Decoder embeddings & positional encoding, 6 Decoder blocks (Masked Self-Attention + Cross-Attention + FFN), and Linear/Softmax next-token output.',
+              tags: ['Decoder', 'Shifted Right', 'Cross-Attention', 'Output Processing', 'Detokenization'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Phase III: Decoder Input Processing',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Decoder Input Processing prepares previously generated target tokens in **three main steps**:',
+                },
+                {
+                  type: 'heading',
+                  text: 'S1. Shifted Right Output',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'Shifting the target sequence one position to the right by adding a beginning-of-sequence token `[BOS]` and removing the final `[EOS]` token from decoder input. **Purpose:** To train the decoder to predict the next token based on previous tokens.',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-10.png',
+                  alt: 'Shifted right decoder input and expected target alignment for I love India in Telugu',
+                  title: 'Shifted Right Output Example ("I love India")',
+                  caption: 'Original diagram aligning Decoder Input ([BOS] నాకు భారత్ అంటే ఇష్టం) with Expected Output (నాకు భారత్ అంటే ఇష్టం [EOS]).',
+                },
+                {
+                  type: 'heading',
+                  text: 'S2. Token Embedding & S3. Positional Encoding',
+                },
+                {
+                  type: 'table',
+                  title: 'Decoder Token Embedding Example (Assume Embedding Dimension = 4)',
+                  headers: ['Token', 'ID', 'Embedding'],
+                  rows: [
+                    ['[BOS]', '1', '[0.1, 0.2, 0.3, 0.4]'],
+                    ['నాకు', '12', '[0.2, 0.4, 0.1, 0.3]'],
+                    ['భారత్', '25', '[0.3, 0.1, 0.5, 0.2]'],
+                    ['అంటే', '32', '[0.4, 0.2, 0.3, 0.1]'],
+                    ['ఇష్టం', '45', '[0.5, 0.3, 0.2, 0.1]'],
+                  ],
+                },
+                {
+                  type: 'formula',
+                  label: 'Decoder Input Positional Encoding Formula',
+                  expression: 'X_{decoder} = E + PE',
+                },
+                {
+                  type: 'list',
+                  title: 'Example: First Token at Position 0',
+                  items: [
+                    '**`E`:** `[0.1, 0.2, 0.3, 0.4]`',
+                    '**`PE`:** `[0, 1, 0, 1]`',
+                    '**`X = E + PE`:** `[0.1, 1.2, 0.3, 1.4]`',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Phase IV: Decoder (6 Stacked Decoder Blocks)',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'The **Decoder** generates the output sequence by predicting the next token using the **Encoder output** and **previous output tokens** (`Decoder 1 → Decoder 2 → Decoder 3 → Decoder 4 → Decoder 5 → Decoder 6`).',
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-11.png',
+                  alt: 'Decoder block diagram showing Masked Self-Attention, Add & Norm, Cross-Attention, Feed Forward Network, and Decoder Output',
+                  title: 'Decoder Components Flow',
+                  caption: 'Original Decoder block showing Masked Self-Attention, Cross-Attention (receiving Encoder Output), Feed Forward Network (FFN), and Layer Norms.',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  title: 'Decoder Components (4.1 – 4.6)',
+                  items: [
+                    '**4.1 Masked Multi-Head Self-Attention:** Takes decoder embeddings and a causal mask; computes Q/K/V -> Scores -> Scale -> Mask -> Softmax -> Multiply with V -> Concatenate Heads.',
+                    '**4.2 Add & Layer Normalization:** Adds masked self-attention input + output and applies Layer Normalization.',
+                    '**4.3 Multi-Head Cross-Attention:** Takes `Q` from Decoder and `K, V` from final Encoder output to align source context.',
+                    '**4.4 Add & Layer Normalization:** Residual Addition -> Layer Normalization.',
+                    '**4.5 Feed Forward Network (FFN):** Expands features with Linear layer -> applies ReLU -> projects back to original dimension.',
+                    '**4.6 Add & Layer Normalization:** Residual Addition -> Layer Normalization -> outputs to next Decoder block or Linear layer.',
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Output Processing (5.1 – 5.4)',
+                },
+                {
+                  type: 'list',
+                  ordered: true,
+                  items: [
+                    '**5.1 Linear Layer:** Multiplies final decoder output with a learned weight matrix and adds bias to produce vocabulary scores called **logits**.',
+                    '**5.2 Softmax:** Converts logits into a probability distribution over the vocabulary (sum equals `1`).',
+                    '**5.3 Next Token Prediction:** Selects a token (greedy selection, sampling, or beam search), appends it to the decoder input, and repeats until `[EOS]` or stop condition.',
+                    '**5.4 Detokenization:** Converts generated token IDs back into human-readable text.',
+                  ],
+                },
+              ],
+            },
+            {
+              id: 'dl-transformer-code-variants',
+              title: 'PyTorch & HuggingFace Code + Transformer Variants',
+              summary:
+                'PyTorch nn.Transformer implementation, HuggingFace flan-t5-small generation snippet, comparison of BERT/GPT/T5, and Encoder-Only vs Decoder-Only architectures.',
+              tags: ['PyTorch', 'HuggingFace', 'BERT', 'GPT', 'T5', 'Encoder-Only', 'Decoder-Only'],
+              blocks: [
+                {
+                  type: 'heading',
+                  text: 'Code Implementation (PyTorch nn.Transformer)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'PyTorch nn.Transformer with Embeddings, Causal Mask, Linear Projection & Next Token Prediction',
+                  code: `# pip install torch
+import torch
+import torch.nn as nn
+
+# 1. Model parameters
+vocab_size = 1000
+d = 512
+
+# 2. Input and shifted target token IDs
+src = torch.tensor([[10, 20, 30, 40]])
+tgt = torch.tensor([[1, 50, 60]])
+
+# 3. Token and positional embeddings
+emb = nn.Embedding(vocab_size, d)
+pos = nn.Embedding(100, d)
+
+src_emb = emb(src) + pos(torch.arange(4))
+tgt_emb = emb(tgt) + pos(torch.arange(3))
+
+# 4. Create built-in Transformer
+model = nn.Transformer(
+    d_model=512,
+    nhead=8,
+    num_encoder_layers=6,
+    num_decoder_layers=6,
+    dim_feedforward=2048,
+    batch_first=True,
+)
+
+# 5. Generate causal mask
+mask = model.generate_square_subsequent_mask(3)
+
+# 6. Encoder and Decoder processing
+out = model(src_emb, tgt_emb, tgt_mask=mask)
+
+# 7. Linear layer
+fc = nn.Linear(d, vocab_size)
+logits = fc(out)
+
+# 8. Softmax
+probs = torch.softmax(logits, dim=-1)
+
+# 9. Next token prediction
+pred = probs[:, -1].argmax(dim=-1)
+print("Predicted Token ID:", pred.item())`,
+                },
+                {
+                  type: 'heading',
+                  text: 'Using Pretrained Transformer (HuggingFace)',
+                },
+                {
+                  type: 'code',
+                  language: 'python',
+                  caption: 'Text Generation with google/flan-t5-small',
+                  code: `from transformers import AutoTokenizer
+from transformers import AutoModelForSeq2SeqLM
+
+# 1. Load pretrained model and tokenizer
+name = "google/flan-t5-small"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSeq2SeqLM.from_pretrained(name)
+
+# 2. Input text
+text = "What is the capital of India?"
+
+# 3. Tokenization
+x = tok(text, return_tensors="pt")
+
+# 4. Encoder + Decoder + Output Processing
+y = model.generate(**x, max_new_tokens=20)
+
+# 5. Detokenization
+ans = tok.decode(y[0], skip_special_tokens=True)
+
+# 6. Final output
+print(ans)`,
+                },
+                {
+                  type: 'table',
+                  title: 'Commonly Used Pretrained Models',
+                  headers: ['Model', 'Architecture', 'Applications'],
+                  rows: [
+                    ['BERT', 'Encoder-only', 'Classification, text understanding'],
+                    ['GPT', 'Decoder-only', 'Text generation, chatbots'],
+                    ['T5', 'Encoder-Decoder', 'Question answering, summarization'],
+                  ],
+                },
+                {
+                  type: 'heading',
+                  text: 'Types of Transformers',
+                },
+                {
+                  type: 'heading',
+                  text: 'A. Encoder-Only Transformer',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'An **Encoder-Only Transformer** is a Transformer architecture that uses only encoder blocks to understand the input sequence and generate contextual representations of each token. It is mainly used for **Natural Language Understanding (NLU)** tasks rather than text generation (e.g., Sentiment Analysis, Text Classification, Named Entity Recognition).',
+                },
+                {
+                  type: 'table',
+                  title: 'Popular Encoder-Only Models',
+                  headers: ['Model', 'Description'],
+                  rows: [
+                    ['BERT', 'Bidirectional language understanding'],
+                    ['RoBERTa', 'Improved BERT training approach'],
+                    ['DistilBERT', 'Smaller and faster version of BERT'],
+                    ['ALBERT', 'Parameter-efficient version of BERT'],
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-12.png',
+                  alt: 'Encoder-Only Transformer Architecture diagram',
+                  title: 'Encoder-Only Transformer Architecture',
+                  caption: 'Original Encoder-Only architecture: Input Text -> Embedding + PE -> Encoder Block × N -> Task-Specific Output Layer -> Prediction.',
+                },
+                {
+                  type: 'heading',
+                  text: 'B. Decoder-Only Transformer',
+                },
+                {
+                  type: 'paragraph',
+                  text: 'A **Decoder-Only Transformer** is a Transformer architecture that uses only decoder-style blocks to generate text by predicting the next token based on previous tokens. It is mainly used for **Natural Language Generation (NLG)** tasks (e.g., Chatbots for response generation, Summarization, Text generation).',
+                },
+                {
+                  type: 'table',
+                  title: 'Popular Decoder-Only Models',
+                  headers: ['Model', 'Developer'],
+                  rows: [
+                    ['GPT', 'OpenAI'],
+                    ['LLaMA', 'Meta'],
+                    ['Mistral', 'Mistral AI'],
+                    ['Gemma', 'Google'],
+                    ['DeepSeek-V3', 'DeepSeek'],
+                  ],
+                },
+                {
+                  type: 'image',
+                  src: '/images/dl/transformer-orig-13.png',
+                  alt: 'Decoder-Only Transformer Architecture diagram',
+                  title: 'Decoder-Only Transformer Architecture',
+                  caption: 'Original Decoder-Only architecture: Input Prompt -> Embedding + PE -> Decoder Block × N -> Linear + Softmax -> Next Token Output.',
+                },
+              ],
+            },
+          ],
         },
         {
           id: 'dl-frameworks',

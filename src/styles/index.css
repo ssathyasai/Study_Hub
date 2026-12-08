@@ -2,35 +2,36 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --bg-canvas: #0b0e14;
-  --bg-surface: #121620;
-  --bg-card: #161b26;
-  --bg-card-hover: #1b2230;
-  --bg-subtle: rgba(255, 255, 255, 0.04);
-  --bg-code: #0d1117;
+  --bg-canvas: #0d1117;
+  --bg-surface: #131820;
+  --bg-card: #161b22;
+  --bg-card-hover: #1f2631;
+  --bg-subtle: rgba(240, 246, 252, 0.05);
+  --bg-code: #0a0e14;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-subtle: rgba(240, 246, 252, 0.1);
+  --border-strong: rgba(240, 246, 252, 0.18);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #e6edf3;
+  --text-secondary: #9fb0c3;
+  --text-muted: #7d8da1;
 
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #818cf8;
-  --accent-soft: rgba(99, 102, 241, 0.15);
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-on-solid: #07131e;
 
-  --success: #10b981;
-  --success-soft: rgba(16, 185, 129, 0.14);
-  --warning: #f59e0b;
-  --warning-soft: rgba(245, 158, 11, 0.14);
-  --info: #0ea5e9;
-  --info-soft: rgba(14, 165, 233, 0.14);
-  --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.14);
+  --success: #2dd4bf;
+  --success-soft: rgba(45, 212, 191, 0.13);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.13);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.13);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -54,6 +55,7 @@
   --accent-primary: #4f46e5;
   --accent-primary-hover: #4338ca;
   --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-on-solid: #ffffff;
 
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 14px 32px rgba(15, 23, 42, 0.09);
@@ -144,9 +146,9 @@ button {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #0ea5e9, #2dd4bf);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.28);
 }
 
 .brand-text {
@@ -541,7 +543,7 @@ button {
   padding: 10px 16px;
   border: none;
   background: var(--accent-primary);
-  color: #fff;
+  color: var(--accent-on-solid);
 }
 
 .btn-primary:hover {
@@ -586,8 +588,8 @@ button {
   padding: 28px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 52%),
-    radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 45%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(45, 212, 191, 0.1), transparent 45%),
     var(--bg-card);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
@@ -661,7 +663,7 @@ button {
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6366f1, #10b981);
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
   transition: width 0.3s ease;
 }
 

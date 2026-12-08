@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Logistic Regression: Training vs Prediction Workflow</text>
+  <text x="189" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">TRAINING PROCESS</text>
+  <text x="576" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">PREDICTION PROCESS</text>
+  <line x1="386" y1="42" x2="386" y2="450" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <rect x="34" y="54" width="310" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="189" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Training Data</text>
+<line x1="189" y1="86" x2="189" y2="100" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="102" width="310" height="32" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="189" y="123" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Initialize Weights &amp; Bias (w, b)</text>
+<line x1="189" y1="134" x2="189" y2="148" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="150" width="310" height="32" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="189" y="171" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Calculate z = w₁x₁ + w₂x₂ + … + b</text>
+<line x1="189" y1="182" x2="189" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="198" width="310" height="32" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="189" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Apply Sigmoid: σ(z) = 1 / (1 + e⁻ᶻ)</text>
+<line x1="189" y1="230" x2="189" y2="244" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="246" width="310" height="32" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="189" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Get Probability (ŷ)</text>
+<line x1="189" y1="278" x2="189" y2="292" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="294" width="310" height="32" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="189" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Calculate Binary Cross-Entropy (BCE) Loss</text>
+<line x1="189" y1="326" x2="189" y2="340" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="342" width="310" height="32" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="189" y="363" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Compute Gradients (∂L/∂w, ∂L/∂b)</text>
+<line x1="189" y1="374" x2="189" y2="388" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="34" y="390" width="310" height="32" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="189" y="411" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Update Weights &amp; Bias (Gradient Descent)</text>
+
+  <!-- Epoch Loop arrow -->
+  <path d="M 344 406 L 368 406 L 368 166 L 348 166" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="189" y="454" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Repeat for Many Epochs Until Convergence</text>
+
+  <rect x="424" y="82" width="304" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="576" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Input Features (x₁, x₂, …, xₙ)</text>
+<line x1="576" y1="118" x2="576" y2="134" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="424" y="136" width="304" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="576" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Calculate z = w₁x₁ + w₂x₂ + … + b</text>
+<line x1="576" y1="172" x2="576" y2="188" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="424" y="190" width="304" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="576" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Apply Sigmoid: σ(z) = 1 / (1 + e⁻ᶻ)</text>
+<line x1="576" y1="226" x2="576" y2="242" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="424" y="244" width="304" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="576" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Get Probability (p)</text>
+<line x1="576" y1="280" x2="576" y2="296" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="424" y="298" width="304" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="576" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Apply Decision Boundary (Threshold = 0.5)</text>
+<line x1="576" y1="334" x2="576" y2="350" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="424" y="352" width="304" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="576" y="375" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Predicted Class (0 or 1)</text>
+
+</svg>

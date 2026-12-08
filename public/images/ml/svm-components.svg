@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="540" height="360" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <text x="270" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">SVM Components: Hyperplane, Margin &amp; Support Vectors</text>
+
+  <!-- Axes -->
+  <line x1="72" y1="312" x2="454" y2="312" stroke="#1e293b" stroke-width="2"/>
+  <polygon points="460,312 451,307 451,317" fill="#1e293b"/>
+  <line x1="72" y1="312" x2="72" y2="48" stroke="#1e293b" stroke-width="2"/>
+  <polygon points="72,42 67,51 77,51" fill="#1e293b"/>
+  <text x="474" y="316" font-size="13" font-weight="700" fill="#0f172a">X₁</text>
+  <text x="54" y="50" font-size="13" font-weight="700" fill="#0f172a">X₂</text>
+
+  <!-- Margin Shaded Band -->
+  <polygon points="104,116 176,66 420,258 348,304" fill="#f1f5f9" opacity="0.7"/>
+
+  <!-- Dashed Margin Boundaries -->
+  <line x1="104" y1="116" x2="348" y2="304" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <line x1="176" y1="66" x2="420" y2="258" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+  <!-- Optimal Hyperplane -->
+  <line x1="138" y1="88" x2="386" y2="282" stroke="#0f172a" stroke-width="2.8"/>
+
+  <!-- Blue Class Points -->
+  <circle cx="116" cy="240" r="7" fill="#2563eb"/>
+  <circle cx="146" cy="272" r="7" fill="#2563eb"/>
+  <circle cx="176" cy="222" r="7" fill="#2563eb"/>
+  <circle cx="204" cy="262" r="7" fill="#2563eb"/>
+  <circle cx="238" cy="276" r="7" fill="#2563eb"/>
+  <circle cx="122" cy="186" r="7" fill="#2563eb"/>
+
+  <!-- Blue Support Vectors (ringed) -->
+  <circle cx="184" cy="178" r="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="184" cy="178" r="7" fill="#2563eb"/>
+  <circle cx="292" cy="261" r="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="292" cy="261" r="7" fill="#2563eb"/>
+
+  <!-- Green Class Points -->
+  <circle cx="316" cy="108" r="7" fill="#16a34a"/>
+  <circle cx="366" cy="96" r="7" fill="#16a34a"/>
+  <circle cx="388" cy="144" r="7" fill="#16a34a"/>
+  <circle cx="428" cy="120" r="7" fill="#16a34a"/>
+  <circle cx="436" cy="174" r="7" fill="#16a34a"/>
+  <circle cx="352" cy="148" r="7" fill="#16a34a"/>
+
+  <!-- Green Support Vector (ringed) -->
+  <circle cx="310" cy="172" r="12" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="310" cy="172" r="7" fill="#16a34a"/>
+
+  <!-- Hyperplane Annotation -->
+  <text x="232" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Hyperplane</text>
+  <text x="232" y="70" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">(Decision Boundary)</text>
+  <line x1="210" y1="78" x2="180" y2="112" stroke="#1d4ed8" stroke-width="1.8"/>
+  <polygon points="176,117 179,107 186,113" fill="#1d4ed8"/>
+
+  <!-- Margin Double Arrow -->
+  <line x1="330" y1="286" x2="394" y2="240" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="326,289 332,280 337,287" fill="#7c3aed"/>
+  <polygon points="398,237 387,239 393,246" fill="#7c3aed"/>
+  <text x="394" y="276" font-size="12.5" font-weight="700" fill="#6d28d9">Margin</text>
+
+  <!-- Support Vector Callout -->
+  <text x="418" y="216" font-size="11.5" font-weight="600" fill="#15803d">Support Vectors</text>
+  <line x1="414" y1="212" x2="324" y2="177" stroke="#15803d" stroke-width="1.4" stroke-dasharray="3,2"/>
+</svg>

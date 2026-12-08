@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" style="font-family:Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;background:#ffffff;">
+  <text x="300" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Types of SVM Kernels</text>
+
+  <!-- Panel 1: Linear Kernel -->
+  <rect x="20" y="42" width="270" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="40" cy="64" r="10" fill="#1d4ed8"/>
+  <text x="40" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="58" y="68" font-size="12.5" font-weight="700" fill="#1d4ed8">LINEAR KERNEL</text>
+  <line x1="76" y1="204" x2="232" y2="86" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="88" cy="116" r="5" fill="#dc2626"/>
+  <circle cx="116" cy="100" r="5" fill="#dc2626"/>
+  <circle cx="96" cy="148" r="5" fill="#dc2626"/>
+  <circle cx="136" cy="126" r="5" fill="#dc2626"/>
+  <circle cx="156" cy="96" r="5" fill="#dc2626"/>
+  <circle cx="112" cy="166" r="5" fill="#dc2626"/>
+  <circle cx="172" cy="164" r="5" fill="#2563eb"/>
+  <circle cx="198" cy="138" r="5" fill="#2563eb"/>
+  <circle cx="218" cy="160" r="5" fill="#2563eb"/>
+  <circle cx="182" cy="194" r="5" fill="#2563eb"/>
+  <circle cx="216" cy="190" r="5" fill="#2563eb"/>
+  <circle cx="238" cy="130" r="5" fill="#2563eb"/>
+
+  <!-- Panel 2: Polynomial Kernel -->
+  <rect x="310" y="42" width="270" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="330" cy="64" r="10" fill="#15803d"/>
+  <text x="330" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="348" y="68" font-size="12.5" font-weight="700" fill="#15803d">POLYNOMIAL KERNEL</text>
+  <path d="M 338 112 Q 445 212 552 108" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="404" cy="112" r="5" fill="#16a34a"/>
+  <circle cx="436" cy="98" r="5" fill="#16a34a"/>
+  <circle cx="468" cy="116" r="5" fill="#16a34a"/>
+  <circle cx="434" cy="134" r="5" fill="#16a34a"/>
+  <circle cx="496" cy="100" r="5" fill="#16a34a"/>
+  <circle cx="364" cy="166" r="5" fill="#dc2626"/>
+  <circle cx="394" cy="186" r="5" fill="#dc2626"/>
+  <circle cx="446" cy="196" r="5" fill="#dc2626"/>
+  <circle cx="500" cy="184" r="5" fill="#dc2626"/>
+  <circle cx="534" cy="160" r="5" fill="#dc2626"/>
+  <circle cx="476" cy="192" r="5" fill="#dc2626"/>
+
+  <!-- Panel 3: RBF (Gaussian) Kernel -->
+  <rect x="20" y="242" width="270" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="40" cy="264" r="10" fill="#b91c1c"/>
+  <text x="40" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="58" y="268" font-size="12.5" font-weight="700" fill="#b91c1c">RBF (GAUSSIAN) KERNEL</text>
+  <circle cx="155" cy="348" r="40" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="142" cy="336" r="5" fill="#2563eb"/>
+  <circle cx="168" cy="336" r="5" fill="#2563eb"/>
+  <circle cx="146" cy="362" r="5" fill="#2563eb"/>
+  <circle cx="168" cy="360" r="5" fill="#2563eb"/>
+  <circle cx="155" cy="348" r="5" fill="#2563eb"/>
+  <circle cx="100" cy="314" r="5" fill="#dc2626"/>
+  <circle cx="155" cy="294" r="5" fill="#dc2626"/>
+  <circle cx="212" cy="316" r="5" fill="#dc2626"/>
+  <circle cx="214" cy="378" r="5" fill="#dc2626"/>
+  <circle cx="155" cy="404" r="5" fill="#dc2626"/>
+  <circle cx="96" cy="378" r="5" fill="#dc2626"/>
+
+  <!-- Panel 4: Sigmoid Kernel -->
+  <rect x="310" y="242" width="270" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="330" cy="264" r="10" fill="#6d28d9"/>
+  <text x="330" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="348" y="268" font-size="12.5" font-weight="700" fill="#6d28d9">SIGMOID KERNEL</text>
+  <path d="M 336 394 C 414 396, 424 294, 554 298" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="358" cy="316" r="5" fill="#dc2626"/>
+  <circle cx="390" cy="306" r="5" fill="#dc2626"/>
+  <circle cx="372" cy="348" r="5" fill="#dc2626"/>
+  <circle cx="408" cy="328" r="5" fill="#dc2626"/>
+  <circle cx="432" cy="296" r="5" fill="#dc2626"/>
+  <circle cx="454" cy="364" r="5" fill="#2563eb"/>
+  <circle cx="490" cy="342" r="5" fill="#2563eb"/>
+  <circle cx="520" cy="332" r="5" fill="#2563eb"/>
+  <circle cx="482" cy="388" r="5" fill="#2563eb"/>
+  <circle cx="528" cy="378" r="5" fill="#2563eb"/>
+  <circle cx="550" cy="356" r="5" fill="#2563eb"/>
+</svg>

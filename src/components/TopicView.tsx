@@ -247,7 +247,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
       ) : showSubTopicOverview && subTopics ? (
         <div className="topics-grid">
           {subTopics.map((st) => {
-            const hasNotes = st.concepts.length > 0;
+            const populatedCount = st.concepts.filter(
+              (c) => c.blocks.length > 0
+            ).length;
+            const hasNotes = populatedCount > 0;
             return (
               <button
                 key={st.id}
@@ -272,8 +275,10 @@ export const TopicView: React.FC<TopicViewProps> = ({
                   </div>
                   <span className="topic-progress-badge">
                     {hasNotes
-                      ? `${st.concepts.length} ${st.concepts.length === 1 ? 'note' : 'notes'}`
-                      : 'Ready for notes'}
+                      ? `${populatedCount} ${populatedCount === 1 ? 'note' : 'notes'}`
+                      : st.concepts.length > 0
+                        ? `${st.concepts.length} subsections`
+                        : 'Ready for notes'}
                   </span>
                 </div>
 
@@ -476,7 +481,14 @@ export const TopicView: React.FC<TopicViewProps> = ({
                 <h2 className="concept-title">{activeConcept.title}</h2>
               </div>
 
-              <ConceptBlocks blocks={activeConcept.blocks} />
+              {activeConcept.blocks.length === 0 ? (
+                <div className="empty-mini-card">
+                  Ready for your <strong>{activeConcept.title}</strong> notes —
+                  share them in chat anytime and they will be added here.
+                </div>
+              ) : (
+                <ConceptBlocks blocks={activeConcept.blocks} />
+              )}
             </article>
           )}
         </div>
