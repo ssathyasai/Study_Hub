@@ -5,9 +5,9 @@ export const aimlDataScienceSection: Section = {
   order: 4,
   title: 'AIML and Data Science',
   shortTitle: 'AIML & DS',
-  tagline: 'Math foundations, ML algorithms, Deep Learning & GenAI',
+  tagline: 'Math foundations, ML algorithms, Deep Learning, NLP & GenAI',
   description:
-    'Statistics, Python data stack (NumPy, Pandas, Matplotlib, Seaborn), EDA, feature engineering, ML, Deep Learning, and GenAI.',
+    'Statistics, Python data stack (NumPy, Pandas, Matplotlib, Seaborn), EDA, feature engineering, ML, Deep Learning, NLP, and GenAI.',
   accentColor: '#a855f7',
   accentSoft: 'rgba(168, 85, 247, 0.14)',
   iconName: 'BrainCircuit',
@@ -17,6 +17,7 @@ export const aimlDataScienceSection: Section = {
     'Pandas',
     'Machine Learning',
     'Deep Learning',
+    'NLP',
   ],
   topics: [
     {
@@ -8735,8 +8736,16 @@ print(ans)`,
       ],
     },
     {
+      id: 'nlp',
+      title: '10. Natural Language Processing (NLP)',
+      description:
+        'Text preprocessing, tokenization, stemming & lemmatization, Bag of Words, TF-IDF, word embeddings (Word2Vec, GloVe, FastText), sequence models, and NLP tasks.',
+      tags: ['NLP', 'Tokenization', 'TF-IDF', 'Word2Vec', 'Text Processing'],
+      concepts: [],
+    },
+    {
       id: 'gen-ai',
-      title: '10. Gen AI',
+      title: '11. Gen AI',
       description:
         'Transformers, attention mechanisms, LLMs, prompting, embeddings, RAG, fine-tuning, and AI agents.',
       tags: ['Transformers', 'LLMs', 'RAG', 'Agents'],
