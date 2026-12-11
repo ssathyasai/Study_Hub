@@ -24,8 +24,8 @@ export const aimlDataScienceSection: Section = {
       id: 'statistics',
       title: '1. Statistics',
       description:
-        'Descriptive & inferential statistics, central tendency, dispersion, quartiles/IQR, Z-score, covariance/correlation, skewness/kurtosis, probability distributions, and confidence intervals.',
-      tags: ['Central Tendency', 'Variability', 'Skewness & Kurtosis', 'Distributions', 'CI'],
+        'Descriptive & inferential statistics, central tendency, dispersion, quartiles/IQR, Z-score, covariance/correlation, skewness/kurtosis, probability distributions, confidence intervals, and hypothesis testing.',
+      tags: ['Central Tendency', 'Variability', 'Skewness & Kurtosis', 'Distributions', 'CI', 'Hypothesis Testing'],
       concepts: [],
       subTopics: [
         {
@@ -821,6 +821,1455 @@ df["column"].kurt()`,
                     'Step 3 (Confidence Interval): CI = 50 ± 1.96 → Lower = 50 − 1.96 = 48.04, Upper = 50 + 1.96 = 51.96',
                   ],
                   answer: '48.04 kg to 51.96 kg (95% confidence)',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "stats-hypothesis-testing",
+          title: "6. Hypothesis Testing",
+          description: "Basics & 7-step hypothesis testing process, Z-Tests, T-Tests, F-Test, One-Way & Two-Way ANOVA, Tukey's HSD, Chi-Square tests, Pearson & Spearman correlation significance tests, and EDA test selection.",
+          tags: [
+            "Hypothesis Testing",
+            "Z-Test",
+            "T-Test",
+            "F-Test",
+            "ANOVA",
+            "Tukey HSD",
+            "Chi-Square",
+            "Correlation Tests",
+          ],
+          concepts: [
+            {
+              id: "stats-hyp-overview-process",
+              title: "Hypothesis Testing Overview, Basics & Process",
+              summary: "Core hypothesis testing terminology, decision rules, steps, and the 7-step Python workflow.",
+              difficulty: "Beginner",
+              estimatedMinutes: 15,
+              tags: ["H0 & H1", "P-value", "Significance Level", "Decision Rule", "7-Step Process"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "What is Hypothesis Testing?",
+                },
+                {
+                  type: "paragraph",
+                  text: "Hypothesis Testing is a statistical method used to test a claim or assumption about a population using sample data. It helps determine whether there is sufficient statistical evidence to reject an assumption or claim about a population.",
+                },
+                {
+                  type: "list",
+                  title: "Example — Assumption: The average battery life is 10 hours",
+                  items: [
+                    "Randomly select 50 batteries.",
+                    "Measure their battery life.",
+                    "Perform a statistical test.",
+                    "Decide whether to reject the company's claim.",
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "How is it helpful in Data Science?",
+                  items: [
+                    "Feature selection.",
+                    "ML model performance comparison.",
+                    "Identifying relationships between variables.",
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Basics of Hypothesis",
+                },
+                {
+                  type: "list",
+                  ordered: true,
+                  items: [
+                    "**Null Hypothesis (H₀):** The default assumption that there is no significant difference, effect or relationship.",
+                    "**Alternative Hypothesis (H₁):** The claim that a difference, effect or relationship exists.",
+                    "**Significance Level (α):** The acceptable probability of rejecting a true null hypothesis. Usually 0.05 (5%).",
+                    "**Confidence Level (1 − α):** The confidence level associated with the testing procedure. Usually 95%.",
+                    "**Test Statistic:** A numerical value calculated from sample data using a statistical test formula.",
+                    "**P-value:** The probability of obtaining a result as extreme as or more extreme than the observed result, assuming H₀ is true.",
+                    "**Critical Value:** A threshold used to determine whether to reject H₀.",
+                    "**Rejection Region:** The range of test statistic values for which H₀ is rejected.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision"],
+                  rows: [
+                    ["`P-value ≤ α`", "Reject H₀"],
+                    ["`P-value > α`", "Fail to reject H₀"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Steps of Hypothesis Testing",
+                  ordered: true,
+                  items: [
+                    "Define null (H₀) and alternative (H₁) hypotheses.",
+                    "Set the significance level (α = 0.05, usually).",
+                    "Collect sample data.",
+                    "Select a suitable statistical test and check its assumptions.",
+                    "Calculate the test statistic.",
+                    "Calculate the P-value.",
+                    "Compare the P-value with α.",
+                    "Reject or fail to reject H₀.",
+                    "Draw the final conclusion.",
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Hypothesis Testing Process",
+                },
+                {
+                  type: "paragraph",
+                  text: "**Step 1: Identify the problem** — Decide what you want to test using the dataset. Example: Is the average customer spending score different from 50?",
+                },
+                {
+                  type: "list",
+                  title: "Step 2: Formulate Hypotheses",
+                  items: [
+                    "**Null Hypothesis (H₀):** Average spending score = 50.",
+                    "**Alternative Hypothesis (H₁):** Average spending score ≠ 50.",
+                  ],
+                },
+                {
+                  type: "paragraph",
+                  text: "**Step 3: Choose Significance Level (α)** — Select the acceptable risk of Type I error (`alpha = 0.05`).",
+                },
+                {
+                  type: "table",
+                  title: "Step 4: Select the Appropriate Test (Based on data type, problem, and assumptions)",
+                  headers: ["Requirement", "Test"],
+                  rows: [
+                    ["Compare a mean with a known value", "Z-Test / One-Sample T-Test"],
+                    ["Compare two independent group means", "Independent T-Test"],
+                    ["Compare before and after values", "Paired T-Test"],
+                    ["Compare multiple group means", "ANOVA"],
+                    ["Association between categorical variables", "Chi-Square Test"],
+                  ],
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Step 5 & Step 6: Calculate Test Statistic, P-value, and Make a Decision in Python",
+                  code: "# Step 5: Calculate Test Statistic and P-value\nfrom scipy import stats\nt, p = stats.ttest_1samp(df[\"Spending_Score\"], 50)\n\n# Step 6: Make a Decision\nif p <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "callout",
+                  variant: "note",
+                  title: "Step 7: Draw Conclusion",
+                  text: "Suppose p-value = 0.02. Since 0.02 < 0.05, reject H₀. Conclusion: There is sufficient statistical evidence that the average spending score differs from 50.",
+                },
+                {
+                  type: "table",
+                  title: "Alpha (α) and Confidence Level*",
+                  headers: ["Alpha (α)", "Confidence Level*"],
+                  rows: [
+                    ["`0.10`", "90%"],
+                    ["`0.05`", "95%"],
+                    ["`0.01`", "99%"],
+                    ["`0.001`", "99.9%"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Easy Trick to Select Tail",
+                  headers: ["Question Keyword", "H₁", "Test"],
+                  rows: [
+                    ["Less, Below, Decreased", "`<`", "Left-Tailed"],
+                    ["Greater, Above, Increased", "`>`", "Right-Tailed"],
+                    ["Different, Changed, Not Equal", "`≠`", "Two-Tailed"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-z-test",
+              title: "Z-Test (One-Sample & Two-Sample)",
+              summary: "Parametric hypothesis test when data is normally distributed and population standard deviation (σ) is known.",
+              difficulty: "Beginner",
+              estimatedMinutes: 15,
+              tags: ["Z-Test", "One-Sample Z-Test", "Two-Sample Z-Test", "statsmodels"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "Z-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "**Z-Test is a parametric hypothesis test.** It is used to check if there is a significant difference between a sample mean (or proportion) and a population mean (or another sample mean) when the data follows a normal distribution and the population standard deviation is known.",
+                },
+                {
+                  type: "formula",
+                  label: "One-Sample Z-Test",
+                  expression: "Z = \\frac{x̅ - μ₀}{σ / \\sqrt{n}}",
+                },
+                {
+                  type: "list",
+                  title: "Z-Table Lookup",
+                  items: ["**Row:** Integer + first decimal digit.", "**Column:** Second decimal digit."],
+                },
+                {
+                  type: "table",
+                  title: "Z-Table Lookup Examples",
+                  headers: ["Z-value", "Row", "Column"],
+                  rows: [
+                    ["`−2.00`", "`−2.0`", "`0.00`"],
+                    ["`1.96`", "`1.9`", "`0.06`"],
+                    ["`−2.35`", "`−2.3`", "`0.05`"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "P-value Calculation",
+                  headers: ["Test", "Formula"],
+                  rows: [
+                    ["Left-Tailed (`<`)", "Table Value"],
+                    ["Right-Tailed (`>`)", "`1 − Table Value`"],
+                    ["Two-Tailed (`≠`)", "`2 × (1 − Table Value of |Z|)`"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Decision Rule (Generally, α = 0.05)",
+                  items: ["`P-value ≤ α` → Reject H₀", "`P-value > α` → Fail to reject H₀"],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-one-sample-z-examples.jpg",
+                  alt: "One-Sample Z-Test worked examples for left-tailed, right-tailed, and two-tailed tests",
+                  title: "One-Sample Z-Test Worked Examples",
+                  caption: "Left-tailed (Z = -2.00, P = 0.0228), Right-tailed (Z = 2.50, P = 0.0062), and Two-tailed (Z = 1.50, P = 0.1336).",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Direct Z-Test Function (Using statsmodels when raw sample data is available)",
+                  code: "from statsmodels.stats.weightstats import ztest\n\ndata = [97, 95, 98, 96, 99, 94]\n\nz, p = ztest(data, value=100, alternative=\"smaller\")\nprint(\"Z-Test statistic:\", z_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= 0.05:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "table",
+                  title: "One-Sample Z-Test Tails in statsmodels",
+                  headers: ["Test", "alternative"],
+                  rows: [
+                    ["Left-Tailed", "`\"smaller\"`"],
+                    ["Right-Tailed", "`\"larger\"`"],
+                    ["Two-Tailed", "`\"two-sided\"`"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Two-Sample Z-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Two-Sample Z-Test is used to determine whether the means of two independent populations are significantly different.",
+                },
+                {
+                  type: "formula",
+                  label: "Two-Sample Z-Test Formula",
+                  expression: "Z = \\frac{x̅₁ - x̅₂}{\\sqrt{\\frac{σ₁^{2}}{n₁} + \\frac{σ₂^{2}}{n₂}}}",
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-two-sample-z-examples.jpg",
+                  alt: "Two-Sample Z-Test worked examples comparing Company A and Company B salaries",
+                  title: "Two-Sample Z-Test Worked Examples",
+                  caption: "Left-tailed (Z = -2.00), Right-tailed (Z = 2.50), and Two-tailed (Z = 1.50) salary comparisons.",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Two-Sample Z-Test Python Implementation",
+                  code: "from statsmodels.stats.weightstats import ztest\n\nz, p = ztest(a, b, value=0, alternative=\"two-sided\")\n\nprint(\"Z-value:\", z)\nprint(\"P-value:\", p)\n\nif p <= 0.05:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "table",
+                  title: "All Three Tails",
+                  headers: ["Test", "Parameter"],
+                  rows: [
+                    ["Left-Tailed", "`alternative=\"smaller\"`"],
+                    ["Right-Tailed", "`alternative=\"larger\"`"],
+                    ["Two-Tailed", "`alternative=\"two-sided\"`"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-t-test",
+              title: "T-Test (One-Sample, Independent & Paired)",
+              summary: "Compare sample means when population standard deviation or variance is unknown across one-sample, independent, and paired designs.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 20,
+              tags: ["T-Test", "ttest_1samp", "ttest_ind", "ttest_rel", "Welch's T-Test"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "One-Sample T-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "**T-Test:** A statistical test used to check whether the difference between a sample mean and a given mean, or between two group means, is significant when the population standard deviation is unknown.",
+                },
+                {
+                  type: "list",
+                  title: "T-Test: T-Table Lookup",
+                  items: [
+                    "**Row:** Degrees of freedom (`df`).",
+                    "**Column:** Significance level (`α`), not calculated t-value.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Critical t-value Lookup",
+                  headers: ["Test", "Column", "Critical t-value"],
+                  rows: [
+                    ["Left-Tailed", "One-tail α", "`−(Table Value)`"],
+                    ["Right-Tailed", "One-tail α", "`+(Table Value)`"],
+                    ["Two-Tailed", "Two-tail α", "`±(Table Value)`"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Test", "Reject H₀ if"],
+                  rows: [
+                    ["Left-Tailed", "`t < −(Table Value)`"],
+                    ["Right-Tailed", "`t > +(Table Value)`"],
+                    ["Two-Tailed", "`|t| > Table Value`"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-one-sample-t-examples.jpg",
+                  alt: "One-Sample T-Test worked examples testing student scores against 50 marks",
+                  title: "One-Sample T-Test Worked Examples",
+                  caption: "Left-tailed (t = -2.00 vs -1.753), Right-tailed (t = 2.50 vs +1.753), and Two-tailed (|t| = 1.50 vs 2.131).",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "One-Sample T-Test Python Code",
+                  code: "# SYNTAX: ttest_1samp(a, popmean, alternative=\"two-sided\")\nfrom scipy.stats import ttest_1samp\n\ndata = [42, 45, 48, 46, 44, 47, 49]\nmu = 50\nalpha = 0.05\n\nt_stat, p_val = ttest_1samp(data, mu, alternative=\"less\")\n\nprint(\"T-value:\", t_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "list",
+                  title: "All three support the alternative parameter",
+                  items: [
+                    "`\"less\"` — Left-tailed",
+                    "`\"greater\"` — Right-tailed",
+                    "`\"two-sided\"` — Two-tailed (default)",
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Independent T-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "It is used to compare the means of two independent groups when the population variances are unknown.",
+                },
+                {
+                  type: "list",
+                  title: "Examples",
+                  items: [
+                    "Male employees vs Female employees (salary).",
+                    "Class A students vs Class B students (marks).",
+                    "Company A employees vs Company B employees (salary).",
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-independent-t-examples.jpg",
+                  alt: "Independent T-Test worked examples comparing Department A and Department B salaries with pooled variance",
+                  title: "Independent T-Test Worked Examples",
+                  caption: "Pooled-variance two-sample T-test across left-tailed (t = -2.236), right-tailed (t = 2.795), and two-tailed (|t| = 1.118).",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Independent T-Test Python Code",
+                  code: "# Syntax: stats.ttest_ind(a, b, equal_var=True, alternative=\"two-sided\")\nfrom scipy import stats\n\na = [42, 45, 48, 46, 44, 47, 49]\nb = [50, 52, 48, 55, 51, 53, 54]\nalpha = 0.05\n\nt_stat, p_val = stats.ttest_ind(a, b)\n\nprint(\"T-value:\", t_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "table",
+                  title: "Independent T-Test Parameters",
+                  headers: ["Parameter", "Meaning"],
+                  rows: [
+                    ["`a`", "First sample"],
+                    ["`b`", "Second sample"],
+                    ["`equal_var=True`", "Student's T-Test (default)"],
+                    ["`equal_var=False`", "Welch's T-Test"],
+                    [
+                      "`alternative`",
+                      "`less` → left tailed; `greater` → right tailed; `two-sided` → two tailed",
+                    ],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Paired T-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Paired T-Test is used to compare the means of two related groups when the population variance of their differences is unknown.",
+                },
+                {
+                  type: "list",
+                  title: "Examples of Paired Groups",
+                  items: [
+                    "Student marks before and after training.",
+                    "Patient weight before and after treatment.",
+                    "Employee performance before and after training.",
+                    "Blood pressure before and after medication.",
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-paired-t-examples.jpg",
+                  alt: "Paired T-Test worked examples for marks before and after training",
+                  title: "Paired T-Test Worked Examples",
+                  caption: "Paired differences d = after - before for left-tailed (t = -2.828), right-tailed (t = 2.828), and two-tailed (|t| = 1.414).",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Paired T-Test Python Code & Three Tails",
+                  code: "# Syntax: stats.ttest_rel(a, b, alternative=\"two-sided\")\nfrom scipy import stats\n\nbefore = [40, 45, 48, 42, 50]\nafter = [48, 52, 50, 49, 56]\nalpha = 0.05\n\nt_stat, p_val = stats.ttest_rel(after, before)\n\nprint(\"T-value:\", t_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")\n\n# Three Tails:\n# Left-Tailed (After < Before)\nstats.ttest_rel(after, before, alternative=\"less\")\n\n# Right-Tailed (After > Before)\nstats.ttest_rel(after, before, alternative=\"greater\")\n\n# Two-Tailed (After != Before)\nstats.ttest_rel(after, before, alternative=\"two-sided\")",
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-f-test",
+              title: "F-Test (Variance Comparison)",
+              summary: "Compare variances of two independent populations using the F-distribution and SciPy cdf/sf functions.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 12,
+              tags: ["F-Test", "Variance", "df1 & df2", "stats.f"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "F-Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "F-Test is used to compare the variances of two independent populations to check whether they are significantly different. **Example:** Comparing the consistency of product weights produced by two machines.",
+                },
+                {
+                  type: "formula",
+                  label: "F-Test Formula",
+                  expression: "F = \\frac{s₁^{2}}{s₂^{2}}",
+                  explanation: "Degrees of freedom: df₁ = n₁ − 1 (numerator), df₂ = n₂ − 1 (denominator).",
+                },
+                {
+                  type: "table",
+                  title: "Symbol Meaning",
+                  headers: ["Symbol", "Meaning"],
+                  rows: [
+                    ["`s₁²`", "First sample variance"],
+                    ["`s₂²`", "Second sample variance"],
+                    ["`n₁, n₂`", "Sample sizes"],
+                    ["`df₁`", "Numerator degrees of freedom"],
+                    ["`df₂`", "Denominator degrees of freedom"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Hypotheses",
+                  headers: ["Test", "H₀", "H₁"],
+                  rows: [
+                    ["Left-Tailed", "`σ₁² ≥ σ₂²`", "`σ₁² < σ₂²`"],
+                    ["Right-Tailed", "`σ₁² ≤ σ₂²`", "`σ₁² > σ₂²`"],
+                    ["Two-Tailed", "`σ₁² = σ₂²`", "`σ₁² ≠ σ₂²`"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "F-Table Checking",
+                  items: [
+                    "**Row:** Denominator degrees of freedom (`df₂`).",
+                    "**Column:** Numerator degrees of freedom (`df₁`).",
+                    "**Table selection:** Significance level (`α`), or `α/2` for a two-tailed test.",
+                    "**Table value:** Critical F-value.",
+                  ],
+                },
+                {
+                  type: "callout",
+                  variant: "note",
+                  title: "F-Distribution Property",
+                  text: "Unlike the T-distribution, the F-distribution is not symmetric and F-values are non-negative.",
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-f-test-examples.jpg",
+                  alt: "F-Test worked examples comparing Machine A and Machine B variances",
+                  title: "F-Test Worked Examples",
+                  caption: "Left-tailed (F = 0.20), Right-tailed (F = 5.00), and Two-tailed (F = 1.50) machine variance comparisons.",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "F-Test Python Code (Using numpy variance and scipy.stats.f)",
+                  code: "# SciPy does not provide a direct two-sample variance F-Test function like ttest_ind().\n# We calculate the F-value and use the built-in F-distribution functions.\n# Syntax:\n#   stats.f.cdf(f_stat, df1, df2)\n#   stats.f.sf(f_stat, df1, df2)\n\nimport numpy as np\nfrom scipy import stats\n\na = [10, 12, 14, 16, 18]\nb = [11, 12, 13, 14, 15]\nalpha = 0.05\n\nv1 = np.var(a, ddof=1)\nv2 = np.var(b, ddof=1)\n\nf_stat = v1 / v2\ndf1 = len(a) - 1\ndf2 = len(b) - 1\n\np_val = 2 * min(stats.f.cdf(f_stat, df1, df2),\n                stats.f.sf(f_stat, df1, df2))\n\nprint(\"F-value:\", f_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")\n\n# Three Tails\n# Left-Tailed\np_val = stats.f.cdf(f_stat, df1, df2)\n\n# Right-Tailed\np_val = stats.f.sf(f_stat, df1, df2)\n\n# Two-Tailed\np_val = 2 * min(stats.f.cdf(f_stat, df1, df2),\n                stats.f.sf(f_stat, df1, df2))",
+                },
+                {
+                  type: "table",
+                  title: "Parameter Meaning",
+                  headers: ["Parameter", "Meaning"],
+                  rows: [
+                    ["`ddof=1`", "Calculate sample variance"],
+                    ["`f_stat`", "Calculated F-value"],
+                    ["`df1`", "Numerator degrees of freedom"],
+                    ["`df2`", "Denominator degrees of freedom"],
+                    ["`cdf()`", "Left-tail probability"],
+                    ["`sf()`", "Right-tail probability"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-one-way-anova",
+              title: "ANOVA & One-Way ANOVA",
+              summary: "Compare means of three or more groups using between-group vs within-group variation and stats.f_oneway.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 18,
+              tags: ["ANOVA", "One-Way ANOVA", "SSB", "SSW", "f_oneway"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "ANOVA (Analysis of Variance)",
+                },
+                {
+                  type: "paragraph",
+                  text: "ANOVA is used to compare the means of three or more groups to check whether there is a statistically significant difference between them.",
+                },
+                {
+                  type: "list",
+                  title: "Examples",
+                  items: [
+                    "Comparing average marks of three different classes.",
+                    "Comparing average salaries across different departments.",
+                    "Comparing average Spending Scores across different regions.",
+                    "Comparing the performance of different teaching methods.",
+                  ],
+                },
+                {
+                  type: "callout",
+                  variant: "tip",
+                  title: "Why ANOVA?",
+                  text: "T-Test compares two group means. ANOVA can compare multiple group means in a single test.",
+                },
+                {
+                  type: "list",
+                  title: "Working Principle — ANOVA compares two types of variation",
+                  items: [
+                    "**Between-Group Variation:** Variation between group means.",
+                    "**Within-Group Variation:** Variation among observations within each group.",
+                  ],
+                },
+                {
+                  type: "paragraph",
+                  text: "A large F-value indicates that the differences between group means are large relative to the variation within groups.",
+                },
+                {
+                  type: "list",
+                  title: "Hypotheses",
+                  items: [
+                    "**Null Hypothesis (H₀):** All group means are equal (`H₀: μ₁ = μ₂ = μ₃`).",
+                    "**Alternative Hypothesis (H₁):** At least one group mean is different.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision"],
+                  rows: [
+                    ["`P-value ≤ α`", "Reject H₀"],
+                    ["`P-value > α`", "Fail to reject H₀"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Key Points",
+                  items: ["ANOVA uses the F-distribution.", "ANOVA is always a **right-tailed** test."],
+                },
+                {
+                  type: "heading",
+                  text: "One-Way ANOVA",
+                },
+                {
+                  type: "paragraph",
+                  text: "One-Way ANOVA is used to compare the means of three or more independent groups based on a single factor.",
+                },
+                {
+                  type: "table",
+                  title: "One-Way ANOVA Examples",
+                  headers: ["Independent Factor", "Groups", "Dependent Variable"],
+                  rows: [
+                    ["Teaching Method", "A, B, C", "Marks"],
+                    ["Department", "HR, IT, Sales", "Salary"],
+                    ["Region", "North, South, East, West", "Spending Score"],
+                    ["Fertilizer Type", "A, B, C", "Plant Growth"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "F-Table Checking (Same as F-Table)",
+                  items: [
+                    "**Row:** Within-group degrees of freedom (`dfW`).",
+                    "**Column:** Between-group degrees of freedom (`dfB`).",
+                    "**Table selection:** Significance level (`α`).",
+                    "**Table value:** Critical F-value.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "F-Value Decision Rule",
+                  headers: ["Condition", "Decision"],
+                  rows: [
+                    ["`F-value > Critical F-value`", "Reject H₀"],
+                    ["`F-value ≤ Critical F-value`", "Fail to reject H₀"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Formulas",
+                },
+                {
+                  type: "formula",
+                  label: "Grand Mean",
+                  expression: "x̅ = \\frac{∑ x_{ij}}{N}",
+                },
+                {
+                  type: "formula",
+                  label: "Sum of Squares Between Groups (SSB)",
+                  expression: "SSB = ∑_{i=1}^{k} n_{i} (x̅_{i} - x̅)^{2}",
+                },
+                {
+                  type: "formula",
+                  label: "Sum of Squares Within Groups (SSW)",
+                  expression: "SSW = ∑_{i=1}^{k} ∑_{j=1}^{n_{i}} (x_{ij} - x̅_{i})^{2}",
+                },
+                {
+                  type: "formula",
+                  label: "Mean Squares & F-Value",
+                  expression: "MSB = \\frac{SSB}{k - 1},   MSW = \\frac{SSW}{N - k},   F = \\frac{MSB}{MSW}",
+                  explanation: "Degrees of Freedom: df_B = k − 1 and df_W = N − k.",
+                },
+                {
+                  type: "table",
+                  title: "Symbol Meaning",
+                  headers: ["Symbol", "Meaning"],
+                  rows: [
+                    ["`k`", "Number of groups"],
+                    ["`N`", "Total number of observations"],
+                    ["`nᵢ`", "Number of observations in group i"],
+                    ["`x̅ᵢ`", "Individual group mean"],
+                    ["`x̅`", "Grand mean"],
+                    ["`xᵢⱼ`", "Individual observation"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-one-way-anova-examples.jpg",
+                  alt: "One-Way ANOVA worked examples showing significant and non-significant F-test results",
+                  title: "One-Way ANOVA Worked Examples",
+                  caption: "Left: Significant difference between 3 teaching methods (F = 27 > 5.143). Right: Insufficient evidence across 3 classes (F = 3 < 5.143).",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "One-Way ANOVA Python Code & Output",
+                  code: "# SYNTAX: stats.f_oneway(group1, group2, group3, ...)\nfrom scipy import stats\n\na = [2, 3, 4]\nb = [5, 6, 7]\nc = [8, 9, 10]\nalpha = 0.05\n\nf_stat, p_val = stats.f_oneway(a, b, c)\n\nprint(\"F-value:\", f_stat)\nprint(\"P-value:\", p_val)\n\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")\n\n# Output:\n# F-value: 27.0\n# P-value: 0.001\n# Reject H0",
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-two-way-anova",
+              title: "Two-Way ANOVA",
+              summary: "Compare group means based on two independent factors and test whether an interaction exists between them.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 15,
+              tags: ["Two-Way ANOVA", "Interaction Effect", "Main Effects", "Degrees of Freedom"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "Two-Way ANOVA",
+                },
+                {
+                  type: "paragraph",
+                  text: "Two-Way ANOVA is used to compare group means based on two independent factors and to determine whether there is an interaction between them.",
+                },
+                {
+                  type: "table",
+                  title: "1. Examples",
+                  headers: ["Factor 1", "Factor 2", "Dependent Variable"],
+                  rows: [
+                    ["Teaching Method", "Gender", "Marks"],
+                    ["Department", "Experience Level", "Salary"],
+                    ["Region", "Gender", "Spending Score"],
+                    ["Fertilizer Type", "Water Level", "Plant Growth"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Working Principle",
+                },
+                {
+                  type: "paragraph",
+                  text: "Consider the effect of **Teaching Method** and **Gender** on **Marks**.",
+                },
+                {
+                  type: "table",
+                  title: "Sample Data: Teaching Method vs Gender",
+                  headers: ["Teaching Method", "Male", "Female"],
+                  rows: [
+                    ["Method A", "60, 65, 70", "65, 70, 75"],
+                    ["Method B", "70, 75, 80", "75, 80, 85"],
+                    ["Method C", "80, 85, 90", "85, 90, 95"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Two-Way ANOVA checks three effects",
+                  items: [
+                    "**Factor A:** Does teaching method affect marks?",
+                    "**Factor B:** Does gender affect marks?",
+                    "**Interaction (A × B):** Does the effect of teaching method on marks depend on gender?",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Hypotheses (Each effect has a separate F-value and p-value)",
+                  headers: ["Effect", "H₀", "H₁"],
+                  rows: [
+                    ["Factor A", "No significant effect", "Significant effect"],
+                    ["Factor B", "No significant effect", "Significant effect"],
+                    ["Interaction", "No interaction", "Interaction exists"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Formulas",
+                },
+                {
+                  type: "formula",
+                  label: "F-values for Factor A, Factor B, and Interaction",
+                  expression: "F_{A} = \\frac{MS_{A}}{MS_{E}},   F_{B} = \\frac{MS_{B}}{MS_{E}},   F_{AB} = \\frac{MS_{AB}}{MS_{E}}",
+                },
+                {
+                  type: "table",
+                  title: "Degrees of Freedom (Balanced Two-Way ANOVA with replication)",
+                  headers: ["Source", "Degrees of Freedom"],
+                  rows: [
+                    ["Factor A", "`a − 1`"],
+                    ["Factor B", "`b − 1`"],
+                    ["Interaction (A × B)", "`(a − 1)(b − 1)`"],
+                    ["Error", "`N − ab`"],
+                    ["Total", "`N − 1`"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Where",
+                  items: [
+                    "`a` = Number of levels in Factor A.",
+                    "`b` = Number of levels in Factor B.",
+                    "`N` = Total number of observations.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "F-Table Checking (Table selection: α = 0.05)",
+                  headers: ["Effect", "df₁ (Column)", "df₂ (Row)"],
+                  rows: [
+                    ["Factor A", "`a − 1`", "`N − ab`"],
+                    ["Factor B", "`b − 1`", "`N − ab`"],
+                    ["Interaction", "`(a − 1)(b − 1)`", "`N − ab`"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Decision Rule",
+                  items: [
+                    "`F-value > Critical F-value` → Reject H₀.",
+                    "`F-value ≤ Critical F-value` → Fail to reject H₀.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "One-Way vs Two-Way ANOVA",
+                  headers: ["Feature", "One-Way", "Two-Way"],
+                  rows: [
+                    ["Independent factors", "One", "Two"],
+                    ["Dependent variable", "One", "One"],
+                    ["Interaction effect", "No", "Yes"],
+                    ["F-values", "One", "Three (with interaction)"],
+                    ["Distribution", "F-distribution", "F-distribution"],
+                    ["Tail", "Right-tailed", "Right-tailed"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-two-way-anova-example.jpg",
+                  alt: "Two-Way ANOVA complete worked example for Teaching Method and Gender",
+                  title: "Two-Way ANOVA – Worked Example",
+                  caption: "Step-by-step calculation of means, SSA, SSB, SS_AB, SSE, degrees of freedom, ANOVA table, and conclusion.",
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-tukey-hsd",
+              title: "Tukey's HSD Test",
+              summary: "Post-hoc pairwise test after ANOVA to find which specific group means differ significantly.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 12,
+              tags: ["Tukey HSD", "Post-Hoc", "Pairwise Comparison", "Studentized Range"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "Tukey's HSD Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Tukey's HSD Test is used to identify which specific group means are significantly different after ANOVA. **HSD: Honestly Significant Difference.** Suppose we have three groups: A, B and C.",
+                },
+                {
+                  type: "table",
+                  title: "ANOVA vs Tukey HSD",
+                  headers: ["Test", "Purpose"],
+                  rows: [
+                    ["ANOVA", "Checks whether at least one group mean is different"],
+                    ["Tukey HSD", "Identifies which specific group means are different"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Tukey's HSD performs pairwise comparisons",
+                  items: ["Group A vs Group B", "Group A vs Group C", "Group B vs Group C"],
+                },
+                {
+                  type: "list",
+                  title: "Hypotheses (For each pair of groups)",
+                  items: [
+                    "**H₀:** Both group means are equal (`H₀: μᵢ = μⱼ`).",
+                    "**H₁:** Both group means are different (`H₁: μᵢ ≠ μⱼ`).",
+                  ],
+                },
+                {
+                  type: "formula",
+                  label: "Tukey's HSD Formula (For groups with equal sample sizes)",
+                  expression: "HSD = q_{critical} \\sqrt{\\frac{MSW}{n}}",
+                },
+                {
+                  type: "table",
+                  title: "Symbol Meaning",
+                  headers: ["Symbol", "Meaning"],
+                  rows: [
+                    ["`q`", "Critical value from Studentized Range Table"],
+                    ["`MSW`", "Mean Square Within Groups (from ANOVA)"],
+                    ["`n`", "Number of observations per group"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Q-Table Checking",
+                  items: [
+                    "**Row:** Within-group degrees of freedom (`N − k`).",
+                    "**Column:** Number of groups (`k`).",
+                    "**Table selection:** `α (0.05)`.",
+                    "**Table value:** Critical q-value.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision"],
+                  rows: [
+                    ["`Mean Difference > HSD`", "Reject H₀"],
+                    ["`Mean Difference ≤ HSD`", "Fail to reject H₀"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-tukey-hsd-example.jpg",
+                  alt: "Tukey's HSD Test worked example comparing groups A, B, and C",
+                  title: "Tukey's HSD Test – Worked Example",
+                  caption: "Group means, ANOVA check (F = 27.000), HSD = 2.505, and pairwise conclusions for A vs B, A vs C, and B vs C.",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Tukey's HSD Test – Python Code (Syntax & Example)",
+                  code: "# Syntax:\nfrom scipy import stats\nresult = stats.tukey_hsd(group1, group2, group3)\n\n# Example:\na = [2, 3, 4]\nb = [5, 6, 7]\nc = [8, 9, 10]\nalpha = 0.05\n\n# One-Way ANOVA\nf_stat, p_val = stats.f_oneway(a, b, c)\n\n# Tukey HSD Test\nif p_val <= alpha:\n    result = stats.tukey_hsd(a, b, c)\n    print(result)\nelse:\n    print(\"No significant difference in ANOVA\")",
+                },
+                {
+                  type: "table",
+                  title: "OUTPUT",
+                  headers: ["Comparison", "Mean Difference", "P-value"],
+                  rows: [
+                    ["A vs B", "`-3.0`", "`0.023`"],
+                    ["A vs C", "`-6.0`", "`0.001`"],
+                    ["B vs C", "`-3.0`", "`0.023`"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Interpretation",
+                  items: [
+                    "**p-value ≤ α:** Reject H₀ → Significant difference between group means.",
+                    "**p-value > α:** Fail to reject H₀ → No statistically significant difference between group means.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Pairwise Decisions",
+                  headers: ["Comparison", "Decision", "Interpretation"],
+                  rows: [
+                    ["A vs B", "Reject H₀", "Significant difference"],
+                    ["A vs C", "Reject H₀", "Significant difference"],
+                    ["B vs C", "Reject H₀", "Significant difference"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-chi-square",
+              title: "Chi-Square Tests (Independence & Goodness of Fit)",
+              summary: "Check association between categorical variables or compare observed counts against expected frequencies.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 20,
+              tags: ["Chi-Square", "Independence", "Goodness of Fit", "chi2_contingency", "chisquare"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "Chi-Square Test (χ² Test)",
+                },
+                {
+                  type: "paragraph",
+                  text: "Chi-Square Test is used to check whether categorical variables are associated or whether observed frequencies differ significantly from expected frequencies.",
+                },
+                {
+                  type: "table",
+                  title: "Chi-Square Test of Independence — Dataset 1: Gender vs Product Preference",
+                  headers: ["Gender", "Mobile", "Laptop", "Tablet", "Total"],
+                  rows: [
+                    ["Male", "40", "30", "10", "80"],
+                    ["Female", "20", "30", "30", "80"],
+                    ["Total", "60", "60", "40", "160"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Chi-Square Goodness of Fit — Dataset 1: Customer Preference",
+                  headers: ["Colour", "Observed", "Expected"],
+                  rows: [
+                    ["Red", "40", "25"],
+                    ["Blue", "30", "25"],
+                    ["Green", "20", "25"],
+                    ["Black", "10", "25"],
+                    ["Total", "100", "100"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Types of Chi-Square Tests",
+                  headers: ["Test", "Purpose", "Example"],
+                  rows: [
+                    [
+                      "Independence",
+                      "Checks association between two categorical variables",
+                      "Gender and product preference",
+                    ],
+                    [
+                      "Goodness of Fit",
+                      "Compares observed and expected frequencies",
+                      "Checking whether a die is fair",
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Working Principle — Chi-Square compares two types of frequencies",
+                  items: [
+                    "**Observed Frequency (O):** Actual count collected from data.",
+                    "**Expected Frequency (E):** Expected count assuming H₀ is true.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Observed vs Expected Example",
+                  headers: ["Category", "Observed", "Expected"],
+                  rows: [
+                    ["A", "30", "25"],
+                    ["B", "20", "25"],
+                    ["C", "35", "25"],
+                    ["D", "15", "25"],
+                  ],
+                },
+                {
+                  type: "paragraph",
+                  text: "A larger difference between observed and expected frequencies generally produces a larger Chi-Square value.",
+                },
+                {
+                  type: "formula",
+                  label: "Chi-Square Formula",
+                  expression: "χ^{2} = ∑ \\frac{(O - E)^{2}}{E}",
+                  explanation: "O = Observed frequency, E = Expected frequency, χ² = Chi-Square statistic.",
+                },
+                {
+                  type: "list",
+                  title: "Degrees of Freedom & Table Checking",
+                  items: [
+                    "**Test of Independence:** `df = (r − 1)(c − 1)` (where r = number of rows, c = number of columns).",
+                    "**Goodness of Fit:** `df = k − 1` (where k = number of categories; assumes no distribution parameters are estimated from the data).",
+                    "**Chi-Square Table Checking:** Row = Degrees of freedom (`df`), Column = Significance level (`α`), Table value = Critical Chi-Square value.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision"],
+                  rows: [
+                    ["`χ² > Critical χ²`", "Reject H₀"],
+                    ["`χ² ≤ Critical χ²`", "Fail to reject H₀"],
+                    ["`p-value ≤ α`", "Reject H₀"],
+                    ["`p-value > α`", "Fail to reject H₀"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Chi-Square Test of Independence",
+                },
+                {
+                  type: "paragraph",
+                  text: "Chi-Square Test of Independence is used to check whether two categorical variables are significantly associated or independent.",
+                },
+                {
+                  type: "table",
+                  title: "Examples",
+                  headers: ["Variable 1", "Variable 2"],
+                  rows: [
+                    ["Gender", "Product Preference"],
+                    ["Education", "Employment Status"],
+                    ["Region", "Payment Method"],
+                    ["Smoking", "Disease Status"],
+                    ["Department", "Job Satisfaction"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Hypotheses",
+                  items: [
+                    "**H₀:** Both categorical variables are independent (no association).",
+                    "**H₁:** Both categorical variables are dependent (association exists).",
+                  ],
+                },
+                {
+                  type: "formula",
+                  label: "Expected Frequency & Chi-Square Statistic",
+                  expression: "E = \\frac{Row Total × Column Total}{Grand Total},   χ^{2} = ∑ \\frac{(O - E)^{2}}{E}",
+                  explanation: "Degrees of Freedom: df = (r − 1)(c − 1), where O = Observed frequency, E = Expected frequency, r = rows, c = columns.",
+                },
+                {
+                  type: "list",
+                  title: "Chi-Square Table Checking",
+                  items: [
+                    "**Row:** `df = (r − 1)(c − 1)`.",
+                    "**Column:** `α = 0.05` (right-tail probability).",
+                    "**Table value:** Critical `χ²` value.",
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision", "Interpretation"],
+                  rows: [
+                    ["`χ² > Critical χ²`", "Reject H₀", "Association exists"],
+                    ["`χ² ≤ Critical χ²`", "Fail to reject H₀", "Insufficient evidence of association"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-chi-square-independence-example.jpg",
+                  alt: "Chi-Square Test of Independence worked example for gender and product preference",
+                  title: "Chi-Square Test of Independence — Worked Example",
+                  caption: "Expected frequencies calculation, χ² = 16.667 > 5.991 at α = 0.05 (df = 2) leading to rejecting H₀.",
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Chi-Square Test of Independence — Python Syntax & Dataset Example",
+                  code: "# Python Syntax\nfrom scipy import stats\nchi2, p_val, df, exp = stats.chi2_contingency(table)\n\n# Python Code Using Dataset (Gender and Region columns)\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"customers.csv\")\n\n# Create contingency table\ntable = pd.crosstab(df['Gender'], df['Region'])\n\n# Chi-Square Test\nchi2, p_val, dof, exp = stats.chi2_contingency(table)\n\nprint(\"Chi-Square:\", chi2)\nprint(\"P-value:\", p_val)\nprint(\"Degrees of Freedom:\", dof)\n\nalpha = 0.05\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "table",
+                  title: "Interpretation",
+                  headers: ["Condition", "Decision", "Interpretation"],
+                  rows: [
+                    ["`p-value ≤ 0.05`", "Reject H₀", "Gender and Region are significantly associated"],
+                    ["`p-value > 0.05`", "Fail to reject H₀", "Insufficient evidence of association"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Chi-Square Goodness of Fit Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Chi-Square Goodness of Fit Test is used to check whether observed frequencies match the expected frequencies of a categorical variable.",
+                },
+                {
+                  type: "table",
+                  title: "Example Datasets",
+                  headers: ["Dataset", "Purpose"],
+                  rows: [
+                    ["Dice Rolling", "Check whether a die is fair"],
+                    ["Coin Tossing", "Check whether heads and tails are equally likely"],
+                    ["Product Preference", "Check whether all products are equally preferred"],
+                    ["Customer Arrival", "Check whether customers arrive equally across weekdays"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "Hypotheses",
+                  items: [
+                    "**H₀:** Observed frequencies follow the expected distribution.",
+                    "**H₁:** Observed frequencies do not follow the expected distribution.",
+                  ],
+                },
+                {
+                  type: "formula",
+                  label: "Goodness of Fit Formulas",
+                  expression: "E_{i} = N × P_{i},   E = \\frac{N}{k} (equal probabilities),   χ^{2} = ∑ \\frac{(O - E)^{2}}{E}",
+                  explanation: "Degrees of Freedom: df = k − 1, where N = total observations, k = number of categories, Pᵢ = expected probability.",
+                },
+                {
+                  type: "list",
+                  title: "Chi-Square Table Checking",
+                  items: [
+                    "**Row:** `df = k − 1`.",
+                    "**Column:** `α = 0.05`.",
+                    "**Table value:** Critical `χ²` value.",
+                    "**Tail:** Right-tailed.",
+                  ],
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Chi-Square Goodness of Fit — Python Syntax & Dataset Example",
+                  code: "# Python Syntax\nfrom scipy import stats\nchi2, p_val = stats.chisquare(f_obs, f_exp)\n\n# Python Code Using Dataset (Product column)\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"customers.csv\")\n\n# Observed frequencies\nobs = df['Product'].value_counts()\n\n# Expected frequencies (equal preference)\nexp = [obs.sum() / len(obs)] * len(obs)\n\n# Goodness of Fit Test\nchi2, p_val = stats.chisquare(obs, exp)\n\nprint(\"Chi-Square:\", chi2)\nprint(\"P-value:\", p_val)\n\nalpha = 0.05\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")",
+                },
+                {
+                  type: "table",
+                  title: "Interpretation",
+                  headers: ["Condition", "Decision", "Interpretation"],
+                  rows: [
+                    [
+                      "`p-value ≤ 0.05`",
+                      "Reject H₀",
+                      "Product preferences differ significantly from equal preference",
+                    ],
+                    ["`p-value > 0.05`", "Fail to reject H₀", "Insufficient evidence of unequal preference"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Independence vs Goodness of Fit",
+                  headers: ["Feature", "Independence", "Goodness of Fit"],
+                  rows: [
+                    ["Categorical variables", "Two", "One"],
+                    ["Purpose", "Checks association", "Checks distribution"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "stats-hyp-correlation-eda",
+              title: "Correlation Significance Tests & EDA Selection",
+              summary: "Pearson & Spearman correlation significance tests with formulas, Python code, worked examples, and real-world EDA test selection.",
+              difficulty: "Intermediate",
+              estimatedMinutes: 20,
+              tags: ["Pearson", "Spearman", "pearsonr", "spearmanr", "EDA Test Selection"],
+              blocks: [
+                {
+                  type: "heading",
+                  text: "Correlation Significance Tests",
+                },
+                {
+                  type: "paragraph",
+                  text: "Correlation Significance Tests are used to check whether the correlation between two variables is statistically significant. The correlation coefficient ranges from `−1` to `+1`.",
+                },
+                {
+                  type: "table",
+                  title: "Correlation Coefficient Guidelines (General guidelines, not fixed statistical rules)",
+                  headers: ["Coefficient", "Interpretation"],
+                  rows: [
+                    ["`+1`", "Perfect positive correlation"],
+                    ["`0.7 to 0.99`", "Strong positive correlation"],
+                    ["`0.3 to 0.69`", "Moderate positive correlation"],
+                    ["`0.01 to 0.29`", "Weak positive correlation"],
+                    ["`0`", "No measured correlation"],
+                    ["`−0.01 to −0.29`", "Weak negative correlation"],
+                    ["`−0.3 to −0.69`", "Moderate negative correlation"],
+                    ["`−0.7 to −0.99`", "Strong negative correlation"],
+                    ["`−1`", "Perfect negative correlation"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Hypotheses (Null Hypothesis H₀: Population correlation is zero, ρ = 0)",
+                  headers: ["Tail", "Alternative Hypothesis"],
+                  rows: [
+                    ["Left-tailed", "`ρ < 0`"],
+                    ["Right-tailed", "`ρ > 0`"],
+                    ["Two-tailed", "`ρ ≠ 0`"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Decision Rule",
+                  headers: ["Condition", "Decision", "Interpretation"],
+                  rows: [
+                    ["`p-value ≤ α`", "Reject H₀", "Statistically significant correlation"],
+                    ["`p-value > α`", "Fail to reject H₀", "Insufficient evidence of correlation"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Example Datasets & Suitable Test",
+                  headers: ["Variable 1", "Variable 2", "Suitable Test"],
+                  rows: [
+                    ["Experience", "Salary", "Pearson"],
+                    ["Height", "Weight", "Pearson"],
+                    ["Study Hours", "Marks", "Pearson"],
+                    ["Student Rank", "Interview Rank", "Spearman"],
+                    ["Satisfaction Rating", "Service Rating", "Spearman"],
+                  ],
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Python Functions",
+                  code: "from scipy import stats\n\n# Pearson Correlation\nr, p_val = stats.pearsonr(x, y)\n\n# Spearman Correlation\nr, p_val = stats.spearmanr(x, y)",
+                },
+                {
+                  type: "table",
+                  title: "Correlation vs Correlation Significance",
+                  headers: ["Correlation Coefficient", "P-value"],
+                  rows: [
+                    ["Measures strength and direction", "Measures statistical significance"],
+                    ["Ranges from −1 to +1", "Ranges from 0 to 1"],
+                    ["Indicates how variables are related", "Indicates evidence against zero correlation"],
+                  ],
+                },
+                {
+                  type: "heading",
+                  text: "Pearson Correlation Significance Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Pearson Correlation Test is used to measure the strength, direction and statistical significance of the linear relationship between two numerical variables.",
+                },
+                {
+                  type: "table",
+                  title: "Example Datasets",
+                  headers: ["Variable 1", "Variable 2"],
+                  rows: [
+                    ["Experience", "Salary"],
+                    ["Study Hours", "Marks"],
+                    ["Height", "Weight"],
+                    ["Advertising Cost", "Sales"],
+                    ["Annual Income", "Spending Score"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Hypotheses (H₀: No linear correlation; H₁: Linear correlation exists)",
+                  headers: ["Tail", "H₀", "H₁"],
+                  rows: [
+                    ["Left-tailed", "`ρ ≥ 0`", "`ρ < 0`"],
+                    ["Right-tailed", "`ρ ≤ 0`", "`ρ > 0`"],
+                    ["Two-tailed", "`ρ = 0`", "`ρ ≠ 0`"],
+                  ],
+                },
+                {
+                  type: "formula",
+                  label: "Pearson Correlation Coefficient & T-Statistic",
+                  expression: "r = \\frac{∑(x_{i} - x̅)(y_{i} - y̅)}{\\sqrt{∑(x_{i} - x̅)^{2} ∑(y_{i} - y̅)^{2}}},   t = \\frac{r\\sqrt{n - 2}}{\\sqrt{1 - r^{2}}}",
+                  explanation: "Degrees of Freedom: df = n − 2, where r = correlation coefficient and n = number of paired observations.",
+                },
+                {
+                  type: "list",
+                  title: "T-Table Checking",
+                  items: [
+                    "**Row:** `df = n − 2`.",
+                    "**Column:** `α` for one-tailed or `α/2` for two-tailed (in a one-tail table).",
+                    "**Table value:** Critical T-value.",
+                  ],
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Pearson Correlation — Python Syntax, Code & Three Tails",
+                  code: "# Python Syntax\nfrom scipy import stats\nr, p_val = stats.pearsonr(x, y)\n\n# Python Code\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"customers.csv\")\n\nx = df['Annual_Income']\ny = df['Spending_Score']\n\nr, p_val = stats.pearsonr(x, y)\n\nprint(\"Correlation:\", r)\nprint(\"P-value:\", p_val)\n\nalpha = 0.05\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")\n\n# Three Tails:\n# Left-tailed\nr, p_val = stats.pearsonr(x, y, alternative=\"less\")\n# Right-tailed\nr, p_val = stats.pearsonr(x, y, alternative=\"greater\")\n# Two-tailed\nr, p_val = stats.pearsonr(x, y, alternative=\"two-sided\")",
+                },
+                {
+                  type: "table",
+                  title: "Interpretation",
+                  headers: ["Condition", "Interpretation"],
+                  rows: [
+                    ["`r > 0`", "Positive linear correlation"],
+                    ["`r < 0`", "Negative linear correlation"],
+                    ["`r = 0`", "No linear correlation"],
+                    ["`p-value ≤ 0.05`", "Statistically significant correlation"],
+                    ["`p-value > 0.05`", "Insufficient evidence of correlation"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Example Output",
+                  headers: ["Correlation (r)", "P-value", "Interpretation"],
+                  rows: [
+                    ["`0.85`", "`0.001`", "Strong positive, significant"],
+                    ["`−0.82`", "`0.002`", "Strong negative, significant"],
+                    ["`0.15`", "`0.420`", "Weak positive, not significant"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-pearson-correlation-example.jpg",
+                  alt: "Pearson Correlation Significance Test numerical worked example",
+                  title: "Pearson Correlation Significance Test — Numerical Example",
+                  caption: "Calculation of r = 0.7746 and t = 2.1213 (< 3.182) failing to reject H₀ at α = 0.05.",
+                },
+                {
+                  type: "heading",
+                  text: "Spearman Rank Correlation Significance Test",
+                },
+                {
+                  type: "paragraph",
+                  text: "Spearman Correlation Test is used to measure the strength, direction and statistical significance of the monotonic relationship between two variables using ranks.",
+                },
+                {
+                  type: "table",
+                  title: "Example Datasets",
+                  headers: ["Variable 1", "Variable 2"],
+                  rows: [
+                    ["Student Rank", "Interview Rank"],
+                    ["Customer Rating", "Satisfaction Rating"],
+                    ["Experience", "Performance Rating"],
+                    ["Product Price", "Demand"],
+                    ["Study Hours", "Marks"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Hypotheses",
+                  headers: ["Tail", "H₀", "H₁"],
+                  rows: [
+                    ["Left-tailed", "`ρₛ ≥ 0`", "`ρₛ < 0`"],
+                    ["Right-tailed", "`ρₛ ≤ 0`", "`ρₛ > 0`"],
+                    ["Two-tailed", "`ρₛ = 0`", "`ρₛ ≠ 0`"],
+                  ],
+                },
+                {
+                  type: "formula",
+                  label: "Spearman Correlation Coefficient & Approximate T-Statistic",
+                  expression: "r_{s} = 1 - \\frac{6 ∑ d_{i}^{2}}{n(n^{2} - 1)},   t = \\frac{r_{s}\\sqrt{n - 2}}{\\sqrt{1 - r_{s}^{2}}}",
+                  explanation: "Without tied ranks: dᵢ = R_xi − R_yi, Degrees of Freedom: df = n − 2.",
+                },
+                {
+                  type: "table",
+                  title: "Symbol Meaning",
+                  headers: ["Symbol", "Meaning"],
+                  rows: [
+                    ["`rₛ`", "Spearman correlation coefficient"],
+                    ["`Rₓ`", "Rank of X"],
+                    ["`Rᵧ`", "Rank of Y"],
+                    ["`dᵢ`", "Difference between ranks"],
+                    ["`n`", "Number of paired observations"],
+                  ],
+                },
+                {
+                  type: "list",
+                  title: "T-Table Checking (Approximate Method)",
+                  items: [
+                    "**Row:** `df = n − 2`.",
+                    "**Column:** `α` for one-tailed or `α/2` for two-tailed.",
+                    "**Table value:** Critical T-value.",
+                  ],
+                },
+                {
+                  type: "code",
+                  language: "python",
+                  caption: "Spearman Rank Correlation — Python Syntax, Code & Three Tails",
+                  code: "# Python Syntax\nfrom scipy import stats\nr, p_val = stats.spearmanr(x, y)\n\n# Python Code Using Dataset\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"customers.csv\")\n\nx = df['Annual_Income']\ny = df['Spending_Score']\n\nr, p_val = stats.spearmanr(x, y)\n\nprint(\"Correlation:\", r)\nprint(\"P-value:\", p_val)\n\nalpha = 0.05\nif p_val <= alpha:\n    print(\"Reject H0\")\nelse:\n    print(\"Fail to reject H0\")\n\n# Three Tails:\n# Left-tailed\nr, p_val = stats.spearmanr(x, y, alternative=\"less\")\n# Right-tailed\nr, p_val = stats.spearmanr(x, y, alternative=\"greater\")\n# Two-tailed\nr, p_val = stats.spearmanr(x, y, alternative=\"two-sided\")",
+                },
+                {
+                  type: "table",
+                  title: "Interpretation",
+                  headers: ["Condition", "Interpretation"],
+                  rows: [
+                    ["`r > 0`", "Positive monotonic correlation"],
+                    ["`r < 0`", "Negative monotonic correlation"],
+                    ["`r = 0`", "No measured rank correlation"],
+                    ["`p-value ≤ 0.05`", "Statistically significant correlation"],
+                    ["`p-value > 0.05`", "Insufficient evidence of correlation"],
+                  ],
+                },
+                {
+                  type: "table",
+                  title: "Pearson vs Spearman",
+                  headers: ["Feature", "Pearson", "Spearman"],
+                  rows: [
+                    ["Relationship", "Linear", "Monotonic"],
+                    ["Calculation", "Actual values", "Ranks"],
+                    ["Data type", "Numerical", "Numerical or ordinal"],
+                    ["Outlier sensitivity", "High", "Generally lower"],
+                    ["Test type", "Parametric", "Non-parametric"],
+                    ["Python", "`pearsonr()`", "`spearmanr()`"],
+                  ],
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-spearman-correlation-examples.jpg",
+                  alt: "Spearman Rank Correlation left-tailed, right-tailed, and two-tailed worked examples",
+                  title: "Spearman Rank Correlation — Worked Examples",
+                  caption: "1. Left-Tailed (r_s = -0.9), 2. Right-Tailed (r_s = 0.9), and 3. Two-Tailed (r_s = 0.5) rank correlation examples.",
+                },
+                {
+                  type: "heading",
+                  text: "Hypothesis Testing in Real-World EDA",
+                },
+                {
+                  type: "paragraph",
+                  text: "In real-world EDA, hypothesis testing is used to determine whether the differences, patterns and relationships observed in a dataset are statistically significant or could be due to random variation. Using these results, we can make better decisions in **feature selection, feature engineering, business analysis and model building.**",
+                },
+                {
+                  type: "image",
+                  src: "/images/statistics/hyp-eda-test-selection.png",
+                  alt: "How to Select a Test in EDA flowchart mapping Bivariate Analysis variable types to statistical tests",
+                  title: "How to Select a Test in EDA",
+                  caption: "Bivariate Analysis decision guide: Numerical vs Numerical (Pearson, Spearman), Categorical vs Numerical (Z-Test, T-Test, ANOVA, Tukey HSD), and Categorical vs Categorical (Chi-Square Independence).",
+                },
+                {
+                  type: "list",
+                  title: "Based on these results, we can",
+                  items: [
+                    "**Feature Selection:** Identify potentially useful features.",
+                    "**Feature Engineering:** Identify useful feature combinations.",
+                    "**Decision Making:** Make evidence-based business decisions.",
+                  ],
+                },
+                {
+                  type: "callout",
+                  variant: "tip",
+                  title: "In Machine Learning",
+                  text: "We use these tests to identify potentially relevant features for predicting the target variable and then validate them using model performance.",
                 },
               ],
             },
@@ -7956,14 +9405,15 @@ print("Stacking Accuracy:", accuracy_score(y_test, y_pred))`,
           id: 'dl-transformers',
           title: '9. Transformers',
           description:
-            'Attention Mechanism, Self-Attention, Multi-Head Attention, Masked Self-Attention, Cross-Attention, Encoder–Decoder Step-by-Step Architecture, Numerical Examples, PyTorch/HuggingFace Code, and Encoder-Only vs Decoder-Only Variants.',
+            'Overview & Attention Mechanism, Types of Attention Mechanisms, Transformer Working (Phase 1 to Phase 4), PyTorch/HuggingFace Code, and Types of Transformers.',
           tags: [
             'Transformers',
+            'Types of Attention Mechanisms',
             'Self-Attention',
             'Multi-Head Attention',
-            'Masked Attention',
+            'Masked Self-Attention',
             'Cross-Attention',
-            'Encoder-Decoder',
+            'Transformer Working',
             'BERT',
             'GPT',
             'PyTorch',
@@ -7971,9 +9421,9 @@ print("Stacking Accuracy:", accuracy_score(y_test, y_pred))`,
           concepts: [
             {
               id: 'dl-transformer-overview',
-              title: 'Overview, Attention Mechanism & Worked Example',
+              title: 'Overview & Attention Mechanism',
               summary:
-                'Why Transformers replaced RNNs/LSTMs, Attention mechanism (Q, K, V), Scaled Dot-Product formula, worked numerical example on "The cat is hungry.", and the 4 types of attention.',
+                'Why Transformers replaced RNNs/LSTMs, Attention mechanism (Q, K, V), Scaled Dot-Product formula, worked example on "The cat is hungry.", and overview table of attention types.',
               tags: ['Overview', 'Attention Mechanism', 'Q K V', 'RNN vs Transformer'],
               blocks: [
                 {
@@ -8095,226 +9545,262 @@ print("Stacking Accuracy:", accuracy_score(y_test, y_pred))`,
               ],
             },
             {
-              id: 'dl-transformer-self-multihead',
-              title: 'A. Self-Attention & B. Multi-Head Attention',
+              id: 'dl-types-of-attention',
+              title: 'Types of Attention Mechanisms',
               summary:
-                'How every token computes contextualized Q/K/V representations in Self-Attention ("Cats drink milk") plus parallel Multi-Head projection and concatenation (head₁..headₕ).',
-              tags: ['Self-Attention', 'Multi-Head Attention', 'Scaled Dot-Product', 'Concat'],
+                'Self-Attention, Multi-Head Attention, Masked Self-Attention, and Cross-Attention mechanisms with formulas and worked examples.',
+              tags: ['Self-Attention', 'Multi-Head Attention', 'Masked Self-Attention', 'Cross-Attention'],
               blocks: [
                 {
-                  type: 'heading',
-                  text: 'A. Self-Attention',
+                  type: 'table',
+                  title: 'Types of Attention Mechanisms in Transformers',
+                  headers: ['Type', 'Purpose'],
+                  rows: [
+                    ['1. Self-Attention', 'Captures relationships within the same sequence.'],
+                    ['2. Multi-Head Attention', 'Captures multiple relationships using parallel attention heads.'],
+                    ['3. Masked Self-Attention', 'Prevents access to future tokens.'],
+                    ['4. Cross-Attention', 'Captures relationships between two different sequences.'],
+                  ],
                 },
+              ],
+              subConcepts: [
                 {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Definition',
-                  text: '**Self-Attention** is a mechanism that helps each token understand its context by focusing on relevant tokens **within the same sequence**.',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Working',
-                  items: [
-                    '**Generate Q, K, V:** Convert each input embedding into Query, Key, and Value vectors.',
-                    '**Calculate Attention Scores:** Compare each Query with all Keys using the dot product.',
-                    '**Scaling:** Divide the scores by `√d_k` to stabilize calculations.',
-                    '**Softmax:** Convert scaled scores into attention weights.',
-                    '**Weighted Values:** Multiply attention weights with corresponding Value vectors.',
-                    '**Final Output:** Sum the weighted Values to obtain a contextual representation.',
+                  id: 'dl-transformer-self-attention',
+                  title: 'Self-Attention',
+                  summary:
+                    'Helps each token understand its context by attending to every relevant token within the same sequence, illustrated with the "Cats drink milk" example.',
+                  tags: ['Self-Attention', 'Scaled Dot-Product'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: '1. Self-Attention',
+                    },
+                    {
+                      type: 'callout',
+                      variant: 'important',
+                      title: 'Definition',
+                      text: '**Self-Attention** is a mechanism that helps each token understand its context by focusing on relevant tokens **within the same sequence**.',
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      title: 'Working',
+                      items: [
+                        '**Generate Q, K, V:** Convert each input embedding into Query, Key, and Value vectors.',
+                        '**Calculate Attention Scores:** Compare each Query with all Keys using the dot product.',
+                        '**Scaling:** Divide the scores by `√d_k` to stabilize calculations.',
+                        '**Softmax:** Convert scaled scores into attention weights.',
+                        '**Weighted Values:** Multiply attention weights with corresponding Value vectors.',
+                        '**Final Output:** Sum the weighted Values to obtain a contextual representation.',
+                      ],
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Self-Attention Formula',
+                      expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}}) V',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-2.png',
+                      alt: 'Self-Attention numerical example for Cats drink milk and Why for Every Token diagram',
+                      title: 'Self-Attention Numerical Example: "Cats drink milk"',
+                      caption: 'Original step-by-step Self-Attention example computing Z = [2.144, 2.868] for "drink" and illustrating why every token receives its own contextual vector.',
+                    },
                   ],
                 },
                 {
-                  type: 'formula',
-                  label: 'Self-Attention Formula',
-                  expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}}) V',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-2.png',
-                  alt: 'Self-Attention numerical example for Cats drink milk and Why for Every Token diagram',
-                  title: 'Self-Attention Numerical Example: "Cats drink milk"',
-                  caption: 'Original step-by-step Self-Attention example computing Z = [2.144, 2.868] for "drink" and illustrating why every token receives its own contextual vector.',
-                },
-                {
-                  type: 'heading',
-                  text: 'B. Multi-Head Attention',
-                },
-                {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Definition',
-                  text: '**Multi-Head Attention** is a mechanism that uses multiple attention heads in parallel, where each head can focus on different relationships and contextual information in the same input sequence.',
-                },
-                {
-                  type: 'list',
-                  title: 'Different Heads May Focus On',
-                  items: [
-                    '**Head 1:** Subject information.',
-                    '**Head 2:** Action or verb information.',
-                    '**Head 3:** Object information.',
-                    '**Head 4:** Grammatical relationships.',
-                    '**Head 5:** Semantic relationships.',
-                    '**Head 6:** Long-distance dependencies.',
-                    '**Head 7:** Pronoun references.',
-                    '**Head 8:** Contextual relationships.',
+                  id: 'dl-transformer-multihead-attention',
+                  title: 'Multi-Head Attention',
+                  summary:
+                    'Uses parallel attention heads (head₁..headₕ) so each head captures distinct grammatical, semantic, and relational context simultaneously.',
+                  tags: ['Multi-Head Attention', 'Parallel Heads', 'Concat'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: '2. Multi-Head Attention',
+                    },
+                    {
+                      type: 'callout',
+                      variant: 'important',
+                      title: 'Definition',
+                      text: '**Multi-Head Attention** is a mechanism that uses multiple attention heads in parallel, where each head can focus on different relationships and contextual information in the same input sequence.',
+                    },
+                    {
+                      type: 'list',
+                      title: 'Different Heads May Focus On',
+                      items: [
+                        '**Head 1:** Subject information.',
+                        '**Head 2:** Action or verb information.',
+                        '**Head 3:** Object information.',
+                        '**Head 4:** Grammatical relationships.',
+                        '**Head 5:** Semantic relationships.',
+                        '**Head 6:** Long-distance dependencies.',
+                        '**Head 7:** Pronoun references.',
+                        '**Head 8:** Contextual relationships.',
+                      ],
+                    },
+                    {
+                      type: 'list',
+                      title: 'Example: "The cat drinks milk because it is hungry."',
+                      items: [
+                        '**Head 1 – Subject:** Focuses on who performs the action (`cat`).',
+                        '**Head 2 – Action:** Focuses on what action is performed (`drinks`).',
+                        '**Head 3 – Object:** Focuses on what is being consumed (`milk`).',
+                        '**Head 4 – Reference:** Focuses on what `it` refers to (`cat`).',
+                        '**Head 5 – Reason:** Focuses on why the action occurs (`hungry`).',
+                      ],
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      title: 'Working',
+                      items: [
+                        'Generate `Q, K, V` for each head: `Q_i = X W_{Q_i}`, `K_i = X W_{K_i}`, `V_i = X W_{V_i}`.',
+                        'Compute scaled dot-product attention for each head.',
+                        'Get output from each head `Z_i`.',
+                        'Concatenate all head outputs.',
+                        'Apply final linear transformation `W_O`.',
+                      ],
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Individual Head Formula',
+                      expression: 'head_{i} = Softmax(\\frac{Q_{i} K_{i}^{T}}{\\sqrt{d_{k}}}) V_{i}',
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Multi-Head Attention Formula',
+                      expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-3.png',
+                      alt: 'Multi-Head Attention Visual Flow h=2 and Numerical Example with Z1 and Z2',
+                      title: 'Multi-Head Attention Visual Flow (h = 2) & Numerical Example',
+                      caption: 'Original visual flow and 2-head concatenation numerical example showing Z₁, Z₂, Concat(Z₁, Z₂), and final output O = [2.144, 2.868, 1.250, 3.420].',
+                    },
                   ],
                 },
                 {
-                  type: 'list',
-                  title: 'Example: "The cat drinks milk because it is hungry."',
-                  items: [
-                    '**Head 1 – Subject:** Focuses on who performs the action (`cat`).',
-                    '**Head 2 – Action:** Focuses on what action is performed (`drinks`).',
-                    '**Head 3 – Object:** Focuses on what is being consumed (`milk`).',
-                    '**Head 4 – Reference:** Focuses on what `it` refers to (`cat`).',
-                    '**Head 5 – Reason:** Focuses on why the action occurs (`hungry`).',
+                  id: 'dl-transformer-masked-attention',
+                  title: 'Masked Self-Attention',
+                  summary:
+                    'Causal upper-triangular masking (-∞) used in autoregressive decoders so each token attends only to itself and earlier tokens.',
+                  tags: ['Masked Self-Attention', 'Causal Mask', 'Decoder'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: '3. Masked Self-Attention',
+                    },
+                    {
+                      type: 'callout',
+                      variant: 'important',
+                      title: 'Definition',
+                      text: '**Masked Self-Attention** is the variant of self-attention that allows each token to attend only to **itself and previous tokens** while preventing it from accessing future tokens.',
+                    },
+                    {
+                      type: 'list',
+                      title: 'Why Masking?',
+                      items: [
+                        'Used in the decoder for **sequence generation** (e.g., text generation).',
+                        'Prevents the model from seeing future words and keeps generation **causal (left-to-right)**.',
+                      ],
+                    },
+                    {
+                      type: 'heading',
+                      text: 'Example: Statement "The cat is hungry"',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-4.png',
+                      alt: 'Token attendance table for The cat is hungry under causal masking',
+                      title: 'Causal Attendance Table: "The cat is hungry"',
+                      caption: 'Each token can only attend to itself and earlier tokens.',
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      title: 'Working of Masked Self-Attention',
+                      items: [
+                        '**Generate Q, K, V:** Generate Query, Key, and Value vectors from the same input sequence (`Q = XW_Q, K = XW_K, V = XW_V`).',
+                        '**Calculate Attention Scores:** Compare Queries with Keys using dot product (`S = Q Kᵀ`).',
+                        '**Scale the Scores:** Divide attention scores by the square root of the key dimension (`S\' = S / √d_k`).',
+                        '**Apply Mask:** Add causal mask matrix `M` to block future tokens (`S_masked = S\' + M`).',
+                        '**Apply Softmax:** Convert masked scores into attention weights (`A = Softmax(S_masked)`). Future tokens receive zero attention weight.',
+                        '**Generate Final Output:** Multiply attention weights with Value vectors (`Z = A V`).',
+                      ],
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Masked Self-Attention Formula',
+                      expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}} + M) V',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-5.png',
+                      alt: 'Masked Self-Attention Example for The cat is and Causal Mask Matrices M3 and M4',
+                      title: 'Masked Self-Attention — Example & Mask Structure',
+                      caption: 'Original mask structure (M₃, M₄, General Rule) and complete step-by-step solution for token "is" yielding Z_is = [1.211, 1.578].',
+                    },
                   ],
                 },
                 {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Working',
-                  items: [
-                    'Generate `Q, K, V` for each head: `Q_i = X W_{Q_i}`, `K_i = X W_{K_i}`, `V_i = X W_{V_i}`.',
-                    'Compute scaled dot-product attention for each head.',
-                    'Get output from each head `Z_i`.',
-                    'Concatenate all head outputs.',
-                    'Apply final linear transformation `W_O`.',
+                  id: 'dl-transformer-cross-attention',
+                  title: 'Cross-Attention',
+                  summary:
+                    'Connects two sequences in an Encoder–Decoder Transformer by matching Decoder Queries (Q) with Encoder Keys (K) and Values (V).',
+                  tags: ['Cross-Attention', 'Encoder-Decoder'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: '4. Cross-Attention',
+                    },
+                    {
+                      type: 'callout',
+                      variant: 'important',
+                      title: 'Definition',
+                      text: '**Cross-Attention** is a mechanism that allows tokens from one sequence to attend to tokens from another sequence to obtain relevant contextual information.',
+                    },
+                    {
+                      type: 'list',
+                      title: 'In an Encoder–Decoder Transformer',
+                      items: [
+                        '**Query (`Q`):** Comes from the **decoder**.',
+                        '**Key (`K`):** Comes from the **encoder output**.',
+                        '**Value (`V`):** Comes from the **encoder output**.',
+                      ],
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      title: 'Working of Cross-Attention',
+                      items: [
+                        '**Generate Query:** `Q = X_decoder W_Q`.',
+                        '**Generate Key and Value:** `K = X_encoder W_K`, `V = X_encoder W_V`.',
+                        '**Calculate Attention Scores:** `S = Q Kᵀ`.',
+                        '**Scale the Scores:** `S\' = S / √d_k`.',
+                        '**Apply Softmax:** `A = Softmax(S\')`.',
+                        '**Generate Final Output:** `Z = A V`.',
+                      ],
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-6.png',
+                      alt: 'Cross-Attention block connecting Encoder Output K, V and Decoder Input Q',
+                      title: 'Cross-Attention Block Diagram',
+                      caption: 'Encoder output provides K and V while Decoder input provides Q into the Cross-Attention layer.',
+                    },
                   ],
-                },
-                {
-                  type: 'formula',
-                  label: 'Individual Head Formula',
-                  expression: 'head_{i} = Softmax(\\frac{Q_{i} K_{i}^{T}}{\\sqrt{d_{k}}}) V_{i}',
-                },
-                {
-                  type: 'formula',
-                  label: 'Multi-Head Attention Formula',
-                  expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-3.png',
-                  alt: 'Multi-Head Attention Visual Flow h=2 and Numerical Example with Z1 and Z2',
-                  title: 'Multi-Head Attention Visual Flow (h = 2) & Numerical Example',
-                  caption: 'Original visual flow and 2-head concatenation numerical example showing Z₁, Z₂, Concat(Z₁, Z₂), and final output O = [2.144, 2.868, 1.250, 3.420].',
                 },
               ],
             },
             {
-              id: 'dl-transformer-masked-cross',
-              title: 'C. Masked Self-Attention & D. Cross-Attention',
+              id: 'dl-transformer-working',
+              title: 'Transformer Working',
               summary:
-                'Causal upper-triangular masking (-∞) for autoregressive decoders ("The cat is") plus Cross-Attention linking Encoder keys/values with Decoder queries.',
-              tags: ['Masked Self-Attention', 'Causal Mask', 'Cross-Attention', 'Decoder'],
+                'Step-by-step Transformer architecture across Phase-1 (Input Processing), Phase-2 (Encoder), Phase-3 (Decoder Input Processing), and Phase-4 (Decoder & Output Processing).',
+              tags: ['Transformer Working', 'Phase-1', 'Phase-2', 'Phase-3', 'Phase-4'],
               blocks: [
-                {
-                  type: 'heading',
-                  text: 'C. Masked Self-Attention',
-                },
-                {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Definition',
-                  text: '**Masked Self-Attention** is the variant of self-attention that allows each token to attend only to **itself and previous tokens** while preventing it from accessing future tokens.',
-                },
-                {
-                  type: 'list',
-                  title: 'Why Masking?',
-                  items: [
-                    'Used in the decoder for **sequence generation** (e.g., text generation).',
-                    'Prevents the model from seeing future words and keeps generation **causal (left-to-right)**.',
-                  ],
-                },
-                {
-                  type: 'heading',
-                  text: 'Example: Statement "The cat is hungry"',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-4.png',
-                  alt: 'Token attendance table for The cat is hungry under causal masking',
-                  title: 'Causal Attendance Table: "The cat is hungry"',
-                  caption: 'Each token can only attend to itself and earlier tokens.',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Working of Masked Self-Attention',
-                  items: [
-                    '**Generate Q, K, V:** Generate Query, Key, and Value vectors from the same input sequence (`Q = XW_Q, K = XW_K, V = XW_V`).',
-                    '**Calculate Attention Scores:** Compare Queries with Keys using dot product (`S = Q Kᵀ`).',
-                    '**Scale the Scores:** Divide attention scores by the square root of the key dimension (`S\' = S / √d_k`).',
-                    '**Apply Mask:** Add causal mask matrix `M` to block future tokens (`S_masked = S\' + M`).',
-                    '**Apply Softmax:** Convert masked scores into attention weights (`A = Softmax(S_masked)`). Future tokens receive zero attention weight.',
-                    '**Generate Final Output:** Multiply attention weights with Value vectors (`Z = A V`).',
-                  ],
-                },
-                {
-                  type: 'formula',
-                  label: 'Masked Self-Attention Formula',
-                  expression: 'Attention(Q, K, V) = Softmax(\\frac{Q K^{T}}{\\sqrt{d_{k}}} + M) V',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-5.png',
-                  alt: 'Masked Self-Attention Example for The cat is and Causal Mask Matrices M3 and M4',
-                  title: 'Masked Self-Attention — Example & Mask Structure',
-                  caption: 'Original mask structure (M₃, M₄, General Rule) and complete step-by-step solution for token "is" yielding Z_is = [1.211, 1.578].',
-                },
-                {
-                  type: 'heading',
-                  text: 'D. Cross-Attention',
-                },
-                {
-                  type: 'callout',
-                  variant: 'important',
-                  title: 'Definition',
-                  text: '**Cross-Attention** is a mechanism that allows tokens from one sequence to attend to tokens from another sequence to obtain relevant contextual information.',
-                },
-                {
-                  type: 'list',
-                  title: 'In an Encoder–Decoder Transformer',
-                  items: [
-                    '**Query (`Q`):** Comes from the **decoder**.',
-                    '**Key (`K`):** Comes from the **encoder output**.',
-                    '**Value (`V`):** Comes from the **encoder output**.',
-                  ],
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Working of Cross-Attention',
-                  items: [
-                    '**Generate Query:** `Q = X_decoder W_Q`.',
-                    '**Generate Key and Value:** `K = X_encoder W_K`, `V = X_encoder W_V`.',
-                    '**Calculate Attention Scores:** `S = Q Kᵀ`.',
-                    '**Scale the Scores:** `S\' = S / √d_k`.',
-                    '**Apply Softmax:** `A = Softmax(S\')`.',
-                    '**Generate Final Output:** `Z = A V`.',
-                  ],
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-6.png',
-                  alt: 'Cross-Attention block connecting Encoder Output K, V and Decoder Input Q',
-                  title: 'Cross-Attention Block Diagram',
-                  caption: 'Encoder output provides K and V while Decoder input provides Q into the Cross-Attention layer.',
-                },
-              ],
-            },
-            {
-              id: 'dl-transformer-encoder',
-              title: 'Phase I (Input Processing) & Phase II (Encoder + Matrix Example)',
-              summary:
-                'Full Transformer diagram, Tokenization, Embeddings, Positional Encoding, 6 Encoder blocks (Multi-Head Attention, Add & LayerNorm, FFN), and complete 2×2 matrix example.',
-              tags: ['Input Processing', 'Positional Encoding', 'Encoder', 'LayerNorm', 'FFN'],
-              blocks: [
-                {
-                  type: 'heading',
-                  text: 'Transformer Working Step-by-Step',
-                },
                 {
                   type: 'image',
                   src: '/images/dl/transformer-orig-7.png',
@@ -8322,236 +9808,276 @@ print("Stacking Accuracy:", accuracy_score(y_test, y_pred))`,
                   title: 'Full Transformer Architecture (Encoder–Decoder)',
                   caption: 'End-to-end architecture showing Input/Output Embeddings, Positional Encodings, N× Encoder Layers, N× Decoder Layers, Linear, and Softmax.',
                 },
-                {
-                  type: 'heading',
-                  text: 'Phase I: Input Processing',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'Input processing converts raw text into numerical representations that the Transformer can understand. It consists of three steps:',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  items: [
-                    '**Tokenization:** Splitting input text into smaller units called tokens and converting them into token IDs using a vocabulary.',
-                    '**Token Embedding:** Converting each token ID into a dense numerical vector that represents learned information about the token.',
-                    '**Positional Encoding:** Adding information about the position of each token in the input sequence.',
-                  ],
-                },
-                {
-                  type: 'table',
-                  title: 'Token Embedding Example (Assume Embedding Dimension = 4)',
-                  headers: ['Token', 'Token ID', 'Embedding'],
-                  rows: [
-                    ['Cats', '105', '[0.2, 0.5, 0.1, 0.3]'],
-                    ['drink', '210', '[0.4, 0.1, 0.6, 0.2]'],
-                    ['milk', '320', '[0.3, 0.7, 0.2, 0.5]'],
-                  ],
-                },
-                {
-                  type: 'paragraph',
-                  text: 'These embedding vectors are learned during training.',
-                },
-                {
-                  type: 'callout',
-                  variant: 'note',
-                  title: 'Why Positional Encoding Is Required',
-                  text: 'Transformers process tokens in parallel, and self-attention alone does not inherently understand word order. **"Cats chase dogs."** and **"Dogs chase cats."** contain the same words but have different meanings because of their positions.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Final Input Representation',
-                  expression: 'X = TokenEmbedding + PositionalEncoding',
-                },
-                {
-                  type: 'heading',
-                  text: 'Phase II: Encoder (6 Stacked Encoder Blocks)',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'The Encoder processes the input sequence and generates contextual representations of each token by understanding its relationships with other tokens. The original Transformer contains **6 encoder blocks** (`Encoder 1 → Encoder 2 → Encoder 3 → Encoder 4 → Encoder 5 → Encoder 6`).',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-8.png',
-                  alt: 'Encoder Block step-by-step component flowchart',
-                  title: 'Encoder Block Step-by-Step Flow',
-                  caption: 'Input Embeddings + Positional Encoding -> Multi-Head Self-Attention -> Add & Norm -> Feed Forward -> Add & Norm -> Encoder Output.',
-                },
-                {
-                  type: 'heading',
-                  text: '2.1 Multi-Head Self-Attention',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'Allows each token to attend to all tokens in the input sequence using multiple attention heads to capture different contextual relationships (`Q = XW_Q, K = XW_K, V = XW_V`). Output: Context-aware representations of all input tokens.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Multi-Head Self-Attention Output',
-                  expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
-                },
-                {
-                  type: 'heading',
-                  text: '2.2 Add & Layer Normalization',
-                },
-                {
-                  type: 'paragraph',
-                  text: '**Add & Layer Normalization** consists of two operations performed after Multi-Head Self-Attention and after the Feed Forward Neural Network:',
-                },
-                {
-                  type: 'formula',
-                  label: '1. Add (Residual Connection) — preserves original info & helps train deeper networks',
-                  expression: 'R = X + F(X)',
-                },
-                {
-                  type: 'formula',
-                  label: '2. Layer Normalization — maintains stable values & improves training stability',
-                  expression: 'LayerNorm(R) = γ \\frac{R - μ}{\\sqrt{σ^{2} + ε}} + β',
-                },
-                {
-                  type: 'formula',
-                  label: 'Combined Add & Norm Formula',
-                  expression: 'Output = LayerNorm(X + F(X))',
-                },
-                {
-                  type: 'heading',
-                  text: '2.3 Feed Forward Neural Network (FFNN)',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'A Feed Forward Neural Network processes each token\'s contextual representation independently (`Input (512) -> Linear (2048) -> ReLU -> Linear (512) -> Output (512)`) to learn complex, nonlinear features.',
-                },
-                {
-                  type: 'formula',
-                  label: 'Feed Forward Formula',
-                  expression: 'FFN(x) = ReLU(x W_{1} + b_{1}) W_{2} + b_{2}',
-                },
-                {
-                  type: 'paragraph',
-                  text: '**2.4 Add & Layer Normalization:** Again, add the FFNN input to its output and apply Layer Normalization. **2.5 Encoder Output:** Passes through 6 Encoder blocks; final output provides Keys and Values for Cross-Attention.',
-                },
-                {
-                  type: 'heading',
-                  text: 'Encoder Worked Numerical Example',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-9.png',
-                  alt: 'Encoder worked matrix example steps 1 to 8 from Given matrices to Final X_out',
-                  title: 'Encoder Numerical Example (Steps 1–8)',
-                  caption: 'Original complete matrix calculation covering Q/K/V, Attention, Add & Norm (R₁, LN), Feed Forward Network (H, ReLU, F), and final X_out.',
-                },
               ],
-            },
-            {
-              id: 'dl-transformer-decoder-output',
-              title: 'Phase III (Decoder Input), Phase IV (Decoder) & Output Processing',
-              summary:
-                'Shifted-right [BOS] target alignment, Decoder embeddings & positional encoding, 6 Decoder blocks (Masked Self-Attention + Cross-Attention + FFN), and Linear/Softmax next-token output.',
-              tags: ['Decoder', 'Shifted Right', 'Cross-Attention', 'Output Processing', 'Detokenization'],
-              blocks: [
+              subConcepts: [
                 {
-                  type: 'heading',
-                  text: 'Phase III: Decoder Input Processing',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'Decoder Input Processing prepares previously generated target tokens in **three main steps**:',
-                },
-                {
-                  type: 'heading',
-                  text: 'S1. Shifted Right Output',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'Shifting the target sequence one position to the right by adding a beginning-of-sequence token `[BOS]` and removing the final `[EOS]` token from decoder input. **Purpose:** To train the decoder to predict the next token based on previous tokens.',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-10.png',
-                  alt: 'Shifted right decoder input and expected target alignment for I love India in Telugu',
-                  title: 'Shifted Right Output Example ("I love India")',
-                  caption: 'Original diagram aligning Decoder Input ([BOS] నాకు భారత్ అంటే ఇష్టం) with Expected Output (నాకు భారత్ అంటే ఇష్టం [EOS]).',
-                },
-                {
-                  type: 'heading',
-                  text: 'S2. Token Embedding & S3. Positional Encoding',
-                },
-                {
-                  type: 'table',
-                  title: 'Decoder Token Embedding Example (Assume Embedding Dimension = 4)',
-                  headers: ['Token', 'ID', 'Embedding'],
-                  rows: [
-                    ['[BOS]', '1', '[0.1, 0.2, 0.3, 0.4]'],
-                    ['నాకు', '12', '[0.2, 0.4, 0.1, 0.3]'],
-                    ['భారత్', '25', '[0.3, 0.1, 0.5, 0.2]'],
-                    ['అంటే', '32', '[0.4, 0.2, 0.3, 0.1]'],
-                    ['ఇష్టం', '45', '[0.5, 0.3, 0.2, 0.1]'],
+                  id: 'dl-transformer-phase1',
+                  title: 'Phase-1: Input Processing',
+                  summary:
+                    'Complete Encoder–Decoder Transformer diagram plus Input Processing: Tokenization, Token Embedding, Positional Encoding, and X = TokenEmbedding + PositionalEncoding.',
+                  tags: ['Phase-1', 'Input Processing', 'Tokenization', 'Positional Encoding'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: 'Transformer Working Step-by-Step',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-7.png',
+                      alt: 'Complete Transformer Encoder-Decoder Architecture Diagram',
+                      title: 'Full Transformer Architecture (Encoder–Decoder)',
+                      caption: 'End-to-end architecture showing Input/Output Embeddings, Positional Encodings, N× Encoder Layers, N× Decoder Layers, Linear, and Softmax.',
+                    },
+                    {
+                      type: 'heading',
+                      text: 'Phase-1: Input Processing',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'Input processing converts raw text into numerical representations that the Transformer can understand. It consists of **three steps**:',
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      items: [
+                        '**Tokenization:** Splitting input text into smaller units called tokens and converting them into token IDs using a vocabulary.',
+                        '**Token Embedding:** Converting each token ID into a dense numerical vector that represents learned information about the token.',
+                        '**Positional Encoding:** Adding information about the position of each token in the input sequence.',
+                      ],
+                    },
+                    {
+                      type: 'table',
+                      title: 'Token Embedding Example (Assume Embedding Dimension = 4)',
+                      headers: ['Token', 'Token ID', 'Embedding'],
+                      rows: [
+                        ['Cats', '105', '[0.2, 0.5, 0.1, 0.3]'],
+                        ['drink', '210', '[0.4, 0.1, 0.6, 0.2]'],
+                        ['milk', '320', '[0.3, 0.7, 0.2, 0.5]'],
+                      ],
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'These embedding vectors are learned during training.',
+                    },
+                    {
+                      type: 'callout',
+                      variant: 'note',
+                      title: 'Why Positional Encoding Is Required',
+                      text: 'Transformers process tokens in parallel, and self-attention alone does not inherently understand word order. **"Cats chase dogs."** and **"Dogs chase cats."** contain the same words but have different meanings because of their positions.',
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Final Input Representation',
+                      expression: 'X = TokenEmbedding + PositionalEncoding',
+                    },
                   ],
                 },
                 {
-                  type: 'formula',
-                  label: 'Decoder Input Positional Encoding Formula',
-                  expression: 'X_{decoder} = E + PE',
-                },
-                {
-                  type: 'list',
-                  title: 'Example: First Token at Position 0',
-                  items: [
-                    '**`E`:** `[0.1, 0.2, 0.3, 0.4]`',
-                    '**`PE`:** `[0, 1, 0, 1]`',
-                    '**`X = E + PE`:** `[0.1, 1.2, 0.3, 1.4]`',
+                  id: 'dl-transformer-phase2',
+                  title: 'Phase-2: Encoder',
+                  summary:
+                    '6 stacked Encoder blocks (Multi-Head Self-Attention, Residual Add & LayerNorm, Feed Forward Network) plus complete worked 2×2 matrix example.',
+                  tags: ['Phase-2', 'Encoder', 'LayerNorm', 'FFN'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: 'Phase-2: Encoder (6 Stacked Encoder Blocks)',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'The Encoder processes the input sequence and generates contextual representations of each token by understanding its relationships with other tokens. The original Transformer contains **6 encoder blocks** (`Encoder 1 → Encoder 2 → Encoder 3 → Encoder 4 → Encoder 5 → Encoder 6`).',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-8.png',
+                      alt: 'Encoder Block step-by-step component flowchart',
+                      title: 'Encoder Block Step-by-Step Flow',
+                      caption: 'Input Embeddings + Positional Encoding -> Multi-Head Self-Attention -> Add & Norm -> Feed Forward -> Add & Norm -> Encoder Output.',
+                    },
+                    {
+                      type: 'heading',
+                      text: '2.1 Multi-Head Self-Attention',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'Allows each token to attend to all tokens in the input sequence using multiple attention heads to capture different contextual relationships (`Q = XW_Q, K = XW_K, V = XW_V`). Output: Context-aware representations of all input tokens.',
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Multi-Head Self-Attention Output',
+                      expression: 'MultiHead = Concat(head_{1}, …, head_{h}) W_{O}',
+                    },
+                    {
+                      type: 'heading',
+                      text: '2.2 Add & Layer Normalization',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: '**Add & Layer Normalization** consists of two operations performed after Multi-Head Self-Attention and after the Feed Forward Neural Network:',
+                    },
+                    {
+                      type: 'formula',
+                      label: '1. Add (Residual Connection) — preserves original info & helps train deeper networks',
+                      expression: 'R = X + F(X)',
+                    },
+                    {
+                      type: 'formula',
+                      label: '2. Layer Normalization — maintains stable values & improves training stability',
+                      expression: 'LayerNorm(R) = γ \\frac{R - μ}{\\sqrt{σ^{2} + ε}} + β',
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Combined Add & Norm Formula',
+                      expression: 'Output = LayerNorm(X + F(X))',
+                    },
+                    {
+                      type: 'heading',
+                      text: '2.3 Feed Forward Neural Network (FFNN)',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'A Feed Forward Neural Network processes each token\'s contextual representation independently (`Input (512) -> Linear (2048) -> ReLU -> Linear (512) -> Output (512)`) to learn complex, nonlinear features.',
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Feed Forward Formula',
+                      expression: 'FFN(x) = ReLU(x W_{1} + b_{1}) W_{2} + b_{2}',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: '**2.4 Add & Layer Normalization:** Again, add the FFNN input to its output and apply Layer Normalization. **2.5 Encoder Output:** Passes through 6 Encoder blocks; final output provides Keys and Values for Cross-Attention.',
+                    },
+                    {
+                      type: 'heading',
+                      text: 'Encoder Worked Numerical Example',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-9.png',
+                      alt: 'Encoder worked matrix example steps 1 to 8 from Given matrices to Final X_out',
+                      title: 'Encoder Numerical Example (Steps 1–8)',
+                      caption: 'Original complete matrix calculation covering Q/K/V, Attention, Add & Norm (R₁, LN), Feed Forward Network (H, ReLU, F), and final X_out.',
+                    },
                   ],
                 },
                 {
-                  type: 'heading',
-                  text: 'Phase IV: Decoder (6 Stacked Decoder Blocks)',
-                },
-                {
-                  type: 'paragraph',
-                  text: 'The **Decoder** generates the output sequence by predicting the next token using the **Encoder output** and **previous output tokens** (`Decoder 1 → Decoder 2 → Decoder 3 → Decoder 4 → Decoder 5 → Decoder 6`).',
-                },
-                {
-                  type: 'image',
-                  src: '/images/dl/transformer-orig-11.png',
-                  alt: 'Decoder block diagram showing Masked Self-Attention, Add & Norm, Cross-Attention, Feed Forward Network, and Decoder Output',
-                  title: 'Decoder Components Flow',
-                  caption: 'Original Decoder block showing Masked Self-Attention, Cross-Attention (receiving Encoder Output), Feed Forward Network (FFN), and Layer Norms.',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  title: 'Decoder Components (4.1 – 4.6)',
-                  items: [
-                    '**4.1 Masked Multi-Head Self-Attention:** Takes decoder embeddings and a causal mask; computes Q/K/V -> Scores -> Scale -> Mask -> Softmax -> Multiply with V -> Concatenate Heads.',
-                    '**4.2 Add & Layer Normalization:** Adds masked self-attention input + output and applies Layer Normalization.',
-                    '**4.3 Multi-Head Cross-Attention:** Takes `Q` from Decoder and `K, V` from final Encoder output to align source context.',
-                    '**4.4 Add & Layer Normalization:** Residual Addition -> Layer Normalization.',
-                    '**4.5 Feed Forward Network (FFN):** Expands features with Linear layer -> applies ReLU -> projects back to original dimension.',
-                    '**4.6 Add & Layer Normalization:** Residual Addition -> Layer Normalization -> outputs to next Decoder block or Linear layer.',
+                  id: 'dl-transformer-phase3',
+                  title: 'Phase-3: Decoder Input Processing',
+                  summary:
+                    'Preparing shifted-right target tokens ([BOS] prefix), Decoder token embeddings (dim = 4), and positional encoding X_decoder = E + PE.',
+                  tags: ['Phase-3', 'Decoder Input', 'Shifted Right'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: 'Phase-3: Decoder Input Processing',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'Decoder Input Processing prepares previously generated target tokens in **three main steps**:',
+                    },
+                    {
+                      type: 'heading',
+                      text: 'S1. Shifted Right Output',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'Shifting the target sequence one position to the right by adding a beginning-of-sequence token `[BOS]` and removing the final `[EOS]` token from decoder input. **Purpose:** To train the decoder to predict the next token based on previous tokens.',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-10.png',
+                      alt: 'Shifted right decoder input and expected target alignment for I love India in Telugu',
+                      title: 'Shifted Right Output Example ("I love India")',
+                      caption: 'Original diagram aligning Decoder Input ([BOS] నాకు భారత్ అంటే ఇష్టం) with Expected Output (నాకు భారత్ అంటే ఇష్టం [EOS]).',
+                    },
+                    {
+                      type: 'heading',
+                      text: 'S2. Token Embedding & S3. Positional Encoding',
+                    },
+                    {
+                      type: 'table',
+                      title: 'Decoder Token Embedding Example (Assume Embedding Dimension = 4)',
+                      headers: ['Token', 'ID', 'Embedding'],
+                      rows: [
+                        ['[BOS]', '1', '[0.1, 0.2, 0.3, 0.4]'],
+                        ['నాకు', '12', '[0.2, 0.4, 0.1, 0.3]'],
+                        ['భారత్', '25', '[0.3, 0.1, 0.5, 0.2]'],
+                        ['అంటే', '32', '[0.4, 0.2, 0.3, 0.1]'],
+                        ['ఇష్టం', '45', '[0.5, 0.3, 0.2, 0.1]'],
+                      ],
+                    },
+                    {
+                      type: 'formula',
+                      label: 'Decoder Input Positional Encoding Formula',
+                      expression: 'X_{decoder} = E + PE',
+                    },
+                    {
+                      type: 'list',
+                      title: 'Example: First Token at Position 0',
+                      items: [
+                        '**`E`:** `[0.1, 0.2, 0.3, 0.4]`',
+                        '**`PE`:** `[0, 1, 0, 1]`',
+                        '**`X = E + PE`:** `[0.1, 1.2, 0.3, 1.4]`',
+                      ],
+                    },
                   ],
                 },
                 {
-                  type: 'heading',
-                  text: 'Output Processing (5.1 – 5.4)',
-                },
-                {
-                  type: 'list',
-                  ordered: true,
-                  items: [
-                    '**5.1 Linear Layer:** Multiplies final decoder output with a learned weight matrix and adds bias to produce vocabulary scores called **logits**.',
-                    '**5.2 Softmax:** Converts logits into a probability distribution over the vocabulary (sum equals `1`).',
-                    '**5.3 Next Token Prediction:** Selects a token (greedy selection, sampling, or beam search), appends it to the decoder input, and repeats until `[EOS]` or stop condition.',
-                    '**5.4 Detokenization:** Converts generated token IDs back into human-readable text.',
+                  id: 'dl-transformer-phase4',
+                  title: 'Phase-4: Decoder & Output Processing',
+                  summary:
+                    '6 stacked Decoder blocks (Masked Multi-Head Self-Attention, Cross-Attention, FFN, Add & Norm) plus Output Processing (Linear, Softmax, Next Token Prediction, Detokenization).',
+                  tags: ['Phase-4', 'Decoder', 'Output Processing', 'Detokenization'],
+                  blocks: [
+                    {
+                      type: 'heading',
+                      text: 'Phase-4: Decoder (6 Stacked Decoder Blocks)',
+                    },
+                    {
+                      type: 'paragraph',
+                      text: 'The **Decoder** generates the output sequence by predicting the next token using the **Encoder output** and **previous output tokens** (`Decoder 1 → Decoder 2 → Decoder 3 → Decoder 4 → Decoder 5 → Decoder 6`).',
+                    },
+                    {
+                      type: 'image',
+                      src: '/images/dl/transformer-orig-11.png',
+                      alt: 'Decoder block diagram showing Masked Self-Attention, Add & Norm, Cross-Attention, Feed Forward Network, and Decoder Output',
+                      title: 'Decoder Components Flow',
+                      caption: 'Original Decoder block showing Masked Self-Attention, Cross-Attention (receiving Encoder Output), Feed Forward Network (FFN), and Layer Norms.',
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      title: 'Decoder Components (4.1 – 4.6)',
+                      items: [
+                        '**4.1 Masked Multi-Head Self-Attention:** Takes decoder embeddings and a causal mask; computes Q/K/V -> Scores -> Scale -> Mask -> Softmax -> Multiply with V -> Concatenate Heads.',
+                        '**4.2 Add & Layer Normalization:** Adds masked self-attention input + output and applies Layer Normalization.',
+                        '**4.3 Multi-Head Cross-Attention:** Takes `Q` from Decoder and `K, V` from final Encoder output to align source context.',
+                        '**4.4 Add & Layer Normalization:** Residual Addition -> Layer Normalization.',
+                        '**4.5 Feed Forward Network (FFN):** Expands features with Linear layer -> applies ReLU -> projects back to original dimension.',
+                        '**4.6 Add & Layer Normalization:** Residual Addition -> Layer Normalization -> outputs to next Decoder block or Linear layer.',
+                      ],
+                    },
+                    {
+                      type: 'heading',
+                      text: 'Output Processing (5.1 – 5.4)',
+                    },
+                    {
+                      type: 'list',
+                      ordered: true,
+                      items: [
+                        '**5.1 Linear Layer:** Multiplies final decoder output with a learned weight matrix and adds bias to produce vocabulary scores called **logits**.',
+                        '**5.2 Softmax:** Converts logits into a probability distribution over the vocabulary (sum equals `1`).',
+                        '**5.3 Next Token Prediction:** Selects a token (greedy selection, sampling, or beam search), appends it to the decoder input, and repeats until `[EOS]` or stop condition.',
+                        '**5.4 Detokenization:** Converts generated token IDs back into human-readable text.',
+                      ],
+                    },
                   ],
                 },
               ],
             },
             {
               id: 'dl-transformer-code-variants',
-              title: 'PyTorch & HuggingFace Code + Transformer Variants',
+              title: 'Code Implementation & Types of Transformers',
               summary:
                 'PyTorch nn.Transformer implementation, HuggingFace flan-t5-small generation snippet, comparison of BERT/GPT/T5, and Encoder-Only vs Decoder-Only architectures.',
               tags: ['PyTorch', 'HuggingFace', 'BERT', 'GPT', 'T5', 'Encoder-Only', 'Decoder-Only'],

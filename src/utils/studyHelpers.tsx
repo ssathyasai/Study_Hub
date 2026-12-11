@@ -9,11 +9,19 @@ export interface SearchHit {
   concept: Concept;
 }
 
-export function getTopicConcepts(topic: Topic): Concept[] {
-  if (topic.subTopics && topic.subTopics.length > 0) {
-    return topic.subTopics.flatMap((st) => st.concepts);
+export function flattenConceptTree(concept: Concept): Concept[] {
+  if (!concept.subConcepts || concept.subConcepts.length === 0) {
+    return [concept];
   }
-  return topic.concepts;
+  return [concept, ...concept.subConcepts.flatMap(flattenConceptTree)];
+}
+
+export function getTopicConcepts(topic: Topic): Concept[] {
+  const roots =
+    topic.subTopics && topic.subTopics.length > 0
+      ? topic.subTopics.flatMap((st) => st.concepts)
+      : topic.concepts;
+  return roots.flatMap(flattenConceptTree);
 }
 
 export function getSectionStats(section: Section, masteredIds: string[]) {
@@ -65,7 +73,7 @@ export function searchConcepts(sections: Section[], query: string): SearchHit[] 
             ];
 
       for (const group of groups) {
-        for (const concept of group.concepts) {
+        for (const concept of group.concepts.flatMap(flattenConceptTree)) {
           const haystack = [
             section.title,
             topic.title,

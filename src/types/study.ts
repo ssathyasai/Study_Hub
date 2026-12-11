@@ -101,6 +101,7 @@ export interface Concept {
   estimatedMinutes?: number;
   tags?: string[];
   blocks: ContentBlock[];
+  subConcepts?: Concept[];
 }
 
 export interface SubTopic {

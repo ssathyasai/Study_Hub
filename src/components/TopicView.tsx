@@ -11,6 +11,7 @@ import {
   List,
 } from 'lucide-react';
 import { ActiveRoute, Concept, Section, SubTopic, Topic } from '../types/study';
+import { flattenConceptTree } from '../utils/studyHelpers';
 import { ConceptBlocks } from './ConceptBlocks';
 import { FlashcardDeck, FlashcardItem } from './FlashcardDeck';
 
@@ -61,7 +62,9 @@ export const TopicView: React.FC<TopicViewProps> = ({
     }
     if (activeConceptId) {
       const owner = subTopics.find((st) =>
-        st.concepts.some((c) => c.id === activeConceptId)
+        st.concepts.some((c) =>
+          flattenConceptTree(c).some((fc) => fc.id === activeConceptId)
+        )
       );
       if (owner) return owner;
     }
@@ -92,7 +95,38 @@ export const TopicView: React.FC<TopicViewProps> = ({
     setStudyMode('read');
   }, [topic.id]);
 
-  const concepts = activeSubTopic ? activeSubTopic.concepts : topic.concepts;
+  const concepts = useMemo(
+    () =>
+      (activeSubTopic ? activeSubTopic.concepts : topic.concepts).flatMap(
+        flattenConceptTree
+      ),
+    [activeSubTopic, topic.concepts]
+  );
+
+  const [expandedSubConcepts, setExpandedSubConcepts] = useState<
+    Record<string, boolean>
+  >(() => {
+    const init: Record<string, boolean> = {};
+    if (activeConceptId && activeSubTopic) {
+      for (const c of activeSubTopic.concepts) {
+        if (c.subConcepts?.some((sc) => sc.id === activeConceptId)) {
+          init[c.id] = true;
+        }
+      }
+    }
+    return init;
+  });
+
+  useEffect(() => {
+    if (!activeConceptId || !activeSubTopic) return;
+    for (const c of activeSubTopic.concepts) {
+      if (c.subConcepts?.some((sc) => sc.id === activeConceptId)) {
+        setExpandedSubConcepts((prev) =>
+          prev[c.id] ? prev : { ...prev, [c.id]: true }
+        );
+      }
+    }
+  }, [activeConceptId, activeSubTopic]);
 
   const activeIndex = useMemo(() => {
     if (!activeConceptId) return 0;
@@ -106,10 +140,15 @@ export const TopicView: React.FC<TopicViewProps> = ({
   const flatEntries = useMemo<FlatConceptEntry[]>(() => {
     if (hasSubTopics && subTopics) {
       return subTopics.flatMap((st) =>
-        st.concepts.map((concept) => ({ subTopic: st, concept }))
+        st.concepts.flatMap(flattenConceptTree).map((concept) => ({
+          subTopic: st,
+          concept,
+        }))
       );
     }
-    return topic.concepts.map((concept) => ({ concept }));
+    return topic.concepts
+      .flatMap(flattenConceptTree)
+      .map((concept) => ({ concept }));
   }, [hasSubTopics, subTopics, topic.concepts]);
 
   const flashcards = useMemo<FlashcardItem[]>(() => {
@@ -380,8 +419,121 @@ export const TopicView: React.FC<TopicViewProps> = ({
                             </div>
                           ) : (
                             st.concepts.map((concept, idx) => {
+                              const hasChildren = Boolean(
+                                concept.subConcepts &&
+                                  concept.subConcepts.length > 0
+                              );
+                              const isChildActive = Boolean(
+                                concept.subConcepts?.some(
+                                  (sc) => sc.id === activeConcept?.id
+                                )
+                              );
                               const active =
-                                activeConcept?.id === concept.id;
+                                activeConcept?.id === concept.id || isChildActive;
+                              const isSubOpen = Boolean(
+                                expandedSubConcepts[concept.id]
+                              );
+
+                              if (hasChildren && concept.subConcepts) {
+                                return (
+                                  <div
+                                    key={concept.id}
+                                    className="outline-subconcept-branch"
+                                  >
+                                    <div className="outline-group-header-wrap">
+                                      <button
+                                        type="button"
+                                        className="outline-group-chevron"
+                                        aria-label={
+                                          isSubOpen
+                                            ? `Collapse ${concept.title}`
+                                            : `Expand ${concept.title}`
+                                        }
+                                        aria-expanded={isSubOpen}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setExpandedSubConcepts((prev) => ({
+                                            ...prev,
+                                            [concept.id]: !prev[concept.id],
+                                          }));
+                                        }}
+                                      >
+                                        {isSubOpen ? (
+                                          <ChevronDown size={13} />
+                                        ) : (
+                                          <ChevronRight size={13} />
+                                        )}
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className={`outline-item nested ${active ? 'active' : ''}`}
+                                        title={concept.title}
+                                        onClick={() => {
+                                          setExpandedSubConcepts((prev) => ({
+                                            ...prev,
+                                            [concept.id]: !prev[concept.id],
+                                          }));
+                                          if (!active) {
+                                            onNavigate({
+                                              view: 'topic',
+                                              sectionId: section.id,
+                                              topicId: topic.id,
+                                              subTopicId: st.id,
+                                              conceptId:
+                                                concept.subConcepts?.[0]?.id ??
+                                                concept.id,
+                                            });
+                                          }
+                                        }}
+                                      >
+                                        <span className="outline-index">
+                                          {idx + 1}.
+                                        </span>
+                                        <span className="outline-title">
+                                          {concept.title}
+                                        </span>
+                                      </button>
+                                    </div>
+
+                                    {isSubOpen && (
+                                      <div className="outline-subconcept-children">
+                                        {concept.subConcepts.map(
+                                          (subConcept, scIdx) => {
+                                            const subActive =
+                                              activeConcept?.id ===
+                                              subConcept.id;
+                                            return (
+                                              <button
+                                                key={subConcept.id}
+                                                type="button"
+                                                className={`outline-item nested sub-leaf ${subActive ? 'active' : ''}`}
+                                                title={subConcept.title}
+                                                onClick={() =>
+                                                  onNavigate({
+                                                    view: 'topic',
+                                                    sectionId: section.id,
+                                                    topicId: topic.id,
+                                                    subTopicId: st.id,
+                                                    conceptId: subConcept.id,
+                                                  })
+                                                }
+                                              >
+                                                <span className="outline-index">
+                                                  {scIdx + 1}.
+                                                </span>
+                                                <span className="outline-title">
+                                                  {subConcept.title}
+                                                </span>
+                                              </button>
+                                            );
+                                          }
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              }
+
                               return (
                                 <button
                                   key={concept.id}

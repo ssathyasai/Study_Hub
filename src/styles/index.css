@@ -1347,6 +1347,26 @@ button {
   padding: 4px 6px;
 }
 
+.outline-subconcept-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.outline-subconcept-children {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 3px 14px;
+  padding-left: 8px;
+  border-left: 1.5px solid var(--border-subtle);
+}
+
+.outline-item.nested.sub-leaf {
+  font-size: 0.74rem;
+  padding: 4px 6px;
+}
+
 .outline-item:hover {
   background: var(--bg-subtle);
   color: var(--text-primary);
