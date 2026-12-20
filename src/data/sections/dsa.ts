@@ -27,10 +27,10 @@ export const dsaSection: Section = {
       concepts: [],
       subTopics: [
         {
-          id: "dsa-searching-linear",
-          title: "1. Searching Overview & Linear Search",
-          description: "What searching is, why we perform searching, Linear Search logic, dry-run examples, Python implementation, and complexity.",
-          tags: ["Searching", "Linear Search", "Sequential Search"],
+          id: "dsa-searching-overview",
+          title: "1. Searching Overview",
+          description: "What searching is, a quick example, and why we perform searching.",
+          tags: ["Searching", "Basics"],
           concepts: [
             {
               id: "dsa-searching-intro",
@@ -65,6 +65,14 @@ export const dsaSection: Section = {
                 },
               ],
             },
+          ],
+        },
+        {
+          id: "dsa-searching-linear",
+          title: "2. Linear Search",
+          description: "Linear Search logic, found & not-found dry-run examples, naming rationale, Python implementation, and complexity.",
+          tags: ["Linear Search", "Sequential Search", "Python"],
+          concepts: [
             {
               id: "dsa-linear-search",
               title: "Linear Search",
@@ -155,7 +163,7 @@ export const dsaSection: Section = {
         },
         {
           id: "dsa-searching-binary",
-          title: "2. Binary Search & Comparison",
+          title: "3. Binary Search & Comparison",
           description: "Divide-and-conquer Binary Search logic, formulas, complete dry-run traces, Python implementation, complexities, and Linear vs Binary Search comparison.",
           tags: ["Binary Search", "O(log n)", "Divide and Search"],
           concepts: [
